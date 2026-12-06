@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-06",
+  "title": "Code Block 06 - Language Tabs",
+  "description": "Code Block example: Language Tabs. Built from button, code-block, input.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/code-block.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/code-block/code-block-06.tsx",
+      "content": "import { LanguageTabsCodeBlock } from \"@/components/ui/code-block\";\r\nimport type { LanguageTab } from \"@/components/ui/code-block\";\r\n\r\nconst tabs: LanguageTab[] = [\r\n  {\r\n    label: \"JavaScript\",\r\n    filename: \"todo-list.js\",\r\n    language: \"js\",\r\n    code: `class TodoList {\r\n  constructor() {\r\n    this.todos = [];\r\n  }\r\n\r\n  add(task) {\r\n    this.todos.push({ task, done: false });\r\n  }\r\n\r\n  remove(index) {\r\n    this.todos.splice(index, 1);\r\n  }\r\n\r\n  complete(index) {\r\n    this.todos[index].done = true;\r\n  }\r\n\r\n  list() {\r\n    return this.todos;\r\n  }\r\n}`,\r\n  },\r\n  {\r\n    label: \"Python\",\r\n    filename: \"todo-list.py\",\r\n    language: \"python\",\r\n    code: `class TodoList:\r\n  def __init__(self):\r\n    self.todos = []\r\n\r\n  def add(self, task):\r\n    self.todos.append({\"task\": task, \"done\": False})\r\n\r\n  def remove(self, index):\r\n    self.todos.pop(index)\r\n\r\n  def complete(self, index):\r\n    self.todos[index][\"done\"] = True\r\n\r\n  def list(self):\r\n    return self.todos`,\r\n  },\r\n  {\r\n    label: \"React\",\r\n    filename: \"todo-list.tsx\",\r\n    language: \"tsx\",\r\n    code: `import { useState } from \"react\"\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { Input } from \"@/components/ui/input\"\r\n\r\nexport default function TodoList() {\r\n  const [todos, setTodos] = useState<string[]>([])\r\n  const [input, setInput] = useState(\"\")\r\n\r\n  const addTodo = () => {\r\n    if (!input.trim()) return\r\n    setTodos([...todos, input])\r\n    setInput(\"\")\r\n  }\r\n\r\n  return (\r\n    <div className=\"space-y-2\">\r\n      <div className=\"flex gap-2\">\r\n        <Input value={input} onChange={(e) => setInput(e.target.value)} />\r\n        <Button onClick={addTodo}>Add</Button>\r\n      </div>\r\n      <ul className=\"space-y-1\">\r\n        {todos.map((todo, i) => <li key={i}>{todo}</li>)}\r\n      </ul>\r\n    </div>\r\n  )\r\n}`,\r\n  },\r\n];\r\n\r\nexport default function CodeBlockLanguageTabs() {\r\n  return (\r\n    <div className=\"w-full max-w-lg\">\r\n      <LanguageTabsCodeBlock\r\n        tabs={tabs}\r\n        showLineNumbers\r\n        scrollable\r\n        maxHeight={280}\r\n      />\r\n    </div>\r\n  );\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/code-block/code-block-06.tsx"
+    }
+  ],
+  "categories": [
+    "code-block"
+  ],
+  "type": "registry:component"
+}

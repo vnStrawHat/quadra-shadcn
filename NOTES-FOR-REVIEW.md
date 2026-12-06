@@ -1,0 +1,276 @@
+# Notes for review
+
+The decisions behind this repository as it stands, so you can confirm each or ask
+for the other way.
+
+## Layout
+
+- `src/components/ui/*`: the primitives. `src/components/quadra-shadcn/<category>/<name>.tsx`:
+  the component examples, one file each; `src/components/quadra-shadcn/blocks/<block>/`:
+  the blocks. `src/docs/registry.ts` and `src/docs/blocks.ts` list them for the docs
+  and the registry.
+- Base UI 1.5, Tailwind 4.3, lucide-react 0.562, recharts 3.8, motion 11.18, React
+  19.2, on TanStack Start (Vite 8). No Radix package is left in `bun.lock`.
+- `src/styles/globals.css`: the theme tokens, Google Sans, keyframes.
+- **tsconfig is loose** (no `verbatimModuleSyntax`, no unused checks) for the
+  example components; eslint checks the rest. No formatter runs over the examples
+  (they keep their semicolons); the docs, ui changes and new blocks use no
+  semicolons.
+- **Dev port 3100** (`myDesign/.claude/launch.json`).
+- **Checks**: `bun run check` (Bun's type checker), `bun run lint`,
+  `bun run check:components` (every listed file exists, nothing unlisted, every
+  `/assets` path is in `public/`), `bun run check:blocks`, `bun run check:radius`,
+  `bun run build` (builds the registry first; an import that does not resolve
+  fails it).
+- **Licences**: `THIRD-PARTY-LICENSE-shadcnspace.txt` (MIT, the source this code
+  started from), `THIRD-PARTY-LICENSE-fluentui-emoji.txt` and
+  `THIRD-PARTY-LICENSE-flag-icons.txt`.
+
+## Docs site
+
+- `/docs`: each category's page has a heading and a card per component: title,
+  New badge, a replay button for animated ones, and View Code. Previews mount on
+  the client only, one lazy chunk each, in an error boundary that names the
+  component if it throws.
+- **View Code** opens a sheet with two `ui/code-block`s and their copy buttons:
+  the CLI command (a tab per package manager, the copy button on the tab row) and
+  the source (a tab per file, `.css` included).
+- `/docs/blocks` and `/docs/blocks/<category>`: each block's title and
+  description, a toolbar (phone/tablet/desktop widths, a theme switch for the
+  preview alone, open in a new tab, View Code) and the preview in an iframe.
+  `/preview/<block>` renders one block alone. The sidebars are listed under
+  Components (`listedUnder: "components"`) but stay blocks: same folders,
+  previews and `shadcn add` names.
+- The header shows the Quadra/shadcn lockup; the favicon is the mark.
+
+## The examples
+
+- `/examples/iam` (Northwind Labs): overview with charts, users (TanStack Table:
+  sort, search, filter, selection, bulk actions, pagination), user detail
+  (profile, access, sessions, MFA enrolment with input-otp), groups, roles and
+  permissions, access reviews, audit log, API tokens, security settings, a ⌘K
+  palette.
+- `/examples/devops` (Nimbus Ops): overview, services table and detail
+  (scale, restart, roll back, YAML), deployments (stage-by-stage simulation,
+  confetti on success), incidents (timeline, postmortem questionnaire), logs
+  (menubar, level toggles, live tail, resizable panes), metrics, infrastructure,
+  on-call, settings.
+- `/examples/k8s` (Fleet): a dense Kubernetes dashboard built from a few parts:
+  sidebar, data tables (sort, filter, paging), a resource sheet with tabs (overview,
+  pods, events, YAML), stat cards, charts, breadcrumb, a ⌘K palette and status
+  badges. A namespace select filters every page; `?open=<name>` opens a sheet.
+- The first two use 64 of the 66 `ui/*` files (not `direction` or `icons`). Mock
+  data is fixed, so server and browser render the same; state resets on a page
+  change. The root mounts sonner's plain `Toaster`; each example mounts its own
+  themed `ui/sonner` Toaster with an id and sends its toasts there.
+- Not done in the DevOps console: on a phone the logs split stays side by side,
+  and the services table scrolls sideways.
+
+## The ui primitives
+
+Fixed:
+- `ui/multi-select` did not open on a click (its popup took the focus and the
+  next click closed it). The popup now leaves the focus in the input, a click on
+  the field keeps the list open, leaving the input closes it, and an option also
+  matches by its label.
+- `ui/toast`'s server snapshot is one array, not a new `[]` per call (React
+  reported an infinite loop when the Toaster rendered on the server).
+- `ui/sidebar`: in icon mode `SidebarGroupLabel` is `pointer-events-none` (hidden,
+  it took the clicks of the item above); `SidebarMenu` is `gap-1`; the inset
+  page has a 1px `border-sidebar-border` instead of `shadow-sm`, which the dark
+  planes hid.
+- `ui/checkbox` shows a filled box with a minus when indeterminate.
+- `ui/kbd`: in dark, a fill of the text colour at 10% (muted `#1a1d22` is too
+  close to the page to show the key); light and tooltip keys unchanged.
+- `ui/table` gains `TableFrame`; `ui/code-block`'s language tabs take tabs with
+  no filename and then put the copy button beside the tabs.
+- Base UI state attributes everywhere: classes written for Radix's
+  `data-[state=…]` never applied and now use `data-panel-open`, `data-checked`,
+  `data-popup-open`, `data-open`, `data-active`; collapsible panels animate with
+  `h-(--collapsible-panel-height)` and `data-starting-style`/`data-ending-style`.
+- Example sizes: about 200 examples written for larger controls (h-9/h-10, p-6
+  cards, text-lg/xl titles) were brought to the ui's sizes: text-sm body,
+  text-base titles, at most text-2xl figures, p-4 padding, h-8 raw controls.
+  Examples whose subject is a size or an effect were left.
+
+Known, not changed (say if you want any fixed):
+- `AlertDialogAction` is a plain Button and does not close the dialog.
+- `PaginationLink` renders only an `<a>`, with no disabled state.
+- `SidebarMenuSkeleton` calls `Math.random()` while rendering (an SSR mismatch).
+- `ui/autocomplete` is hand-written: it does not filter or open on focus by itself.
+- `ui/slider` with a single number value draws two thumbs; it needs `[n]`.
+- `ui/confetti` makes a new options object each render, restarting a burst.
+- `ui/motion-radio-group` puts a focusable button inside each radio.
+- `ui/select` pads `SelectGroup`, so items straight in `SelectContent` touch the edge.
+- `CommandDialog` does not include `<Command>`.
+
+## Command
+
+`ui/command.tsx` is built on Base UI's `Autocomplete` (always open, inline);
+`multi-select` uses the same parts. The parts, `data-slot`s and classes are
+cmdk's, except that the highlighted item is `data-highlighted`.
+- Filtering: a substring match on each item's value and keywords, ignoring case
+  and accents. Empty groups hide; `CommandEmpty` shows when nothing matches.
+- Not there: fuzzy scoring and re-sorting, Home/End, Ctrl+N/P.
+- Checked in the browser on the seven command demos and seven comboboxes: first
+  item highlighted with the focus in the input, ArrowDown moves, no match shows
+  the empty text, Escape closes and returns the focus; plus command-02's scroll
+  into view, command-06's Ctrl+J, command-07's checkboxes, combobox-04's 418
+  timezones (about 30 ms), combobox-07's "Create …", select-06's chips, and the
+  IAM invite dialog and ⌘K palette. Not checked: a disabled item.
+
+## Dark mode
+
+The `.dark` tokens in `globals.css`, shadcn's names. Page and sidebar `#0f1114`, cards and everything that floats
+`#15181b` (a menu over a card is set apart by its border and shadow), muted
+`#1a1d22`, text `#dce0e5`, hover a translucent `#abb2bf14`, borders `#262a31`,
+inputs `#31363f`, primary and ring `#74ade8`, charts its series palette. Code is
+highlighted with one-dark-pro, and `body` has `dark:text-white`. Light mode is
+shadcn's, with the sidebar on gray-50 (gray-900 before the dark swap) of the
+same blue-tinted scale. The registry's `theme` item ships these. Examples that
+set `bg-background` inside a card (card-14's chips, card-18) show as a darker
+inset.
+
+## Radius: a ladder of its own, 4 to 16px
+
+`sm` 4px (kbd, command items), `md` 6px (menu items, small buttons), `lg` 8px
+(buttons, fields, menus), `xl` 10px (cards, dialogs, the command frame, the
+drawer's edge), `2xl` 12px (toasts), `3xl` 14px, `4xl` 16px (badges, a pill at
+their 20px height). None follows `--radius` (4px), which stays in `:root` for
+shadcn components installed from elsewhere. `rounded-full` and explicit values
+in examples are untouched. The `theme` item carries the ladder.
+
+The **Radius** tab (`/radius`) lists every token with what uses it, a slider
+each, and the parts of `ui/*` drawn with them. A change shows on the whole site
+in that browser (localStorage, a dot on the tab while it differs) until Reset; it
+prints the lines to paste into `globals.css`. The ladder sits in
+`@theme static` so the utilities read `var(--radius-*)`.
+
+Its **Components** tab sets 34 components' radius on its own (button, small
+controls, input, select, toggle, tabs, badge, kbd, card, dialog, drawer,
+popover, table frame, code block, accordion, empty, choice card, menu, menu item,
+command, tooltip, toast, calendar day, the floating sidebar, the inset page,
+sidebar items…): a step, none, full or its own px. The classes in `ui/*` read a
+variable with the step as fallback, e.g. `rounded-(--card-radius,var(--radius-xl))`,
+so with nothing set they draw the default and an item installed on its own still
+works. `src/docs/radius-components.ts` lists them with their default; `bun run
+check:radius` fails when it and `ui/*` disagree. Your chosen defaults are the
+fallbacks: cards and the drawer square, popovers, menus and tooltips `sm`,
+dialogs, the command frame, alerts and items `md`, toasts and the inset page
+`lg`, the table frame 0px. Still fixed, being small geometry: the checkbox box,
+tooltip and navigation-menu arrows, chart legend swatches, the resizable grip,
+the toast close button, the alert-dialog and item media.
+
+## Brand and logo
+
+Every name a reader sees is "Quadra shadcn", and sample addresses use
+`quadra-shadcn` (`example@quadra-shadcn.com`, `{slug}.quadra-shadcn.app`). The
+logo is drawn as if still on the artboard (you picked 1 and 9 of ten sketches):
+the mark is a Q inked three quarters round its dashed construction circle, with
+crosshairs, anchors and a handle; the lockup sets "Quadra/shadcn" on cap,
+x-height and baseline guides with a selection and a text cursor. Guides are blue
+(`#2563eb`, `#74ade8` in dark). Files: `public/assets/logo/logo-icon-black.svg`
+and `-white.svg`, `theme-logo.svg` (on a yellow disc), the lockup in
+`src/assets/logo/logo.tsx`, animated-beam-01/03's `QuadraIcon`, and
+`public/favicon.svg` (a heavier Q that follows the tab's light or dark).
+
+The five auth blocks (login, register, forgot password, 2FA, verify email) sit
+on a 20px dot grid of the text colour at 18%, on `muted` in light and the page
+colour in dark (you picked B of three).
+
+## Images
+
+- Every image the components and blocks show is in `public/assets`, except
+  rating-02's emoji, which load from raw.githubusercontent.com (Microsoft's
+  fluentui-emoji repository). `public/assets/SOURCES.md` names the source of each
+  file: Unsplash photos, Fluent Emoji 3D (avatars, the 3D illustrations), flag-icons,
+  Simple Icons' GitHub mark, and brand icons and placeholder logos drawn here.
+  Paths and sizes are the ones the code already used.
+- **Still remote**: the fonts (Google Sans, and Instrument Serif in two blocks)
+  load from Google Fonts. empty-state-02 shows an invite URL as text, and the
+  site-only `.highlight-marker` style points at svgbox.net, but nothing uses it.
+
+## Table and Data Table
+
+Added under Components (at the end of `src/docs/registry.ts`), built only from
+`ui/*`, lucide and, for Data Table, `@tanstack/react-table`.
+- **Table** (6): basic with a caption, a totals footer, status badges, a row
+  actions menu, selectable rows, a table flush in a card.
+- **Data Table** (5): columns from data, sorting, a filter with paging, row
+  selection with a bulk action, and all of it with column visibility and row
+  actions. They sit in `TableFrame`, a bordered frame whose corners are
+  `--table-radius`: a filled bar above the header, a header fill, a pager bar
+  below; Data Table 05 also rules its columns apart.
+
+## Sidebars
+
+Each is one `page.tsx` on `ui/sidebar`, lucide and local avatars.
+
+| Block | Variant / collapse | What it shows |
+| --- | --- | --- |
+| `sidebar-01` | default, slides away | grouped menus with icons and an upgrade card, on the page background |
+| `sidebar-floating` | floating, to icons, rail | team switcher, groups that open in place, user menu at the foot; tooltips in icon mode, and clicking a group there opens the sidebar and the group |
+| `sidebar-inset` | inset, slides away | the page as a rounded card; search, counts, projects with a menu on hover and an add button, a usage card |
+| `sidebar-dual-panel` | to icons (the rail stays) | an icon rail picks the app, a panel lists and filters its items (search, unread only); the hidden panel is `inert` while collapsed |
+| `sidebar-file-tree` | default, slides away, rail | version switcher, a nested file tree, a filter that opens every folder holding a match |
+| `sidebar-sections` | default, slides away, rail | Collapsible 02 (Dashboard Sidebar) as a page: sections that open on their own, icons, counts, the active item in the primary colour, a user menu; its line runs through the middle of the section icon |
+| `sidebar-branches` | default, slides away, rail | lists hang off their section on curved branches (a line from the middle of the section icon, a rounded elbow into each item), counts on the right, the active item on a muted background |
+| `sidebar-projects` | default, slides away, rail | lettered project tiles whose views hang off them on square branches, each view with an icon and an optional count |
+
+- On phones `ui/sidebar` gives `<Sidebar>`'s className to the sheet's root, not
+  its panel, so blocks that want the page background wrap their content in a
+  `bg-background` div.
+- To decide: whether picking an item on a phone should close the Sheet
+  (shadcn's demos leave it open; so do these).
+
+## The registry
+
+`bun run registry` writes `registry.json` from the code and runs `shadcn build`
+into `public/r` (625 items: ui files, a hook, the components, the blocks and an
+optional `theme`); `bun run build` runs it first.
+
+- **It is served from GitHub**, as there is no site: items are read raw from
+  `https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/<name>.json`,
+  and the images they show from `…/main/public/assets/…` on the same host, which
+  serves SVG, WebP, JPEG and PNG with their image types. A push shows within
+  about 5 minutes (raw's cache).
+  So `public/r` is committed: run `bun run registry` and commit it with any
+  change to a component. `VITE_REGISTRY_URL` points it
+  elsewhere, e.g. `http://localhost:3100` to try it before pushing.
+- Install with `npx shadcn@latest add <url>`; the code sheet prints the command.
+- **Dependencies come from the imports**: an imported ui file or hook is a
+  dependency on this registry's item, by URL; other imported files join the
+  item; packages are pinned at `package.json`'s versions. An import that does not
+  resolve stops the build; the graph has no cycles.
+- Items whose code uses the marquee animations carry their keyframes and
+  `animate-*` values. The `theme` item carries the colours and radius ladder;
+  installing it replaces the app's colours, so nothing depends on it.
+- Blocks install to `components/quadra-shadcn/blocks/<block>/`.
+- An app that already has shadcn's own `button.tsx` (or any ui file of the same
+  name) is asked whether to overwrite it.
+- Not shipped: the Google Sans font.
+- Proved from `http://localhost:3100` in a new Vite app with a components.json
+  and `cn`: `theme`, command-01, avatar-01 and a block installed, and the app
+  built with `tsc` and `vite build`, with no cmdk or Radix in its lockfile. Not
+  yet proved from GitHub (it needs the repository pushed).
+
+## What was checked
+
+- Every category page renders in headless Chrome with no console errors, and
+  every preview draws something.
+- A click on the first trigger of every component (dialogs, menus, popovers,
+  selects…) opens it, logs nothing, and Escape closes it; context menus on
+  right-click, autocompletes on typing.
+- Every image loads from `public/assets`, and nothing is requested outside the
+  site but the fonts and rating-02's emoji.
+- Every block preview renders with no console errors at 1440 and 390 px wide.
+- The sidebars: the phone Sheet, menus inside it, Ctrl+B, the rail, icon-mode
+  tooltips, the filters, light and dark.
+- In the examples every page loads with no console errors; the IAM invite, ⌘K,
+  audit sheet and MFA set-up, and the DevOps deployment, scale popover, live tail,
+  context menu and postmortem were clicked through.
+
+Not checked: phone widths of the component pages and examples, and the
+production build in a browser (it builds and serves every route). The first
+`bun run dev` after Vite's cache is cleared can log one "Invalid hook call"
+while Vite re-bundles a dependency; a reload clears it.

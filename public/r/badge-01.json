@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-01",
+  "title": "Badge-01 - Default",
+  "description": "Badge example: Default. Built from badge.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/badge/badge-01.tsx",
+      "content": "import { Badge } from '@/components/ui/badge'\r\n\r\nconst BadgeDemo = () => {\r\n  return <Badge>Default</Badge>\r\n}\r\n\r\nexport default BadgeDemo",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/badge/badge-01.tsx"
+    }
+  ],
+  "categories": [
+    "badge"
+  ],
+  "type": "registry:component"
+}

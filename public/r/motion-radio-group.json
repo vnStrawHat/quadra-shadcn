@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-radio-group",
+  "title": "motion-radio-group",
+  "description": "A radio group whose selection indicator animates between options (motion).",
+  "dependencies": [
+    "@base-ui/react@1.5.0",
+    "lucide-react@0.562.0",
+    "motion@11.18.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/motion-radio-group.tsx",
+      "content": "'use client'\r\n \r\nimport * as React from 'react'\r\nimport { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'\r\nimport { Radio as BaseRadio } from '@base-ui/react/radio'\r\nimport { AnimatePresence, motion, type HTMLMotionProps, type Transition } from 'motion/react'\r\nimport { CircleIcon } from 'lucide-react'\r\n \r\nimport { cn } from '@/lib/utils'\r\ntype RadioGroupItemProps = React.ComponentProps<typeof BaseRadio.Root> &\r\n  HTMLMotionProps<'button'> & {\r\n    transition?: Transition\r\n  }\r\nfunction RadioGroup({ className, ...props }: React.ComponentProps<typeof BaseRadioGroup>) {\r\n  return <BaseRadioGroup data-slot='radio-group' className={cn('grid gap-3', className)} {...props} />\r\n}\r\n \r\nfunction RadioGroupItem({\r\n  className,\r\n  transition = { type: 'spring', stiffness: 200, damping: 16 },\r\n  ...props\r\n}: RadioGroupItemProps) {\r\n  return (\r\n    <BaseRadio.Root {...props}>\r\n      <motion.button\r\n        data-slot='radio-group-item'\r\n        className={cn(\r\n          'border-input text-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 aspect-square size-5 shrink-0 rounded-full border shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',\r\n          className\r\n        )}\r\n        whileHover={{ scale: 1.05 }}\r\n        whileTap={{ scale: 0.95 }}\r\n      >\r\n        <BaseRadio.Indicator\r\n          data-slot='radio-group-indicator'\r\n          className='relative flex items-center justify-center'\r\n        >\r\n          <AnimatePresence>\r\n            <motion.div\r\n              key='radio-group-indicator-circle'\r\n              data-slot='radio-group-indicator-circle'\r\n              initial={{ opacity: 0, scale: 0 }}\r\n              animate={{ opacity: 1, scale: 1 }}\r\n              exit={{ opacity: 0, scale: 0 }}\r\n              transition={transition}\r\n            >\r\n              <CircleIcon className='size-3 fill-current text-current' />\r\n            </motion.div>\r\n          </AnimatePresence>\r\n        </BaseRadio.Indicator>\r\n      </motion.button>\r\n    </BaseRadio.Root>\r\n  )\r\n}\r\n \r\nexport { RadioGroup, RadioGroupItem }",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "ui"
+  ],
+  "type": "registry:ui"
+}

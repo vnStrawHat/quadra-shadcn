@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table-01",
+  "title": "Data Table 01 - Basic",
+  "description": "Data Table example: Basic. Built from table.",
+  "dependencies": [
+    "@tanstack/react-table"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/data-table/data-table-01.tsx",
+      "content": "import {\r\n  flexRender,\r\n  getCoreRowModel,\r\n  useReactTable,\r\n} from \"@tanstack/react-table\"\r\nimport type { ColumnDef } from \"@tanstack/react-table\"\r\n\r\nimport {\r\n  Table,\r\n  TableBody,\r\n  TableCell,\r\n  TableFrame,\r\n  TableHead,\r\n  TableHeader,\r\n  TableRow,\r\n} from \"@/components/ui/table\"\r\n\r\ntype Payment = { id: string; email: string; status: string; amount: number }\r\n\r\nconst payments: Array<Payment> = [\r\n  { id: \"pay_7f3a\", email: \"ava@northwind.dev\", status: \"Succeeded\", amount: 316 },\r\n  { id: \"pay_2c91\", email: \"leo@acme.com\", status: \"Processing\", amount: 242 },\r\n  { id: \"pay_b04e\", email: \"priya@globex.io\", status: \"Succeeded\", amount: 837 },\r\n  { id: \"pay_91d2\", email: \"sam@initech.co\", status: \"Failed\", amount: 874 },\r\n  { id: \"pay_5e6b\", email: \"mia@umbrella.org\", status: \"Pending\", amount: 721 },\r\n]\r\n\r\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" })\r\n\r\n// Columns say what each cell shows; TanStack Table turns data and columns into\r\n// rows, and ui/table draws them.\r\nconst columns: Array<ColumnDef<Payment>> = [\r\n  { accessorKey: \"status\", header: \"Status\" },\r\n  { accessorKey: \"email\", header: \"Email\" },\r\n  {\r\n    accessorKey: \"amount\",\r\n    header: () => <div className=\"text-right\">Amount</div>,\r\n    cell: ({ row }) => (\r\n      <div className=\"text-right font-medium tabular-nums\">{usd.format(row.original.amount)}</div>\r\n    ),\r\n  },\r\n]\r\n\r\nconst DataTableBasicDemo = () => {\r\n  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns non-memoizable functions; this component is not compiled.\r\n  const table = useReactTable({ data: payments, columns, getCoreRowModel: getCoreRowModel() })\r\n\r\n  return (\r\n    <TableFrame className=\"mx-auto w-full max-w-xl\">\r\n      <Table>\r\n        <TableHeader className=\"bg-muted/50\">\r\n          {table.getHeaderGroups().map((group) => (\r\n            <TableRow key={group.id}>\r\n              {group.headers.map((header) => (\r\n                <TableHead key={header.id}>\r\n                  {header.isPlaceholder\r\n                    ? null\r\n                    : flexRender(header.column.columnDef.header, header.getContext())}\r\n                </TableHead>\r\n              ))}\r\n            </TableRow>\r\n          ))}\r\n        </TableHeader>\r\n        <TableBody>\r\n          {table.getRowModel().rows.map((row) => (\r\n            <TableRow key={row.id}>\r\n              {row.getVisibleCells().map((cell) => (\r\n                <TableCell key={cell.id}>\r\n                  {flexRender(cell.column.columnDef.cell, cell.getContext())}\r\n                </TableCell>\r\n              ))}\r\n            </TableRow>\r\n          ))}\r\n        </TableBody>\r\n      </Table>\r\n    </TableFrame>\r\n  )\r\n}\r\n\r\nexport default DataTableBasicDemo\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/data-table/data-table-01.tsx"
+    }
+  ],
+  "categories": [
+    "data-table"
+  ],
+  "type": "registry:component"
+}

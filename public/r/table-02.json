@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-02",
+  "title": "Table 02 - With Footer",
+  "description": "Table example: With Footer. Built from table.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/table/table-02.tsx",
+      "content": "import {\r\n  Table,\r\n  TableBody,\r\n  TableCell,\r\n  TableFooter,\r\n  TableHead,\r\n  TableHeader,\r\n  TableRow,\r\n} from \"@/components/ui/table\"\r\n\r\nconst lines = [\r\n  { item: \"Pro plan, 12 seats\", qty: 12, price: 24 },\r\n  { item: \"Audit log retention, 1 year\", qty: 1, price: 180 },\r\n  { item: \"Priority support\", qty: 1, price: 99 },\r\n  { item: \"Extra storage, 100 GB\", qty: 3, price: 15 },\r\n]\r\n\r\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" })\r\nconst total = lines.reduce((sum, line) => sum + line.qty * line.price, 0)\r\n\r\nconst TableFooterDemo = () => (\r\n  <Table className=\"mx-auto max-w-xl\">\r\n    <TableHeader>\r\n      <TableRow>\r\n        <TableHead>Item</TableHead>\r\n        <TableHead className=\"text-right\">Qty</TableHead>\r\n        <TableHead className=\"text-right\">Price</TableHead>\r\n        <TableHead className=\"text-right\">Subtotal</TableHead>\r\n      </TableRow>\r\n    </TableHeader>\r\n    <TableBody>\r\n      {lines.map((line) => (\r\n        <TableRow key={line.item}>\r\n          <TableCell>{line.item}</TableCell>\r\n          <TableCell className=\"text-right tabular-nums\">{line.qty}</TableCell>\r\n          <TableCell className=\"text-right tabular-nums\">{usd.format(line.price)}</TableCell>\r\n          <TableCell className=\"text-right tabular-nums\">{usd.format(line.qty * line.price)}</TableCell>\r\n        </TableRow>\r\n      ))}\r\n    </TableBody>\r\n    <TableFooter>\r\n      <TableRow>\r\n        <TableCell colSpan={3}>Total</TableCell>\r\n        <TableCell className=\"text-right tabular-nums\">{usd.format(total)}</TableCell>\r\n      </TableRow>\r\n    </TableFooter>\r\n  </Table>\r\n)\r\n\r\nexport default TableFooterDemo\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/table/table-02.tsx"
+    }
+  ],
+  "categories": [
+    "table"
+  ],
+  "type": "registry:component"
+}

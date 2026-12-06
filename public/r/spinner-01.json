@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-01",
+  "title": "Spinner 01 - Default",
+  "description": "Spinner example: Default. Built from spinner.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/spinner.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/spinner/spinner-01.tsx",
+      "content": "import { Spinner } from \"@/components/ui/spinner\";\r\n\r\nexport default function SpinnerDefault() {\r\n  return <Spinner />;\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/spinner/spinner-01.tsx"
+    }
+  ],
+  "categories": [
+    "spinner"
+  ],
+  "type": "registry:component"
+}

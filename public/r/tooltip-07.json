@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-07",
+  "title": "Tooltip-07 - Error Tooltip",
+  "description": "Tooltip example: Error Tooltip. Built from button, tooltip.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/tooltip/tooltip-07.tsx",
+      "content": "import { Button } from \"@/components/ui/button\";\r\nimport {\r\n  Tooltip,\r\n  TooltipContent,\r\n  TooltipTrigger,\r\n} from \"@/components/ui/tooltip\";\r\n\r\nconst ErrorTooltipDemo = () => {\r\n  return (\r\n    <Tooltip>\r\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\r\n        Error Tooltip\r\n      </TooltipTrigger>\r\n      <TooltipContent className=\"bg-destructive text-white [&>*:last-child]:bg-destructive! [&>*:last-child]:fill-destructive!\">\r\n        <p>This is an error tooltip</p>\r\n      </TooltipContent>\r\n    </Tooltip>\r\n  );\r\n};\r\n\r\nexport default ErrorTooltipDemo;\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/tooltip/tooltip-07.tsx"
+    }
+  ],
+  "categories": [
+    "tooltip"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-14",
+  "title": "Button 14 - Size sm",
+  "description": "Button example: Size sm. Built from button.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/button/button-14.tsx",
+      "content": "import { Button } from \"@/components/ui/button\";\r\n\r\nconst ButtonSizeDemo = () => {\r\n  return (\r\n    <Button\r\n      variant=\"default\"\r\n      size={\"sm\"}\r\n      className=\"hover:-translate-y-1 transition-transform duration-200\"\r\n    >\r\n      Button Size: sm\r\n    </Button>\r\n  );\r\n};\r\n\r\nexport default ButtonSizeDemo;\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/button/button-14.tsx"
+    }
+  ],
+  "categories": [
+    "button"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction",
+  "title": "direction",
+  "description": "Provides left-to-right or right-to-left direction to the components below it.",
+  "dependencies": [
+    "@base-ui/react@1.5.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/direction.tsx",
+      "content": "\"use client\"\r\n\r\nexport {\r\n  DirectionProvider,\r\n  useDirection,\r\n} from \"@base-ui/react/direction-provider\"\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "ui"
+  ],
+  "type": "registry:ui"
+}

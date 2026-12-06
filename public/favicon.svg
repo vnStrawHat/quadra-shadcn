@@ -1,0 +1,9 @@
+<svg width="104" height="104" viewBox="8 8 104 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>.i{stroke:#030712}.g{stroke:#2563eb}.f{fill:#2563eb}.a{fill:#fff}@media (prefers-color-scheme:dark){.i{stroke:#dce0e5}.g{stroke:#74ade8}.f{fill:#74ade8}.a{fill:#0f1114}}</style>
+<path d="M12 60H108M60 12V108" class="g" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="60" cy="60" r="34" class="g" stroke-width="3" stroke-dasharray="6 4"/>
+<path d="M60 26A34 34 0 1 1 26 60M71 71L92 92" class="i" stroke-width="14" stroke-linecap="round"/>
+<path d="M40 26H80" class="g" stroke-width="3"/>
+<circle cx="40" cy="26" r="2.5" class="f"/><circle cx="80" cy="26" r="2.5" class="f"/>
+<rect x="22.5" y="56.5" width="7" height="7" class="a g" stroke-width="3"/><rect x="90.5" y="56.5" width="7" height="7" class="a g" stroke-width="3"/><rect x="56.5" y="90.5" width="7" height="7" class="a g" stroke-width="3"/><rect x="56.5" y="22.5" width="7" height="7" class="f"/>
+</svg>

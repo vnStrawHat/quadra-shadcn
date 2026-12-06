@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-03",
+  "title": "Avatar-03 - Badge",
+  "description": "Avatar example: Badge. Built from avatar.",
+  "dependencies": [
+    "lucide-react@0.562.0"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/avatar.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/avatar/avatar-03.tsx",
+      "content": "\"use client\";\r\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\";\r\nimport { VerifiedIcon } from \"lucide-react\";\r\nconst BadgeAvatarDemo = () => {\r\n  return (\r\n    <div className=\"flex items-center justify-center px-4\">\r\n      <div className=\"flex flex-row justify-center items-center gap-3\">\r\n        <div className=\"relative w-fit\">\r\n          <Avatar >\r\n            <AvatarImage\r\n              alt=\"user\"\r\n              src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/profiles/user-3.jpg\"\r\n            />\r\n            <AvatarFallback>SS</AvatarFallback>\r\n          </Avatar>\r\n          <span className=\"absolute -right-1 -bottom-1 flex size-3 items-center justify-center rounded-full bg-background\">\r\n            <VerifiedIcon className=\"size-full fill-blue-500 text-white\" />\r\n          </span>\r\n        </div>\r\n        \r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default BadgeAvatarDemo;\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/avatar/avatar-03.tsx"
+    }
+  ],
+  "categories": [
+    "avatar"
+  ],
+  "type": "registry:component"
+}

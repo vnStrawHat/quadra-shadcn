@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp-07",
+  "title": "Input OTP-07 - Four Digits",
+  "description": "Input OTP example: Four Digits. Built from input-otp.",
+  "dependencies": [
+    "input-otp@1.4.2"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/input-otp.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/input-otp/input-otp-07.tsx",
+      "content": "\"use client\"\r\n\r\nimport { REGEXP_ONLY_DIGITS } from \"input-otp\"\r\nimport {\r\n  InputOTP,\r\n  InputOTPGroup,\r\n  InputOTPSlot,\r\n} from \"@/components/ui/input-otp\"\r\n\r\nexport default function FourDigits() {\r\n  return (\r\n    <InputOTP maxLength={4} pattern={REGEXP_ONLY_DIGITS}>\r\n      <InputOTPGroup>\r\n        <InputOTPSlot index={0} />\r\n        <InputOTPSlot index={1} />\r\n        <InputOTPSlot index={2} />\r\n        <InputOTPSlot index={3} />\r\n      </InputOTPGroup>\r\n    </InputOTP>\r\n  )\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/input-otp/input-otp-07.tsx"
+    }
+  ],
+  "categories": [
+    "input-otp"
+  ],
+  "type": "registry:component"
+}

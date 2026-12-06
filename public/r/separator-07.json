@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator-07",
+  "title": "Separator 07 - With Badge",
+  "description": "Separator example: With Badge. Built from badge, separator.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/separator.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/separator/separator-07.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\";\r\nimport { Separator } from \"@/components/ui/separator\";\r\n\r\nconst WithBadgeDemo = () => {\r\n  return (\r\n    <div className=\"w-full max-w-sm\">\r\n      <div className=\"flex items-center gap-4\">\r\n        <Separator className=\"flex-1\" />\r\n        <Badge className=\"shrink-0 rounded-full font-medium\">\r\n          New Features\r\n        </Badge>\r\n        <Separator className=\"flex-1\" />\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default WithBadgeDemo;\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/separator/separator-07.tsx"
+    }
+  ],
+  "categories": [
+    "separator"
+  ],
+  "type": "registry:component"
+}

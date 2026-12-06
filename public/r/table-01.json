@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-01",
+  "title": "Table 01 - Basic",
+  "description": "Table example: Basic. Built from table.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/table/table-01.tsx",
+      "content": "import {\r\n  Table,\r\n  TableBody,\r\n  TableCaption,\r\n  TableCell,\r\n  TableHead,\r\n  TableHeader,\r\n  TableRow,\r\n} from \"@/components/ui/table\"\r\n\r\nconst invoices = [\r\n  { id: \"INV-1001\", customer: \"Northwind Labs\", method: \"Card\", amount: 250 },\r\n  { id: \"INV-1002\", customer: \"Acme Corp\", method: \"Bank transfer\", amount: 1200 },\r\n  { id: \"INV-1003\", customer: \"Globex\", method: \"Card\", amount: 89.5 },\r\n  { id: \"INV-1004\", customer: \"Initech\", method: \"PayPal\", amount: 430 },\r\n  { id: \"INV-1005\", customer: \"Umbrella\", method: \"Card\", amount: 75 },\r\n]\r\n\r\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" })\r\n\r\nconst TableBasicDemo = () => (\r\n  <Table className=\"mx-auto max-w-xl\">\r\n    <TableCaption>Invoices issued this week.</TableCaption>\r\n    <TableHeader>\r\n      <TableRow>\r\n        <TableHead>Invoice</TableHead>\r\n        <TableHead>Customer</TableHead>\r\n        <TableHead>Method</TableHead>\r\n        <TableHead className=\"text-right\">Amount</TableHead>\r\n      </TableRow>\r\n    </TableHeader>\r\n    <TableBody>\r\n      {invoices.map((invoice) => (\r\n        <TableRow key={invoice.id}>\r\n          <TableCell className=\"font-medium\">{invoice.id}</TableCell>\r\n          <TableCell>{invoice.customer}</TableCell>\r\n          <TableCell>{invoice.method}</TableCell>\r\n          <TableCell className=\"text-right tabular-nums\">{usd.format(invoice.amount)}</TableCell>\r\n        </TableRow>\r\n      ))}\r\n    </TableBody>\r\n  </Table>\r\n)\r\n\r\nexport default TableBasicDemo\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/table/table-01.tsx"
+    }
+  ],
+  "categories": [
+    "table"
+  ],
+  "type": "registry:component"
+}

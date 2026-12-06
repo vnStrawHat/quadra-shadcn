@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp-06",
+  "title": "Input OTP-06 - Invalid",
+  "description": "Input OTP example: Invalid. Built from field, input-otp.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/field.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/input-otp.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/input-otp/input-otp-06.tsx",
+      "content": "\"use client\"\r\n\r\nimport { useState } from \"react\"\r\nimport { Field, FieldLabel } from \"@/components/ui/field\"\r\nimport {\r\n  InputOTP,\r\n  InputOTPGroup,\r\n  InputOTPSeparator,\r\n  InputOTPSlot,\r\n} from \"@/components/ui/input-otp\"\r\n\r\nexport default function Invalid() {\r\n  const [value, setValue] = useState(\"\")\r\n\r\n  const isInvalid = value !== \"\" && !/^\\d+$/.test(value)\r\n\r\n  return (\r\n    <Field className=\"w-fit\" data-invalid={isInvalid}>\r\n      <FieldLabel htmlFor=\"otp-invalid\">Invalid OTP State ( Number only )</FieldLabel>\r\n      <InputOTP\r\n        id=\"otp-invalid\"\r\n        maxLength={6}\r\n        value={value}\r\n        onChange={setValue}\r\n      >\r\n        <InputOTPGroup>\r\n          <InputOTPSlot index={0} aria-invalid={isInvalid} />\r\n          <InputOTPSlot index={1} aria-invalid={isInvalid} />\r\n        </InputOTPGroup>\r\n        <InputOTPSeparator />\r\n        <InputOTPGroup>\r\n          <InputOTPSlot index={2} aria-invalid={isInvalid} />\r\n          <InputOTPSlot index={3} aria-invalid={isInvalid} />\r\n        </InputOTPGroup>\r\n        <InputOTPSeparator />\r\n        <InputOTPGroup>\r\n          <InputOTPSlot index={4} aria-invalid={isInvalid} />\r\n          <InputOTPSlot index={5} aria-invalid={isInvalid} />\r\n        </InputOTPGroup>\r\n      </InputOTP>\r\n    </Field>\r\n  )\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/input-otp/input-otp-06.tsx"
+    }
+  ],
+  "categories": [
+    "input-otp"
+  ],
+  "type": "registry:component"
+}

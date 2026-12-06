@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-01",
+  "title": "Checkbox-01 - Checkbox with sizes",
+  "description": "Checkbox example: Checkbox with sizes. Built from checkbox.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/checkbox.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/checkbox/checkbox-01.tsx",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\r\n\r\nconst CheckboxSizesDemo = () => {\r\n  return (\r\n    <div className='flex items-center gap-2'>\r\n      <Checkbox defaultChecked aria-label='Size default' />\r\n      <Checkbox className='size-5' defaultChecked aria-label='Size small' />\r\n      <Checkbox className='size-6' defaultChecked aria-label='Size large' />\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default CheckboxSizesDemo\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/checkbox/checkbox-01.tsx"
+    }
+  ],
+  "categories": [
+    "checkbox"
+  ],
+  "type": "registry:component"
+}

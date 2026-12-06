@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-12",
+  "title": "Button 12 - Default",
+  "description": "Button example: Default. Built from button.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/button/button-12.tsx",
+      "content": "import { Button } from \"@/components/ui/button\";\r\n\r\nconst ButtonDefaultDemo = () => {\r\n  return (\r\n    <Button className=\"hover:-translate-y-1 transition-transform duration-200\">\r\n      Default\r\n    </Button>\r\n  );\r\n};\r\n\r\nexport default ButtonDefaultDemo;\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/button/button-12.tsx"
+    }
+  ],
+  "categories": [
+    "button"
+  ],
+  "type": "registry:component"
+}

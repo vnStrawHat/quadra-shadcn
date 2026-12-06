@@ -1,0 +1,246 @@
+# Quadra shadcn
+
+> shadcn/ui components and blocks for React 19 and Tailwind CSS 4, on Base UI, with
+> lucide icons and Recharts. A shadcn registry served from GitHub: every item installs
+> with the shadcn CLI.
+
+## Setup in an app
+
+The app needs shadcn's components.json and `cn` in `@/lib/utils`. Add the registry to
+components.json:
+
+```json
+{ "registries": { "@quadra": "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/{name}.json" } }
+```
+
+Then:
+
+```sh
+npx shadcn@latest add @quadra/theme               # optional: colours and radius
+npx shadcn@latest add @quadra/button @quadra/dialog
+npx shadcn@latest search @quadra -q sidebar       # find items
+npx shadcn@latest view @quadra/command-01         # read an item's code
+npx shadcn@latest mcp init --client claude        # shadcn's MCP server, which reads components.json
+```
+
+Without the namespace, add by URL: `npx shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json`.
+Every item, with its title and description: https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/registry.json.
+An example or block brings the ui files it uses with it.
+
+## Rules for code that uses these components
+
+- The primitives are built on Base UI (@base-ui/react), not Radix. There is no `asChild`:
+  to render a part as another element, pass it in `render`, e.g.
+  `<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>`,
+  `<DropdownMenuTrigger render={<Button size="icon-sm" variant="ghost" />}>…`,
+  `<SidebarMenuButton render={<a href="/inbox" />}>Inbox</SidebarMenuButton>`.
+- When `render` turns a Button into something that is not a <button> (a link, a router
+  Link), also pass `nativeButton={false}`: `<Button nativeButton={false} render={<a href="/docs" />}>`.
+- Style states with Base UI's attributes, not Radix's `data-[state=…]`: `data-open`,
+  `data-closed`, `data-checked`, `data-highlighted`, `data-disabled`, `data-popup-open`,
+  `data-panel-open`, `data-active`. One exception: TableRow highlights a selected row
+  from `data-state="selected"`, which you set.
+- Checkbox: `checked` and `onCheckedChange`, plus a separate `indeterminate` boolean for
+  a partly selected group.
+- Data tables are `table` driven by @tanstack/react-table: the data-table examples
+  (data-table-01 … 05) bring it, and data-table-05 has sorting, filter, paging, row
+  selection, column visibility and row actions. TableFrame gives the bordered frame.
+- Status badges: `<Badge variant="outline">` with a coloured dot
+  (`<span className="size-1.5 rounded-full bg-emerald-500" />`) and the label; Badge has
+  no success or warning variant.
+- DialogContent and SheetContent show a close (X) button unless `showCloseButton={false}`;
+  DialogFooter adds a Close button with `showCloseButton`. For Cancel, use
+  `<DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>`.
+- A side Sheet is `data-[side=right]:w-3/4` with `sm:max-w-sm`; override with the same
+  variant, e.g. `data-[side=right]:w-full data-[side=right]:sm:max-w-2xl`. A plain
+  `w-full` loses.
+- Select: give `<Select items={[{ value, label }]}>` so `<SelectValue />` shows the label,
+  not the raw value. `onValueChange` may pass null.
+- Slider takes its value as an array (`[50]`); one number draws two thumbs.
+- CommandDialog does not include Command: put `<Command>` inside it. Command filters by
+  substring on each item's value and `keywords`.
+- AlertDialogAction is a plain Button and does not close the dialog: control `open` yourself.
+- PaginationLink renders an `<a>` and has no disabled state.
+- Autocomplete does not filter or open on focus by itself.
+- SidebarMenuSkeleton picks a random width while rendering, which differs between server
+  and browser; give it a fixed width under SSR.
+- Imports: `@/components/ui/<name>`, `@/hooks/use-mobile`, and `cn` from `@/lib/utils`
+  (clsx + tailwind-merge), which the app provides. Icons are lucide-react.
+- Charts: `<ChartContainer config={{ cpu: { label: "CPU", color: "var(--chart-1)" } }}>`
+  around Recharts, with ChartTooltip and ChartTooltipContent.
+- Sizes follow shadcn base-nova: controls h-8 (sm h-7), text-sm. Radius tokens: rounded-sm
+  4px, md 6px, lg 8px (buttons, fields), xl 10px (cards, dialogs), 2xl 12px, 3xl 14px,
+  4xl 16px. Install `@quadra/theme` for the same colours (light and dark) and radius.
+- Images in installed examples load from this repository on GitHub; replace them with
+  the app's own.
+- Tailwind CSS 4 with the shadcn tokens (bg-background, text-muted-foreground, border,
+  bg-card, bg-popover, primary, destructive, chart-1…5, sidebar-*). Dark mode is the `dark`
+  class on <html>.
+
+## Primitives (ui)
+
+Installed to components/ui/<name>.tsx; the parts are what the file exports.
+
+- accordion: Vertically stacked sections that expand one or several at a time (Base UI Accordion). Parts: Accordion, AccordionContent, AccordionItem, AccordionTrigger.
+- alert-dialog: A modal that interrupts to confirm a destructive or important action. Parts: AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger.
+- alert: A callout with an icon, title, description and an optional action, for status messages in the page. Parts: Alert, AlertAction, AlertDescription, AlertTitle.
+- animated-grid-pattern: A decorative SVG grid background whose squares fade in and out. Parts: AnimatedGridPattern.
+- aspect-ratio: Keeps its content at a fixed width-to-height ratio, for images and video. Parts: AspectRatio.
+- autocomplete: A text input with a list of suggestions (Base UI Autocomplete); filtering is up to the caller. Parts: Autocomplete, AutocompleteArrow, AutocompleteBackdrop, AutocompleteClear, AutocompleteCollection, AutocompleteContent, AutocompleteEmpty, AutocompleteGroup, AutocompleteGroupLabel, AutocompleteInput, AutocompleteItem, AutocompleteList, AutocompletePortal, AutocompletePositioner, AutocompleteRow, AutocompleteSeparator, AutocompleteStatus, AutocompleteTrigger, AutocompleteValue.
+- avatar: A user image with a fallback, a status badge, and stacked groups with a +N count. Parts: Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage.
+- badge: A small label for status, counts or tags; variants default, secondary, destructive, outline, ghost, link. Parts: Badge, badgeVariants.
+- breadcrumb: The path to the current page, with links, separators and an ellipsis for collapsed levels. Parts: Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator.
+- button-group: Joins buttons, inputs and text into one control with shared borders. Parts: ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants.
+- button: A button or link-styled action; variants default, outline, secondary, ghost, destructive, link; sizes xs, sm, default, lg and icon sizes. Parts: Button, buttonVariants.
+- calendar: A month calendar for picking a date or range (react-day-picker). Parts: Calendar, CalendarDayButton.
+- card: A bordered surface with header, title, description, action, content and footer. Parts: Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle.
+- carousel: A swipeable slider with previous and next buttons (Embla). Parts: Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, useCarousel.
+- chart: Recharts wrappers that read colours from a config: container, tooltip and legend. Parts: ChartContainer, ChartLegend, ChartLegendContent, ChartStyle, ChartTooltip, ChartTooltipContent.
+- checkbox: A checkbox with checked and indeterminate states (Base UI). Parts: Checkbox.
+- code-block: Highlighted code with copy buttons, language tabs, several files, and package-manager install commands. Parts: CodeBlock, InstallCommand, LanguageTabsCodeBlock, MultiFileCodeBlock.
+- collapsible: A panel that shows and hides its content, animated to its height. Parts: Collapsible, CollapsibleContent, CollapsibleTrigger.
+- combobox: A select with a search input, single or multiple values shown as chips (Base UI Combobox). Parts: Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxCollection, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxLabel, ComboboxList, ComboboxSeparator, ComboboxTrigger, ComboboxValue, useComboboxAnchor.
+- command: A searchable command menu, inline or in a dialog (⌘K), with groups, shortcuts and an empty state. Parts: Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandInputPrimitive, CommandItem, CommandList, CommandSeparator, CommandShortcut.
+- confetti: Fires canvas-confetti bursts, on mount or from a button. Parts: Confetti, ConfettiButton.
+- context-menu: A menu opened by right-click, with checkbox and radio items and submenus. Parts: ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuPortal, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger.
+- dialog: A modal window with header, title, description, footer and close button. Parts: Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger.
+- direction: Provides left-to-right or right-to-left direction to the components below it. Parts: DirectionProvider, useDirection.
+- dot-pattern: A decorative SVG dot background. Parts: DotPattern.
+- drawer: A panel that slides from an edge and can be swiped away, for phones (Base UI Drawer). Parts: Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerOverlay, DrawerPortal, DrawerSwipeHandle, DrawerTitle, DrawerTrigger.
+- dropdown-menu: A menu opened from a trigger, with groups, labels, shortcuts, checkbox and radio items and submenus. Parts: DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger.
+- empty: An empty state: icon or image, title, description and actions. Parts: Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle.
+- field: Form layout: a label, control, description and error, grouped into sets with legends. Parts: Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldTitle.
+- hover-card: A preview card shown while hovering a link or avatar. Parts: HoverCard, HoverCardContent, HoverCardTrigger.
+- icons: SVG logos used by the docs (GitHub, Next.js, shadcn, Tailwind, X, v0). Parts: GithubLogo, NextLogo, ShadcnLogo, TailwindLogo, TwitterLogo, V0Logo.
+- input-group: An input or textarea with addons, text and buttons inside its border. Parts: InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea.
+- input-otp: A one-time-code input split into slots, with separators. Parts: InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot.
+- input: A single-line text input. Parts: Input.
+- item: A list row with media, title, description and actions, for settings and lists. Parts: Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemMedia, ItemSeparator, ItemTitle.
+- kbd: A keyboard key or a group of keys, for shortcuts. Parts: Kbd, KbdGroup.
+- label: A form label. Parts: Label.
+- marquee: Scrolls its children in a loop, horizontally or vertically. Parts: Marquee.
+- menubar: A row of application menus, like a desktop app's File and Edit. Parts: Menubar, MenubarCheckboxItem, MenubarContent, MenubarGroup, MenubarItem, MenubarLabel, MenubarMenu, MenubarPortal, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger.
+- motion-radio-group: A radio group whose selection indicator animates between options (motion). Parts: RadioGroup, RadioGroupItem.
+- multi-select: A multi-value select with search, chips and creatable options (default export MultipleSelector). Parts: MultipleSelector, useDebounce.
+- native-select: A styled native <select>, with option groups. Parts: NativeSelect, NativeSelectOptGroup, NativeSelectOption.
+- navigation-menu: Site navigation with dropdown panels of links. Parts: NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuPositioner, NavigationMenuTrigger, navigationMenuTriggerStyle.
+- pagination: Page links with previous, next and an ellipsis. Parts: Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious.
+- popover: Floating content anchored to a trigger, with an optional header. Parts: Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger.
+- progress: A progress bar with label and value. Parts: Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue.
+- questionnaire: A step-by-step question form with choices, inputs, progress and previous and next. Parts: Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle.
+- radio-group: A set of radio buttons where one is chosen (Base UI). Parts: RadioGroup, RadioGroupItem.
+- resizable: Panels separated by handles that drag to resize them. Parts: ResizableHandle, ResizablePanel, ResizablePanelGroup.
+- scroll-area: A scrolling region with styled scrollbars. Parts: ScrollArea, ScrollBar.
+- select: A select with groups, labels and separators (Base UI Select). Parts: Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue.
+- separator: A horizontal or vertical rule. Parts: Separator.
+- sheet: A dialog that slides from a side: top, right, bottom or left. Parts: Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger.
+- sidebar: The app sidebar: provider, collapsible (offcanvas, icon, none), variants sidebar, floating and inset, menus, groups, rail and the inset page. Parts: Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useSidebar.
+- skeleton: A pulsing placeholder while content loads. Parts: Skeleton.
+- slider: A range slider with one or more thumbs; pass the value as an array. Parts: Slider.
+- sonner: The sonner Toaster, themed to match. Parts: Toaster.
+- spinner: A loading spinner. Parts: Spinner.
+- switch: An on and off toggle switch. Parts: Switch.
+- table: A table with header, body, footer, caption, and TableFrame for a bordered frame with bars. Parts: Table, TableBody, TableCaption, TableCell, TableFooter, TableFrame, TableHead, TableHeader, TableRow.
+- tabs: Tabs with a list of triggers and their panels; line and default list styles. Parts: Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants.
+- textarea: A multi-line text input. Parts: Textarea.
+- toast: Toasts from a toast() call and a Toaster, with actions and promise states. Parts: Toaster, configure, toast.
+- toggle-group: A row of toggle buttons where one or several are on. Parts: ToggleGroup, ToggleGroupItem.
+- toggle: A two-state button. Parts: Toggle, toggleVariants.
+- tooltip: A short label shown on hover or focus. Parts: Tooltip, TooltipContent, TooltipProvider, TooltipTrigger.
+
+## Hooks
+
+- use-mobile: Whether the viewport is phone-sized.
+
+## Blocks
+
+Whole pages or sections, installed to components/quadra-shadcn/blocks/<name>/.
+
+- sidebar-01 (Sidebars): A collapsible sidebar navigation with grouped menus, icons, and upgrade CTA, perfect for admin dashboards to organize pages, widgets, and apps while keeping workflows fast and intuitive.
+- sidebar-floating (Sidebars): A floating sidebar that collapses to icons with tooltips, a team switcher, nested groups that open in place and the user's menu at the foot.
+- sidebar-inset (Sidebars): An inset sidebar with the page as a rounded card beside it: search, counts on the inbox, projects with their own menu and a usage card.
+- sidebar-dual-panel (Sidebars): An icon rail that picks the app and a panel that lists and filters its items. Collapsing it leaves the rail.
+- sidebar-file-tree (Sidebars): A file tree for docs or code with a version switcher, folders that open in place and a filter that opens every folder holding a match.
+- sidebar-sections (Sidebars): A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour, after the Collapsible 02 component.
+- sidebar-branches (Sidebars): A CRM sidebar whose lists hang off their section on curved branches, with counts on the right and the active item on a muted background.
+- sidebar-projects (Sidebars): A project sidebar of lettered tiles whose views hang off them on square branches, each view with an icon and a count.
+- forgot-password-01 (Forgot Password): A minimal password recovery page that lets users request a secure reset link via email, helping reduce friction and support issues in authentication flows.
+- login-01 (Login): A clean, secure login page with Google and GitHub authentication, remember-me support, and password recovery, built for modern SaaS products using shadcn UI.
+- register-01 (Register): A streamlined signup page with Google and GitHub authentication, clean form fields, and conversion-focused layout, perfect for SaaS onboarding built with shadcn UI.
+- two-factor-authentication-01 (Two Factor authentication): A secure two-factor authentication screen with one-time code inputs and resend option, adding an extra protection layer to your SaaS login and user accounts.
+- verify-email-01 (Verify Email): A clean email verification screen that confirms account activation, guides users to check their inbox, and offers resend functionality for a smooth onboarding experience.
+- empty-state-01 (Empty State): A compact, bordered card empty state with a folder icon, heading, description, and a single primary call-to-action, ideal for project lists and dashboards before anything has been created.
+- empty-state-02 (Empty State): A centered empty state with a custom illustration, heading, description, and two calls-to-action for inviting teammates or copying a shareable invite link, complete with an animated copy confirmation.
+- empty-state-03 (Empty State): A simple card-based empty state with a chart-themed icon, title, description, and primary connection CTA button, perfect for dashboards before metric data sources are connected.
+
+## Examples
+
+Ready-made uses of the primitives, named <category>-NN and installed to
+components/quadra-shadcn/<category>/. Each line is a category, then its examples.
+
+- Accordion (7): accordion-01 Default; accordion-02 Multi-level; accordion-03 Numbered FAQ; accordion-04 Card; accordion-05 Media; accordion-06 Filled Trigger; accordion-07 Motion Services
+- Avatar (13): avatar-01 Default; avatar-02 Group; avatar-03 Badge; avatar-04 Border; avatar-05 Counter; avatar-06 Fallback; avatar-07 Selectable Avatar; avatar-08 Avatar stack; avatar-09 Status Indicators; avatar-10 Upload with Preview; avatar-11 Group with Tooltips; avatar-12 Instagram Story Rings; avatar-13 Generated Initials
+- Marquee (4): marquee-01 Testimonials; marquee-02 Brands; marquee-03 Vertical Testimonials; marquee-05 Trending Stocks
+- Animated List (3): animated-list-01 Default; animated-list-02 Setup Steps; animated-list-03 Expandable Stack
+- Apple Dock (1): apple-dock
+- Animated Text (12): animated-text-01 Shiny Text; animated-text-02 Gradient Text; animated-text-03 Typing; animated-text-04 Rolling Text; animated-text-05 Shimmer Text; animated-text-06 Reveal Text; animated-text-07 Morph Text; animated-text-08 Marker Highlight; animated-text-09 Text Decoder; animated-text-10 Scanner; animated-text-11 Light Leak; animated-text-12 Origami Fold
+- Button (35): button-01 With Icon; button-02 Shiny Text; button-03 Shine Hover; button-04 Heartbeat Effect; button-05 Get Figma File; button-06 Animated Border; button-07 Social; button-08 Social Icon; button-09 Outline With Icon; button-10 Save; button-11 Cancel; button-12 Default; button-13 Size xs; button-14 Size sm; button-15 Size lg; button-16 Ripple Spotlight; button-17 Blob Fill; button-18 Promo Code Copy; button-19 Interactive Hover; button-20 Animated Like Button; button-21 Animated Upvote Button; button-22 Loading Button; button-23 Permissions Button; button-24 Copy Button; button-25 Ripple Button; button-26 Encrypt; button-27 Slide to Confirm; button-28 Hold to Charge; button-29 Multi-State Send; button-30 Confetti; button-31 Emoji Burst; button-32 Generate AI; button-33 Liquid Metal; button-34 Kids Play; button-35 Level Up
+- Badge (14): badge-01 Default; badge-02 Count; badge-03 Outline; badge-04 With Icon; badge-05 Link; badge-06 Error; badge-07 Success; badge-08 Pending; badge-09 Failed; badge-10 With Avatar; badge-11 Count Pop; badge-12 Removable Filter Chip; badge-13 Streak Display; badge-14 Live Status Dots
+- Calendar (16): calendar-01 Standard calendar; calendar-02 Style calendar; calendar-03 Time calendar; calendar-04 Dialog calendar; calendar-05 Month and Year Select; calendar-06 Disable Weekends; calendar-07 Variable Size; calendar-08 With Event List; calendar-09 Custom Range Select; calendar-10 Right Side Navigation; calendar-11 Left Side Navigation; calendar-12 With Today Button; calendar-13 With Date Input; calendar-14 Range Selection; calendar-15 With Pricing; calendar-16 Date Time Scheduler
+- Orbiting Circles (1): orbiting-circles
+- Tooltip (9): tooltip-01 Hover Blog Card; tooltip-02 Content Tooltip; tooltip-03 Animated Tooltip; tooltip-04 Rounded Tooltip; tooltip-05 Tooltip Position; tooltip-06 Avatar Tooltip; tooltip-07 Error Tooltip; tooltip-08 Editor Toolbar Tooltip; tooltip-09 Gooey Status Tooltip
+- Input (25): input-01 Input with date; input-02 Input with time; input-03 Input with currency; input-04 Real Time Validation; input-05 Input with start select; input-06 Input with character counter; input-07 Input with controls; input-08 Input with add-ons; input-09 Input with floating label; input-10 Input with clear button; input-11 Input with end inline button; input-12 Input with end button; input-13 Input with file; input-14 Input with error; input-15 Required Input; input-16 Standard Input; input-17 Input with label; input-18 Disabled; input-19 With Animated Checkmark; input-20 Range; input-21 Password Strength; input-22 Search with Shortcut; input-23 Username Availability; input-24 Email Typo Suggestion; input-25 Inline Edit
+- Textarea (13): textarea-01 Feedback Textarea; textarea-02 Textarea with icon; textarea-03 Required Textarea; textarea-04 Textarea with button; textarea-05 Auto growing textarea; textarea-06 Textarea with characters left; textarea-07 Textarea with floating label; textarea-08 Textarea with helper text; textarea-09 Disabled Textarea; textarea-10 AI Prompt Composer; textarea-11 Mentions; textarea-12 Autosave Draft; textarea-13 JSON Validation
+- Switch (13): switch-01 Active effect; switch-02 With Icon; switch-03 Toggle theme; switch-04 With Description; switch-05 With label; switch-06 Custom Colors; switch-07 Labeled Toggle; switch-08 Role Picker; switch-09 Sizes & States; switch-10 Async Save; switch-11 Parent & Child Switches; switch-12 Notification Matrix; switch-13 Confirm Before Enabling
+- Tabs (15): tabs-01 Animated; tabs-02 Transition; tabs-03 With Icon; tabs-04 With Count; tabs-05 Underline; tabs-06 Vertical; tabs-07 Icon & Description; tabs-08 Animated Dashboard Tabs; tabs-09 Seasonal PixelSnow Tabs; tabs-10 Package Manager; tabs-11 Browser Tabs; tabs-12 Scrollable Overflow; tabs-13 Billing Toggle; tabs-14 Status Dots; tabs-15 Wizard Steps
+- Select (12): select-01 Required select; select-02 Select with icon; select-03 Select with status; select-04 Select with timezone; select-05 Select with overlapping label; select-06 Select with multiple options; select-07 Select with avatars; select-08 Select with leading text; select-09 Select with separator; select-10 Flip Clock Daypart Picker; select-11 Alert Channels Multi-Select; select-12 Workspace Role Select
+- Checkbox (12): checkbox-01 Checkbox with sizes; checkbox-02 Checkbox with vertical group; checkbox-03 Checkbox with colors; checkbox-04 Checkbox with todo list; checkbox-05 Checkbox with list group; checkbox-06 Checkbox with form; checkbox-07 Checkbox with custom icons; checkbox-08 Checkbox with dashed border; checkbox-09 Checkbox with tree; checkbox-10 Add-on Cards; checkbox-11 Terms Consent; checkbox-12 Filter Chips
+- Radio Group (8): radio-group-01 Radio Group with tree; radio-group-02 Radio Group with tree; radio-group-03 Radio Group with tree; radio-group-04 Radio Group with tree; radio-group-05 Radio Group with tree; radio-group-06 Radio Group with tree; radio-group-07 Ripple Effect; radio-group-08 Hop Effect
+- Card (20): card-01 ArticlePreviewCard; card-02 Preview Card; card-03 Product Card; card-04 Welcome Card; card-05 Analytics Card; card-06 Statistics Card; card-07 Audio Frequency Visualizer; card-08 Invite Card; card-09 Invite Member Card; card-10 Appointment Card; card-11 Assign Task Card; card-12 Weekly Card; card-13 Contributed Card; card-14 Ecommerce Product Card; card-15 Credit Card; card-16 Integration Card; card-17 Testimonial Card; card-18 Highlighted Comparison Card; card-19 Place Card; card-20 Animated Event Card
+- Shine Border (7): shine-border-01 Basic; shine-border-02 Security Card; shine-border-03 Feature Card; shine-border-04 Stats Card; shine-border-05 Aurora Glow; shine-border-06 Focus Frame; shine-border-07 Marching Dashes
+- Number Ticker (8): number-ticker-01 Basic; number-ticker-02 Currency Counter; number-ticker-03 Countdown Counter; number-ticker-04 Growth Metrics Counter; number-ticker-05 Real-Time Metrics Counter; number-ticker-06 Social Proof; number-ticker-07 Trading; number-ticker-08 Segmented LCD
+- Spinning Text (2): spinning-text-01 Basic; spinning-text-02 With Icon
+- Date Picker (6): date-picker-01 Data & Time Picker; date-picker-02 Date Range; date-picker-03 Time Picker; date-picker-04 Date of Birth; date-picker-05 Task Due Date; date-picker-06 Multiple Dates
+- File Upload (1): file-upload-01 Animated File Upload
+- Button Group (13): button-group-01 Basic; button-group-02 Vertical; button-group-03 Pagination; button-group-04 Separator; button-group-05 Currency; button-group-06 Vercel; button-group-07 Alignment; button-group-08 Github star bar; button-group-09 Follow; button-group-10 Editor Toolbar; button-group-11 Deploy Environment; button-group-12 Action Dropdown; button-group-13 Star Rating
+- Combobox (7): combobox-01 With Icons; combobox-02 With Custom Check Icon; combobox-03 With Add Button; combobox-04 Timezone; combobox-05 Users; combobox-06 With Flag; combobox-07 Creatable
+- Carousel (4): carousel-01 Custom Dots; carousel-02 Custom Navigation; carousel-03 Index; carousel-04 Cards
+- Alert (19): alert-01 Alert with Password Detail; alert-02 Alert with User Detail; alert-03 Social Alert; alert-04 Indicator Destructive Alert; alert-05 Dark Alert; alert-06 Gradient Alert; alert-07 With Hover-Fill Dismiss; alert-08 Evaporate Dismiss; alert-09 Publish Confirmation; alert-10 Two Step Delete; alert-11 Hold to Confirm; alert-12 Type to Confirm; alert-13 Async with Success; alert-14 Logout with Profile; alert-15 Semantic Variants; alert-16 Update Available; alert-17 Announcement Banner; alert-18 Form Error Summary; alert-19 Usage Limit
+- Breadcrumb (6): breadcrumb-01 Breadcrumb; breadcrumb-02 Breadcrumb; breadcrumb-03 Breadcrumb; breadcrumb-04 Breadcrumb; breadcrumb-05 Breadcrumb; breadcrumb-06 Breadcrumb
+- Dialog (14): dialog-01 Slide from Top; dialog-02 Slide from Bottom; dialog-03 Slide from Left; dialog-04 Slide from Right; dialog-05 Zoom In; dialog-06 Zoom Out; dialog-07 Connect Integration; dialog-08 Connectors; dialog-09 Edit Profile; dialog-10 Sign In; dialog-11 Sign Up; dialog-12 OTP Verification; dialog-13 Upgrade Plan; dialog-14 Responsive Dialog
+- Popover (9): popover-01 About Quadra shadcn; popover-02 User Profile Card; popover-03 Notifications; popover-04 Volume Control; popover-05 Download Progress; popover-06 Location; popover-07 Color Picker; popover-08 Product Tour; popover-09 Status Picker
+- Slider (10): slider-01 Volume Control; slider-02 Emoji Rating; slider-03 Temperature Control; slider-04 Modern Volume; slider-05 Price Range Filter; slider-06 Slingshot Launch Power; slider-07 Circular Volume Dial; slider-08 With Number Input; slider-09 Ticks & Labels; slider-10 Floating Value Label
+- Skeleton (8): skeleton-01 Profile with Stats; skeleton-02 Table with Avatars; skeleton-03 List with Icons; skeleton-04 Product Card Grid; skeleton-05 Loading to Content; skeleton-06 Chat Conversation; skeleton-07 Dashboard; skeleton-08 Shimmer Article
+- Spinner (10): spinner-01 Default; spinner-02 Throbber; spinner-03 Pinwheel; spinner-04 Circle Filled; spinner-05 Ellipsis; spinner-06 Bars; spinner-07 Orbital Spinner; spinner-08 Clock Ring; spinner-09 Ripple; spinner-10 Liquid Wave
+- Sonner (10): sonner-01 Upload File; sonner-02 Delete Project; sonner-03 Invite Member; sonner-04 Custom PR Merge; sonner-05 Custom Sync Status; sonner-06 Success Payout; sonner-07 Failed Payout; sonner-08 Toast Types; sonner-09 Undo Action; sonner-10 Positions
+- Pagination (6): pagination-01 Floating Pill; pagination-02 Premium Ribbon; pagination-03 Interactive Jump; pagination-04 Numbered with Ellipsis; pagination-05 Table Footer; pagination-06 Docs Previous / Next
+- Scroll Area (3): scroll-area-01 Custom File Explorer; scroll-area-02 Horizontal Profile Stories; scroll-area-03 Vertical Image Gallery
+- Input Mask (3): input-mask-01 Card Number; input-mask-02 Card Expiry Date; input-mask-03 MAC Address
+- Collapsible (9): collapsible-01 Release Changelog; collapsible-02 Dashboard Sidebar; collapsible-03 API Keys Manager; collapsible-04 User Profile; collapsible-05 Token Usage; collapsible-06 Read More; collapsible-07 Order Summary; collapsible-08 Advanced Options; collapsible-09 Expandable Code
+- Progress (9): progress-01 Simple Upload; progress-02 Onboarding Stepper; progress-03 Skills Dashboard; progress-04 Shimmer Status Progress; progress-05 Circular Rings; progress-06 Labeled Colors; progress-07 Segmented Storage; progress-08 Multi File Upload; progress-09 Page Loading & Indeterminate
+- Dropdown Menu (8): dropdown-menu-01 User Profile; dropdown-menu-02 Notifications; dropdown-menu-03 Voice Chat; dropdown-menu-04 Shopping Cart; dropdown-menu-05 Search; dropdown-menu-06 Filters; dropdown-menu-07 Export; dropdown-menu-08 Language Selector
+- Input OTP (9): input-otp-01 Default; input-otp-02 Digits Only; input-otp-03 With Separator; input-otp-04 Disabled; input-otp-05 Controlled; input-otp-06 Invalid; input-otp-07 Four Digits; input-otp-08 Alphanumeric; input-otp-09 Animated
+- Autocomplete (6): autocomplete-01 Default; autocomplete-02 Size variants; autocomplete-03 Vanish Animation; autocomplete-04 Team Member Search; autocomplete-05 Async Search; autocomplete-06 With Icon
+- Context Menu (5): context-menu-01 Animated Actions; context-menu-02 Radial Bubble; context-menu-03 File Manager; context-menu-04 View Options; context-menu-05 Table Row Actions
+- Command (7): command-01 Shortcut Menu; command-02 Scrollable; command-03 Palette; command-04 Team Member Search; command-05 Developer Actions; command-06 Search Files; command-07 Filter Search
+- Code Block (7): code-block-01 Default; code-block-02 Scrollable; code-block-03 Custom Background; code-block-04 Highlighted Line; code-block-05 Multi File; code-block-06 Language Tabs; code-block-07 Install Command
+- KBD (5): kbd-01 KBD in Button; kbd-02 KBD Group; kbd-03 KBD in Tooltip; kbd-04 KBD in Search Input; kbd-05 KBD Generator
+- Label (6): label-01 With Checkbox; label-02 With Input; label-03 With Badge; label-04 With Textarea; label-05 With Switch; label-06 Floating Label
+- Separator (8): separator-01 Default; separator-02 Vertical; separator-03 Horizontal Label Placement; separator-04 Vertical Label Placement; separator-05 Dashed; separator-06 Gradient Faded; separator-07 With Badge; separator-08 With Icon
+- Sheet (4): sheet-01 Different Directions; sheet-02 Scrollable Content; sheet-03 Shopping Cart; sheet-04 Filter Panel
+- Toggle (8): toggle-01 Animated Sun/Moon; toggle-02 Animated Like Button; toggle-03 Animated Upvote Button; toggle-04 Variants & Sizes; toggle-05 Bookmark; toggle-06 Follow Button; toggle-07 Call Controls; toggle-08 Editor View Options
+- Resizable (4): resizable-01 Master-Detail Split Pane; resizable-02 Horizontal Split; resizable-03 Vertical Split; resizable-04 Nested Panels
+- Item (2): item-01 Team Members List; item-02 Model Grid Cards
+- Field (4): field-01 Sign In Form; field-02 Notification Settings; field-03 Choose a Plan; field-04 Shipping Address
+- Stepper (7): stepper-01 Custom Square Badges; stepper-02 Multi-Step Wizards; stepper-03 Animated Progress Indicators; stepper-04 Segmented Progress Pill; stepper-05 Checkout with Validation; stepper-06 Compact Mobile Onboarding; stepper-07 Optional & Skipped Steps
+- Input Group (2): input-group-01 Autosave Typing Indicator; input-group-02 Email Validation Indicator
+- Toggle Group (7): toggle-group-01 Animated Formatting Toolbar; toggle-group-02 Animated Social Reactions Widget; toggle-group-03 Variants & Sizes; toggle-group-04 View Switcher; toggle-group-05 Weekday Picker; toggle-group-06 Chart Time Range; toggle-group-07 Product Options
+- Drawer (6): drawer-01 Onboarding Checklist; drawer-02 Shopping Cart; drawer-03 Filters Panel; drawer-04 Notifications; drawer-05 Snap Points Order Tracking; drawer-06 Mobile Navigation
+- Rating (3): rating-01 Star Rating; rating-02 Emoji Rating; rating-03 NPS Scale Rating
+- Sortable (6): sortable-01 Sortable Asset List; sortable-02 Sortable Asset Grid; sortable-03 Sortable Grouped List; sortable-04 Sortable Media Library Grid; sortable-05 Sortable Numbered Checklist; sortable-06 Sortable Music Queue
+- Aspect Ratio (6): aspect-ratio-01 Default; aspect-ratio-02 Square Grid; aspect-ratio-03 Caption Overlay; aspect-ratio-04 Video Thumbnail; aspect-ratio-05 Ratio Switcher; aspect-ratio-06 Product Card
+- Questionnaire (1): questionnaire-01 Topic-Based Assessment
+- Animated Beam (4): animated-beam-01 Hub and Spoke; animated-beam-02 Pipeline; animated-beam-03 Radial Hub; animated-beam-04 App Flow
+- Time Picker (8): time-picker-01 Scroll Columns; time-picker-02 Booking Slots; time-picker-03 Ring Track; time-picker-04 Time Range; time-picker-05 Stepper; time-picker-06 Across Time Zones; time-picker-07 Analog Clock Popover; time-picker-08 Analog Clock Dialog
+- Table (6): table-01 Basic; table-02 With Footer; table-03 Status Badges; table-04 Actions Column; table-05 Selectable Rows; table-06 In a Card
+- Data Table (5): data-table-01 Basic; data-table-02 Sorting; data-table-03 Filter & Pagination; data-table-04 Row Selection; data-table-05 Filter, Sort, Select & Hide Columns

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-10",
+  "title": "Badge 10 - With Avatar",
+  "description": "Badge example: With Avatar. Built from avatar, badge.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/avatar.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/badge/badge-10.tsx",
+      "content": "import { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\";\r\nimport { Badge } from \"@/components/ui/badge\";\r\n\r\ninterface BadgeWithAvatarProps {\r\n  name?: string;\r\n  image?: string;\r\n}\r\n\r\nconst BadgeWithAvatar = ({\r\n  name = \"Olivia Carter\",\r\n  image = \"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/profiles/tom.webp\",\r\n}: BadgeWithAvatarProps) => {\r\n  return (\r\n    <Badge\r\n      variant=\"outline\"\r\n      className=\"h-auto flex items-center gap-1.5 pr-2 pl-0.5 py-0.5 font-medium\"\r\n    >\r\n      <Avatar size=\"sm\">\r\n        <AvatarImage src={image} alt={name} />\r\n        <AvatarFallback>\r\n          {name\r\n            .split(\" \")\r\n            .map((n) => n[0])\r\n            .join(\"\")}\r\n        </AvatarFallback>\r\n      </Avatar>\r\n      <span>{name}</span>\r\n    </Badge>\r\n  );\r\n};\r\n\r\nexport default BadgeWithAvatar;\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/badge/badge-10.tsx"
+    }
+  ],
+  "categories": [
+    "badge"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-07",
+  "title": "Code Block 07 - Install Command",
+  "description": "Code Block example: Install Command. Built from code-block.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/code-block/code-block-07.tsx",
+      "content": "import { InstallCommand } from \"@/components/ui/code-block\";\r\n\r\nexport default function CodeBlockInstallCommand() {\r\n  return (\r\n    <div className=\"w-full max-w-lg\">\r\n      <InstallCommand registryUrl=\"@quadra-shadcn/code-block-03\" />\r\n    </div>\r\n  );\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/code-block/code-block-07.tsx"
+    }
+  ],
+  "categories": [
+    "code-block"
+  ],
+  "type": "registry:component"
+}

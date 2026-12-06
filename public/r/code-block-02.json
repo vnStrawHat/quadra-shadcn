@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-02",
+  "title": "Code Block 02 - Scrollable",
+  "description": "Code Block example: Scrollable. Built from button, card, code-block.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/code-block/code-block-02.tsx",
+      "content": "import { CodeBlock } from \"@/components/ui/code-block\";\r\n\r\nconst code = `import { useState } from \"react\"\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { Card, CardContent } from \"@/components/ui/card\"\r\n\r\nexport default function MiniCard() {\r\n  return (\r\n    <Card className=\"w-60 p-4\">\r\n      <CardContent className=\"flex flex-col gap-3\">\r\n        <p className=\"text-sm text-muted-foreground\">Random number</p>\r\n        <p className=\"text-2xl font-bold\">\r\n          {Math.random().toFixed(4)}\r\n        </p>\r\n        <Button size=\"sm\" variant=\"outline\">\r\n          Regenerate\r\n        </Button>\r\n      </CardContent>\r\n    </Card>\r\n  )\r\n}`;\r\n\r\nexport default function CodeBlockScrollable() {\r\n  return (\r\n    <div className=\"w-full max-w-lg\">\r\n      <CodeBlock\r\n        code={code}\r\n        filename=\"number-generator.tsx\"\r\n        language=\"tsx\"\r\n        showLineNumbers\r\n        scrollable\r\n        maxHeight={260}\r\n      />\r\n    </div>\r\n  );\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/code-block/code-block-02.tsx"
+    }
+  ],
+  "categories": [
+    "code-block"
+  ],
+  "type": "registry:component"
+}

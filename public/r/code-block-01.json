@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-01",
+  "title": "Code Block 01 - Default",
+  "description": "Code Block example: Default. Built from button, code-block.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/code-block/code-block-01.tsx",
+      "content": "import { CodeBlock } from \"@/components/ui/code-block\";\r\n\r\nconst code = `import { Button } from \"@/components/ui/button\"\r\n\r\nexport function MyComponent() {\r\n  return <Button>Click me</Button>\r\n}`;\r\n\r\nexport default function CodeBlockDefault() {\r\n  return (\r\n    <div className=\"w-full max-w-lg\">\r\n      <CodeBlock code={code} filename=\"index.tsx\" language=\"tsx\" />\r\n    </div>\r\n  );\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/code-block/code-block-01.tsx"
+    }
+  ],
+  "categories": [
+    "code-block"
+  ],
+  "type": "registry:component"
+}

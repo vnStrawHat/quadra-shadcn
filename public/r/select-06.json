@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-06",
+  "title": "Select-06 - Select with multiple options",
+  "description": "Select example: Select with multiple options. Built from label, multi-select.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/label.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/multi-select.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/quadra-shadcn/select/select-06.tsx",
+      "content": "import { Label } from '@/components/ui/label'\r\nimport type { Option } from '@/components/ui/multi-select'\r\nimport MultipleSelector from '@/components/ui/multi-select'\r\n\r\nconst technologies: Option[] = [\r\n  {\r\n    value: 'frontend',\r\n    label: 'Frontend Development'\r\n  },\r\n  {\r\n    value: 'backend',\r\n    label: 'Backend Development'\r\n  },\r\n  {\r\n    value: 'fullstack',\r\n    label: 'Full Stack'\r\n  },\r\n  {\r\n    value: 'mobile',\r\n    label: 'Mobile Development'\r\n  },\r\n  {\r\n    value: 'ai_ml',\r\n    label: 'AI & Machine Learning'\r\n  },\r\n  {\r\n    value: 'data_science',\r\n    label: 'Data Science'\r\n  },\r\n  {\r\n    value: 'cloud',\r\n    label: 'Cloud Computing'\r\n  },\r\n  {\r\n    value: 'devops',\r\n    label: 'DevOps'\r\n  },\r\n  {\r\n    value: 'cybersecurity',\r\n    label: 'Cybersecurity',\r\n    disable: true\r\n  },\r\n  {\r\n    value: 'blockchain',\r\n    label: 'Blockchain'\r\n  },\r\n  {\r\n    value: 'iot',\r\n    label: 'Internet of Things (IoT)'\r\n  },\r\n  {\r\n    value: 'ar_vr',\r\n    label: 'AR / VR'\r\n  },\r\n  {\r\n    value: 'game_dev',\r\n    label: 'Game Development'\r\n  },\r\n  {\r\n    value: 'web3',\r\n    label: 'Web3',\r\n    disable: true\r\n  },\r\n  {\r\n    value: 'testing',\r\n    label: 'Software Testing'\r\n  },\r\n  {\r\n    value: 'ui_ux',\r\n    label: 'UI / UX Design'\r\n  }\r\n]\r\n\r\nconst MultipleSelectWithPlaceholderDemo = () => {\r\n  return (\r\n    <div className='w-full max-w-xs space-y-2'>\r\n      <Label>Technology Preferences</Label>\r\n      <MultipleSelector\r\n        commandProps={{\r\n          label: 'Select technologies'\r\n        }}\r\n        defaultOptions={technologies}\r\n        placeholder='Select technologies'\r\n        emptyIndicator={<p className='text-center text-sm'>No results found</p>}\r\n        className='w-full'\r\n      />\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default MultipleSelectWithPlaceholderDemo\r\n",
+      "type": "registry:component",
+      "target": "components/quadra-shadcn/select/select-06.tsx"
+    }
+  ],
+  "categories": [
+    "select"
+  ],
+  "type": "registry:component"
+}
