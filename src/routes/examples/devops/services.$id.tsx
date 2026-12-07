@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, createFileRoute, notFound } from "@tanstack/react-router"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
-import { ChevronDown, GitBranch, History, Layers, RotateCw, ScrollText, ShieldCheck, Timer, TriangleAlert } from "lucide-react"
+import { ChevronDown, GitBranch, History, Layers, RotateCw, ScrollText } from "lucide-react"
 import { toast as sonner } from "sonner"
 
 import type { ChartConfig } from "@/components/ui/chart"
@@ -59,8 +59,8 @@ export const Route = createFileRoute("/examples/devops/services/$id")({
 })
 
 const usageConfig = {
-  cpu: { label: "CPU %", color: "var(--chart-1)" },
-  memory: { label: "Memory %", color: "var(--chart-3)" },
+  cpu: { label: "CPU %", color: "var(--primary)" },
+  memory: { label: "Memory %", color: "var(--muted-foreground)" },
 } satisfies ChartConfig
 
 // Line 10 of the manifest is `replicas:`; a constant keeps CodeBlock's effect from re-running.
@@ -96,13 +96,13 @@ function ServicePage() {
       <div className="flex flex-col gap-4 p-4 md:flex-row md:items-start md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">{service.name}</h1>
+            <h1 className="font-mono text-2xl font-medium">{service.name}</h1>
             <Badge variant="outline">
               <span className={cn("size-1.5 rounded-full", healthDot[service.health])} />
               {healthLabel[service.health]}
             </Badge>
             <Badge variant="secondary">{service.version}</Badge>
-            {service.tier === "critical" && <Badge variant="destructive">critical</Badge>}
+            {service.tier === "critical" && <Badge variant="outline">critical tier</Badge>}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{service.description}</p>
           <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
@@ -121,7 +121,7 @@ function ServicePage() {
               <div className="flex flex-col gap-3">
                 <div className="flex items-baseline justify-between">
                   <p className="font-medium">Replicas</p>
-                  <span className="text-2xl font-semibold tabular-nums">{draft}</span>
+                  <span className="text-2xl font-medium tabular-nums">{draft}</span>
                 </div>
                 <Slider
                   min={1}
@@ -179,13 +179,13 @@ function ServicePage() {
       <Card className={cn(panel, joined)}>
         <div className={cn("grid sm:grid-cols-2 lg:grid-cols-4", joined)}>
           {[
-            { label: "Availability (30d)", value: `${service.availability.toFixed(3)}%`, hint: `SLO ${service.sloTarget}%`, icon: ShieldCheck },
-            { label: "p95 latency", value: `${service.latencyP95} ms`, hint: "target 300 ms", icon: Timer },
-            { label: "Error rate", value: `${service.errorRate.toFixed(2)}%`, hint: "5xx / all", icon: TriangleAlert },
-            { label: "Replicas", value: `${replicas}`, hint: `max ${service.maxReplicas}`, icon: Layers },
+            { label: "Availability (30d)", value: `${service.availability.toFixed(3)}%`, hint: `SLO ${service.sloTarget}%` },
+            { label: "p95 latency", value: `${service.latencyP95} ms`, hint: "target 300 ms" },
+            { label: "Error rate", value: `${service.errorRate.toFixed(2)}%`, hint: "5xx / all" },
+            { label: "Replicas", value: `${replicas}`, hint: `max ${service.maxReplicas}` },
           ].map((m) => (
-            <Stat key={m.label} label={m.label} value={m.value} icon={m.icon}>
-              <span className="text-xs text-muted-foreground">{m.hint}</span>
+            <Stat key={m.label} label={m.label} value={m.value}>
+              {m.hint}
             </Stat>
           ))}
         </div>
@@ -211,8 +211,8 @@ function ServicePage() {
                     <YAxis domain={[0, 100]} tickLine={false} axisLine={false} width={32} />
                     <ChartTooltip content={<ChartTooltipContent />} />
                     <ChartLegend content={<ChartLegendContent />} />
-                    <Line dataKey="cpu" type="monotone" stroke="var(--color-cpu)" strokeWidth={2} dot={false} />
-                    <Line dataKey="memory" type="monotone" stroke="var(--color-memory)" strokeWidth={2} dot={false} />
+                    <Line dataKey="cpu" type="monotone" stroke="var(--color-cpu)" strokeWidth={1.5} dot={false} />
+                    <Line dataKey="memory" type="monotone" stroke="var(--color-memory)" strokeWidth={1.5} strokeDasharray="4 3" dot={false} />
                   </LineChart>
                 </ChartContainer>
               </CardContent>

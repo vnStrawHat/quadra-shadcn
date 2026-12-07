@@ -102,14 +102,11 @@ const healthText: Record<Health, string> = {
   down: "text-red-600 dark:text-red-400",
 }
 
-// Badge 06: a status badge whose dot pings.
+// A status badge: its dot holds still, as most services are not changing right now.
 function HealthBadge({ health }: { health: Health }) {
   return (
     <Badge variant="outline" className={cn("gap-1.5", healthText[health])}>
-      <span className="relative flex size-2">
-        <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60", healthDot[health])} />
-        <span className={cn("relative inline-flex size-2 rounded-full", healthDot[health])} />
-      </span>
+      <span className={cn("size-1.5 rounded-full", healthDot[health])} />
       {healthLabel[health]}
     </Badge>
   )
@@ -372,7 +369,7 @@ function ServicesPage() {
   return (
     <>
       <div className="p-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Services</h1>
+        <h1 className="text-2xl font-medium">Services</h1>
         <p className="text-sm text-muted-foreground">Right-click a row for quick actions.</p>
       </div>
 
@@ -448,7 +445,7 @@ function ServicesPage() {
           </div>
         </div>
 
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={moveColumn}>
+        <DndContext id="services-columns" sensors={sensors} collisionDetection={closestCenter} onDragEnd={moveColumn}>
           <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0 [&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r">
             <TableHeader className="bg-muted/50">
               {table.getHeaderGroups().map((group) => (

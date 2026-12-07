@@ -52,14 +52,15 @@ for the other way.
   palette.
 - `/examples/devops` (Nimbus Ops): overview, services table and detail
   (scale, restart, roll back, YAML), deployments (stage-by-stage simulation,
-  confetti on success), incidents (timeline, postmortem questionnaire), logs
+  a toast when it goes live), incidents (timeline, postmortem questionnaire), logs
   (menubar, level toggles, live tail, resizable panes), metrics, infrastructure,
   on-call, settings.
 - `/examples/k8s` (Fleet): a dense Kubernetes dashboard built from a few parts:
   sidebar, data tables (sort, filter, paging), a resource sheet with tabs (overview,
   pods, events, YAML), stat cards, charts, breadcrumb, a ⌘K palette and status
   badges. A namespace select filters every page; `?open=<name>` opens a sheet.
-- The first two use 64 of the 66 `ui/*` files (not `direction` or `icons`). Mock
+- The first two use 60 of the 66 `ui/*` files (not `animated-grid-pattern`,
+  `aspect-ratio`, `confetti`, `direction`, `icons` or `marquee`). Mock
   data is fixed, so server and browser render the same; state resets on a page
   change. The root mounts sonner's plain `Toaster`; each example mounts its own
   themed `ui/sonner` Toaster with an id and sends its toasts there.

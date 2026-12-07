@@ -30,10 +30,9 @@ import { useTheme } from "next-themes"
 import { toast as sonner } from "sonner"
 
 import type { Env } from "@/examples/devops/data"
-import { environments, healthDot, incidents, sonnerId, ticker } from "@/examples/devops/data"
+import { environments, incidents, sonnerId } from "@/examples/devops/data"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -54,7 +53,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
-import { Marquee } from "@/components/ui/marquee"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -201,7 +199,7 @@ function DevopsLayout() {
             <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <CloudCog className="size-4" />
             </span>
-            <span className="truncate font-semibold group-data-[collapsible=icon]:hidden">Nimbus Ops</span>
+            <span className="truncate font-medium group-data-[collapsible=icon]:hidden">Nimbus Ops</span>
           </Link>
         </SidebarHeader>
 
@@ -245,9 +243,7 @@ function DevopsLayout() {
                             <item.icon />
                             <span className="flex-1">{item.title}</span>
                             {!!item.badge && (
-                              <Badge variant="destructive" className="h-4 min-w-4 px-1 text-[10px] font-semibold">
-                                {item.badge}
-                              </Badge>
+                              <span className="font-mono text-xs text-destructive tabular-nums">{item.badge}</span>
                             )}
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
@@ -425,18 +421,6 @@ function DevopsLayout() {
             </Button>
           </div>
         </header>
-
-        <div className="border-b bg-muted/30">
-          <Marquee pauseOnHover className="py-1.5 [--duration:50s]">
-            {ticker.map((t) => (
-              <div key={t.label} className="flex items-center gap-2 text-xs whitespace-nowrap">
-                <span className={cn("size-1.5 rounded-full", healthDot[t.health])} />
-                <span className="font-medium">{t.label}</span>
-                <span className="text-muted-foreground">{t.value}</span>
-              </div>
-            ))}
-          </Marquee>
-        </div>
 
         {/* Every page runs edge to edge: a padded title, then one card split into cells */}
         <div className="flex min-w-0 flex-1 flex-col">

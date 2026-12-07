@@ -33,7 +33,7 @@ function OnCallPage() {
   return (
     <>
       <div className="p-4">
-        <h1 className="text-2xl font-semibold tracking-tight">On-call</h1>
+        <h1 className="text-2xl font-medium">On-call</h1>
         <p className="mt-1 text-sm text-muted-foreground">Who gets paged, and who is next.</p>
       </div>
 

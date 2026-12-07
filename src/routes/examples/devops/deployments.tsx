@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router"
 import { Check, Circle, CircleSlash, GitCommitHorizontal, Rocket, Undo2, X } from "lucide-react"
 import { toast as sonner } from "sonner"
 
-import type { ConfettiRef } from "@/components/ui/confetti"
 import type { Deployment, Stage, StageStatus } from "@/examples/devops/data"
 import { deployments as seed, pipelineLog, services, sonnerId } from "@/examples/devops/data"
 import { cell, head, joined, panel } from "@/examples/devops/panel"
@@ -12,7 +11,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { CodeBlock } from "@/components/ui/code-block"
-import { Confetti } from "@/components/ui/confetti"
 import {
   Dialog,
   DialogClose,
@@ -46,9 +44,6 @@ import { toast } from "@/components/ui/toast"
 export const Route = createFileRoute("/examples/devops/deployments")({
   component: DeploymentsPage,
 })
-
-// A stable object: Confetti recreates its canvas instance whenever globalOptions changes identity.
-const confettiGlobal = { resize: true, useWorker: true }
 
 const serviceItems = services.map((s) => ({ value: s.id, label: s.name }))
 
@@ -106,7 +101,6 @@ function DeploymentsPage() {
   const [version, setVersion] = useState("v4.10.0")
   const [strategy, setStrategy] = useState<Deployment["strategy"]>("canary")
   const [smoke, setSmoke] = useState(true)
-  const confetti = useRef<ConfettiRef>(null)
   // Rollouts started here that the user aborted; their timer stops on its next tick.
   const aborted = useRef<Set<string>>(new Set())
 
@@ -176,10 +170,7 @@ function DeploymentsPage() {
 
     void toast.promise(rollout, {
       loading: { title: `Deploying ${service} ${version}`, description: `${strategy} rollout to production` },
-      success: () => {
-        void confetti.current?.fire({ particleCount: 140, spread: 90, origin: { y: 0.7 } })
-        return { title: `${service} ${version} is live`, description: "All stages passed." }
-      },
+      success: { title: `${service} ${version} is live`, description: "All stages passed." },
       error: { title: `${service} ${version} aborted`, description: "Traffic stays on the previous release." },
     })
   }
@@ -202,16 +193,9 @@ function DeploymentsPage() {
 
   return (
     <>
-      <Confetti
-        ref={confetti}
-        manualstart
-        globalOptions={confettiGlobal}
-        className="pointer-events-none fixed inset-0 z-100 size-full"
-      />
-
       <div className="flex flex-col gap-4 p-4 md:flex-row md:items-start md:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Deployments</h1>
+          <h1 className="text-2xl font-medium">Deployments</h1>
           <p className="mt-1 text-sm text-muted-foreground">Pipelines across all services. Click a row for its stages and build log.</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>

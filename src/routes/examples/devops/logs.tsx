@@ -89,7 +89,7 @@ function LogsPage() {
     <>
       <div className="flex flex-col gap-4 p-4 md:flex-row md:items-start md:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Logs</h1>
+          <h1 className="text-2xl font-medium">Logs</h1>
           <p className="text-sm text-muted-foreground">
             {visible.length} of {lines.length} lines · last {range}
           </p>

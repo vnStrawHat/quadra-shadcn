@@ -268,7 +268,7 @@ export const incidents: Array<Incident> = [
 export const severityClass: Record<Severity, string> = {
   SEV1: "bg-red-500/15 text-red-600 dark:text-red-400",
   SEV2: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  SEV3: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
+  SEV3: "bg-muted text-muted-foreground",
 }
 
 // --- Logs --------------------------------------------------------------------
@@ -329,7 +329,7 @@ export const initialLogs: Array<LogLine> = Array.from({ length: 120 }, (_, i) =>
 
 export const logLevelClass: Record<LogLevel, string> = {
   debug: "text-muted-foreground",
-  info: "text-sky-600 dark:text-sky-400",
+  info: "text-foreground",
   warn: "text-amber-600 dark:text-amber-400",
   error: "text-red-600 dark:text-red-400",
 }
@@ -349,10 +349,10 @@ export const traffic = Array.from({ length: 24 }, (_, h) => {
 })
 
 export const statusCodes = [
-  { code: "2xx", share: 94.1, fill: "var(--color-2xx)" },
-  { code: "3xx", share: 3.2, fill: "var(--color-3xx)" },
-  { code: "4xx", share: 2.1, fill: "var(--color-4xx)" },
-  { code: "5xx", share: 0.6, fill: "var(--color-5xx)" },
+  { code: "2xx", share: 94.1 },
+  { code: "3xx", share: 3.2 },
+  { code: "4xx", share: 2.1 },
+  { code: "5xx", share: 0.6 },
 ]
 
 export const deploysPerDay = [
@@ -432,23 +432,13 @@ export const platformSchedule = [
   ["ada", "ada", "ada", "jun", "jun", "priya", "priya"],
 ]
 
-// --- Status ticker -----------------------------------------------------------
-
-export const ticker = [
-  { label: "api-gateway", value: "84 ms p95", health: "healthy" as Health },
-  { label: "billing", value: "1.84% errors", health: "degraded" as Health },
-  { label: "notifications", value: "0/6 pods", health: "down" as Health },
-  { label: "search", value: "99.94% uptime", health: "healthy" as Health },
-  { label: "checkout", value: "312 orders/min", health: "healthy" as Health },
-  { label: "analytics-ingest", value: "lag 2.1M", health: "degraded" as Health },
-  { label: "auth", value: "42 ms p95", health: "healthy" as Health },
-]
+// --- Platform changes --------------------------------------------------------
 
 export const releases = [
-  { title: "Canary analysis now gates billing", body: "Error rate and p95 are checked at 25% and 50% before promotion.", tag: "Pipelines", accent: "from-sky-500/20" },
-  { title: "Kubernetes 1.31 on staging", body: "Production clusters follow on the 12th after a week of soak.", tag: "Clusters", accent: "from-violet-500/20" },
-  { title: "Log retention raised to 30 days", body: "Error and warn levels are kept for 90 days.", tag: "Logs", accent: "from-emerald-500/20" },
-  { title: "New on-call handoff checklist", body: "Every handoff now posts open incidents to #oncall.", tag: "On-call", accent: "from-amber-500/20" },
+  { title: "Canary analysis now gates billing", body: "Error rate and p95 are checked at 25% and 50% before promotion.", tag: "Pipelines" },
+  { title: "Kubernetes 1.31 on staging", body: "Production clusters follow on the 12th after a week of soak.", tag: "Clusters" },
+  { title: "Log retention raised to 30 days", body: "Error and warn levels are kept for 90 days.", tag: "Logs" },
+  { title: "New on-call handoff checklist", body: "Every handoff now posts open incidents to #oncall.", tag: "On-call" },
 ]
 
 export const envVars = `# billing · production

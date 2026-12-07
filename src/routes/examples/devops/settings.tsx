@@ -39,7 +39,7 @@ function SettingsPage() {
   return (
     <>
       <div className="p-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Environment settings</h1>
+        <h1 className="text-2xl font-medium">Environment settings</h1>
         <p className="mt-1 text-sm text-muted-foreground">Production · applies to every service in this environment.</p>
       </div>
 
