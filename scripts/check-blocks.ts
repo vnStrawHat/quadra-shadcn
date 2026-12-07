@@ -9,7 +9,7 @@ const problems: Array<string> = []
 const categories = new Set(blockCategories.map((c) => c.name))
 const masters = new Set(masterCategories.map((m) => m.name))
 
-if (blocks.length !== 16) problems.push(`${blocks.length} blocks, not 16`)
+if (blocks.length !== 13) problems.push(`${blocks.length} blocks, not 13`)
 if (new Set(blocks.map((b) => b.name)).size !== blocks.length) problems.push("duplicate block names")
 
 // The patterns of the code explorer's raw-source glob in src/docs/block-view.tsx.

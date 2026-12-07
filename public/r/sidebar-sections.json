@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sidebar-sections",
   "title": "Sidebar Sections - Collapsible Dashboard Sidebar",
-  "description": "A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour, after the Collapsible 02 component.",
+  "description": "A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour.",
   "dependencies": [
     "lucide-react@0.562.0"
   ],

@@ -156,12 +156,9 @@ Installed to components/ui/<name>.tsx; the parts are what the file exports.
 
 Whole pages or sections, installed to components/quadra-shadcn/blocks/<name>/.
 
-- sidebar-01 (Sidebars): A collapsible sidebar navigation with grouped menus, icons, and upgrade CTA, perfect for admin dashboards to organize pages, widgets, and apps while keeping workflows fast and intuitive.
-- sidebar-floating (Sidebars): A floating sidebar that collapses to icons with tooltips, a team switcher, nested groups that open in place and the user's menu at the foot.
-- sidebar-inset (Sidebars): An inset sidebar with the page as a rounded card beside it: search, counts on the inbox, projects with their own menu and a usage card.
-- sidebar-dual-panel (Sidebars): An icon rail that picks the app and a panel that lists and filters its items. Collapsing it leaves the rail.
-- sidebar-file-tree (Sidebars): A file tree for docs or code with a version switcher, folders that open in place and a filter that opens every folder holding a match.
-- sidebar-sections (Sidebars): A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour, after the Collapsible 02 component.
+- sidebar-inset (Sidebars): An inset sidebar with the page as a rounded card beside it: a workspace switcher, search, counts, sections that fold away and the user's menu, beside a skeleton page. It collapses to a rail of icons.
+- sidebar-bordered (Sidebars): A sidebar set off from the page by a border: the Quadra shadcn logo with the toggle at the top above a full-width separator, counts, sections that fold away and the user's menu at the foot, opening beside the sidebar, next to a skeleton page. It collapses to a rail of icons.
+- sidebar-sections (Sidebars): A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour.
 - sidebar-branches (Sidebars): A CRM sidebar whose lists hang off their section on curved branches, with counts on the right and the active item on a muted background.
 - sidebar-projects (Sidebars): A project sidebar of lettered tiles whose views hang off them on square branches, each view with an icon and a count.
 - forgot-password-01 (Forgot Password): A minimal password recovery page that lets users request a secure reset link via email, helping reduce friction and support issues in authentication flows.

@@ -97,51 +97,11 @@ export const blockCategories: Array<BlockCategory> = [
 
 export const blocks: Array<Block> = [
   {
-    "name": "sidebar-01",
-    "folder": "sidebar-01",
-    "entry": "src/components/quadra-shadcn/blocks/sidebar-01/page.tsx",
-    "title": "Sidebar 01 - Admin Dashboard Sidebar",
-    "description": "A collapsible sidebar navigation with grouped menus, icons, and upgrade CTA, perfect for admin dashboards to organize pages, widgets, and apps while keeping workflows fast and intuitive.",
-    "category": "sidebars",
-    "masterCategory": "dashboard-ui",
-    "createdAt": "2025-12-12T18:53:10+05:30",
-    "files": [
-      {
-        "path": "src/components/quadra-shadcn/blocks/sidebar-01/page.tsx",
-        "target": "components/quadra-shadcn/blocks/sidebar-01/page.tsx"
-      },
-      {
-        "path": "src/assets/logo/logo.tsx",
-        "target": "assets/logo/logo.tsx"
-      },
-      {
-        "path": "src/components/quadra-shadcn/blocks/sidebar-01/nav-main.tsx",
-        "target": "components/quadra-shadcn/blocks/sidebar-01/nav-main.tsx"
-      }
-    ]
-  },
-  {
-    "name": "sidebar-floating",
-    "folder": "sidebar-floating",
-    "entry": "src/components/quadra-shadcn/blocks/sidebar-floating/page.tsx",
-    "title": "Sidebar Floating - Collapsible Icon Sidebar",
-    "description": "A floating sidebar that collapses to icons with tooltips, a team switcher, nested groups that open in place and the user's menu at the foot.",
-    "category": "sidebars",
-    "masterCategory": "dashboard-ui",
-    "createdAt": "2026-12-05T00:00:00+07:00",
-    "files": [
-      {
-        "path": "src/components/quadra-shadcn/blocks/sidebar-floating/page.tsx",
-        "target": "components/quadra-shadcn/blocks/sidebar-floating/page.tsx"
-      }
-    ]
-  },
-  {
     "name": "sidebar-inset",
     "folder": "sidebar-inset",
     "entry": "src/components/quadra-shadcn/blocks/sidebar-inset/page.tsx",
-    "title": "Sidebar Inset - Issue Tracker Sidebar",
-    "description": "An inset sidebar with the page as a rounded card beside it: search, counts on the inbox, projects with their own menu and a usage card.",
+    "title": "Sidebar Inset - CRM Sidebar",
+    "description": "An inset sidebar with the page as a rounded card beside it: a workspace switcher, search, counts, sections that fold away and the user's menu, beside a skeleton page. It collapses to a rail of icons.",
     "category": "sidebars",
     "masterCategory": "dashboard-ui",
     "createdAt": "2026-12-05T00:00:00+07:00",
@@ -149,42 +109,26 @@ export const blocks: Array<Block> = [
       {
         "path": "src/components/quadra-shadcn/blocks/sidebar-inset/page.tsx",
         "target": "components/quadra-shadcn/blocks/sidebar-inset/page.tsx"
+      }
+    ]
+  },
+  {
+    "name": "sidebar-bordered",
+    "folder": "sidebar-bordered",
+    "entry": "src/components/quadra-shadcn/blocks/sidebar-bordered/page.tsx",
+    "title": "Sidebar Bordered - CRM Sidebar With Logo",
+    "description": "A sidebar set off from the page by a border: the Quadra shadcn logo with the toggle at the top above a full-width separator, counts, sections that fold away and the user's menu at the foot, opening beside the sidebar, next to a skeleton page. It collapses to a rail of icons.",
+    "category": "sidebars",
+    "masterCategory": "dashboard-ui",
+    "createdAt": "2026-12-07T00:00:00+07:00",
+    "files": [
+      {
+        "path": "src/components/quadra-shadcn/blocks/sidebar-bordered/page.tsx",
+        "target": "components/quadra-shadcn/blocks/sidebar-bordered/page.tsx"
       },
       {
         "path": "src/assets/logo/logo.tsx",
         "target": "assets/logo/logo.tsx"
-      }
-    ]
-  },
-  {
-    "name": "sidebar-dual-panel",
-    "folder": "sidebar-dual-panel",
-    "entry": "src/components/quadra-shadcn/blocks/sidebar-dual-panel/page.tsx",
-    "title": "Sidebar Dual Panel - Icon Rail with List",
-    "description": "An icon rail that picks the app and a panel that lists and filters its items. Collapsing it leaves the rail.",
-    "category": "sidebars",
-    "masterCategory": "dashboard-ui",
-    "createdAt": "2026-12-05T00:00:00+07:00",
-    "files": [
-      {
-        "path": "src/components/quadra-shadcn/blocks/sidebar-dual-panel/page.tsx",
-        "target": "components/quadra-shadcn/blocks/sidebar-dual-panel/page.tsx"
-      }
-    ]
-  },
-  {
-    "name": "sidebar-file-tree",
-    "folder": "sidebar-file-tree",
-    "entry": "src/components/quadra-shadcn/blocks/sidebar-file-tree/page.tsx",
-    "title": "Sidebar File Tree - Docs Explorer",
-    "description": "A file tree for docs or code with a version switcher, folders that open in place and a filter that opens every folder holding a match.",
-    "category": "sidebars",
-    "masterCategory": "dashboard-ui",
-    "createdAt": "2026-12-05T00:00:00+07:00",
-    "files": [
-      {
-        "path": "src/components/quadra-shadcn/blocks/sidebar-file-tree/page.tsx",
-        "target": "components/quadra-shadcn/blocks/sidebar-file-tree/page.tsx"
       }
     ]
   },
@@ -193,7 +137,7 @@ export const blocks: Array<Block> = [
     "folder": "sidebar-sections",
     "entry": "src/components/quadra-shadcn/blocks/sidebar-sections/page.tsx",
     "title": "Sidebar Sections - Collapsible Dashboard Sidebar",
-    "description": "A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour, after the Collapsible 02 component.",
+    "description": "A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour.",
     "category": "sidebars",
     "masterCategory": "dashboard-ui",
     "createdAt": "2026-12-05T00:00:00+07:00",

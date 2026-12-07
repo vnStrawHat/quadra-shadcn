@@ -208,12 +208,9 @@ Each is one `page.tsx` on `ui/sidebar`, lucide and local avatars.
 
 | Block | Variant / collapse | What it shows |
 | --- | --- | --- |
-| `sidebar-01` | default, slides away | grouped menus with icons and an upgrade card, on the page background |
-| `sidebar-floating` | floating, to icons, rail | team switcher, groups that open in place, user menu at the foot; tooltips in icon mode, and clicking a group there opens the sidebar and the group |
-| `sidebar-inset` | inset, slides away | the page as a rounded card; search, counts, projects with a menu on hover and an add button, a usage card |
-| `sidebar-dual-panel` | to icons (the rail stays) | an icon rail picks the app, a panel lists and filters its items (search, unread only); the hidden panel is `inert` while collapsed |
-| `sidebar-file-tree` | default, slides away, rail | version switcher, a nested file tree, a filter that opens every folder holding a match |
-| `sidebar-sections` | default, slides away, rail | Collapsible 02 (Dashboard Sidebar) as a page: sections that open on their own, icons, counts, the active item in the primary colour, a user menu; its line runs through the middle of the section icon |
+| `sidebar-inset` | inset, to icons (tooltips) | a CRM with the page, a skeleton, as a rounded card; workspace switcher, search, counts, sections that fold away, a list that fades out under the footer, the user's menu with status and dark mode |
+| `sidebar-bordered` | default (a border on the right), to icons (tooltips) | the same CRM sidebar with the Quadra shadcn logo and the toggle at the top set apart by a separator that runs to the border, and only the user's menu at the foot, opening to the right; the page a skeleton |
+| `sidebar-sections` | default, slides away, rail | sections that open on their own, icons, counts, the active item in the primary colour, a user menu; its line runs through the middle of the section icon |
 | `sidebar-branches` | default, slides away, rail | lists hang off their section on curved branches (a line from the middle of the section icon, a rounded elbow into each item), counts on the right, the active item on a muted background |
 | `sidebar-projects` | default, slides away, rail | lettered project tiles whose views hang off them on square branches, each view with an icon and an optional count |
 

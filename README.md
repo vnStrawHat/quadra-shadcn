@@ -49,7 +49,7 @@ know it by name:
 ```
 
 ```sh
-bunx --bun shadcn@latest add @quadra-shadcn/button @quadra-shadcn/sidebar-floating
+bunx --bun shadcn@latest add @quadra-shadcn/button @quadra-shadcn/sidebar-inset
 bunx --bun shadcn@latest search @quadra-shadcn -q table
 bunx --bun shadcn@latest view @quadra-shadcn/data-table-01
 bunx --bun shadcn@latest mcp init --client claude   # or cursor, vscode, codex, opencode
