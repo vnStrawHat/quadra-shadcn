@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/input/input-17.tsx",
-      "content": "import { Input } from \"@/components/ui/input\"\r\nimport { Label } from \"@/components/ui/label\"\r\n\r\nconst InputWithLabelDemo = () => {\r\n    return (\r\n        <div className=\"grid w-full max-w-sm items-center gap-1.5\">\r\n            <Label htmlFor=\"email\">Label</Label>\r\n            <Input type=\"email\" id=\"email\" placeholder=\"example@quadra-shadcn.com\" />\r\n        </div>\r\n    )\r\n}\r\n\r\nexport default InputWithLabelDemo\r\n",
+      "content": "import { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\n\nconst InputWithLabelDemo = () => {\n    return (\n        <div className=\"grid w-full max-w-sm items-center gap-1.5\">\n            <Label htmlFor=\"email\">Label</Label>\n            <Input type=\"email\" id=\"email\" placeholder=\"example@quadra-shadcn.com\" />\n        </div>\n    )\n}\n\nexport default InputWithLabelDemo\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/input/input-17.tsx"
     }

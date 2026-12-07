@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/label/label-05.tsx",
-      "content": "import { Label } from '@/components/ui/label'\r\nimport { Switch } from '@/components/ui/switch'\r\n\r\nconst LabelWithSwitch = () => {\r\n  return (\r\n    <div className='flex items-center space-x-2'>\r\n      <Switch id='email-notification' className='cursor-pointer' />\r\n      <Label htmlFor='email-notification' className='cursor-pointer'>Email notifications</Label>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default LabelWithSwitch\r\n",
+      "content": "import { Label } from '@/components/ui/label'\nimport { Switch } from '@/components/ui/switch'\n\nconst LabelWithSwitch = () => {\n  return (\n    <div className='flex items-center space-x-2'>\n      <Switch id='email-notification' className='cursor-pointer' />\n      <Label htmlFor='email-notification' className='cursor-pointer'>Email notifications</Label>\n    </div>\n  )\n}\n\nexport default LabelWithSwitch\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/label/label-05.tsx"
     }

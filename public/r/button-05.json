@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-05.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\r\n\r\nconst ButtonFigmaDemo = () => {\r\n  return (\r\n    <>\r\n      <span className=\"inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#F24E1E] via-[#A259FF] to-[#1ABCFE] py-[1px] px-[0.5px]\">\r\n        <Button className=\"bg-background hover:bg-background text-foreground\">\r\n          <img\r\n            src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/svgs/icon-figma.svg\"\r\n            alt=\"figma\"\r\n            className=\"h-4 w-4\"\r\n          />\r\n          Get Figma File\r\n        </Button>\r\n      </span>\r\n    </>\r\n  );\r\n};\r\n\r\nexport default ButtonFigmaDemo;\r\n",
+      "content": "import { Button } from \"@/components/ui/button\";\n\nconst ButtonFigmaDemo = () => {\n  return (\n    <>\n      <span className=\"inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#F24E1E] via-[#A259FF] to-[#1ABCFE] py-[1px] px-[0.5px]\">\n        <Button className=\"bg-background hover:bg-background text-foreground\">\n          <img\n            src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/svgs/icon-figma.svg\"\n            alt=\"figma\"\n            className=\"h-4 w-4\"\n          />\n          Get Figma File\n        </Button>\n      </span>\n    </>\n  );\n};\n\nexport default ButtonFigmaDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-05.tsx"
     }

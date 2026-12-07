@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/label/label-02.tsx",
-      "content": "import { useId } from 'react'\r\nimport { Input } from '@/components/ui/input'\r\nimport { Label } from '@/components/ui/label'\r\n\r\nconst LabelWithInput = () => {\r\n  const id = useId()\r\n\r\n  return (\r\n    <div className='w-full max-w-xs space-y-2'>\r\n      <Label htmlFor={id}>Password</Label>\r\n      <Input id={id} type='password' placeholder='••••••••' />\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default LabelWithInput\r\n",
+      "content": "import { useId } from 'react'\nimport { Input } from '@/components/ui/input'\nimport { Label } from '@/components/ui/label'\n\nconst LabelWithInput = () => {\n  const id = useId()\n\n  return (\n    <div className='w-full max-w-xs space-y-2'>\n      <Label htmlFor={id}>Password</Label>\n      <Input id={id} type='password' placeholder='••••••••' />\n    </div>\n  )\n}\n\nexport default LabelWithInput\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/label/label-02.tsx"
     }

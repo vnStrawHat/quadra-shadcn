@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/avatar/avatar-01.tsx",
-      "content": "import { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\";\r\nconst DefaultAvatarDemo = () => {\r\n  return (\r\n    <div className=\"flex items-center justify-center px-4\">\r\n      <div className=\"flex flex-row justify-center items-center gap-3\">\r\n        <Avatar>\r\n          <AvatarImage\r\n            src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/profiles/user-1.jpg\"\r\n            alt=\"user\"\r\n          />\r\n          <AvatarFallback className=\"text-sm font-medium\">CN</AvatarFallback>\r\n        </Avatar>\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default DefaultAvatarDemo;\r\n",
+      "content": "import { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\";\nconst DefaultAvatarDemo = () => {\n  return (\n    <div className=\"flex items-center justify-center px-4\">\n      <div className=\"flex flex-row justify-center items-center gap-3\">\n        <Avatar>\n          <AvatarImage\n            src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/profiles/user-1.jpg\"\n            alt=\"user\"\n          />\n          <AvatarFallback className=\"text-sm font-medium\">CN</AvatarFallback>\n        </Avatar>\n      </div>\n    </div>\n  );\n};\n\nexport default DefaultAvatarDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/avatar/avatar-01.tsx"
     }

@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/spinner/spinner-01.tsx",
-      "content": "import { Spinner } from \"@/components/ui/spinner\";\r\n\r\nexport default function SpinnerDefault() {\r\n  return <Spinner />;\r\n}\r\n",
+      "content": "import { Spinner } from \"@/components/ui/spinner\";\n\nexport default function SpinnerDefault() {\n  return <Spinner />;\n}\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/spinner/spinner-01.tsx"
     }

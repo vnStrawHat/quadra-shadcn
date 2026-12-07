@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/badge/badge-06.tsx",
-      "content": "\r\nimport { Badge } from '@/components/ui/badge'\r\n\r\nconst ErrorBadgeDemo = () => {\r\n  return (\r\n    <Badge variant='destructive'>Error</Badge>\r\n  )\r\n}\r\n\r\nexport default ErrorBadgeDemo\r\n",
+      "content": "\nimport { Badge } from '@/components/ui/badge'\n\nconst ErrorBadgeDemo = () => {\n  return (\n    <Badge variant='destructive'>Error</Badge>\n  )\n}\n\nexport default ErrorBadgeDemo\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/badge/badge-06.tsx"
     }

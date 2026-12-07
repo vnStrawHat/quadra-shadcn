@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/avatar/avatar-06.tsx",
-      "content": "\r\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\";\r\nconst FallbackDemo = () => {\r\n  return (\r\n    <div className=\"flex items-center justify-center px-4\">\r\n      <Avatar>\r\n        <AvatarFallback className=\"bg-blue-200 text-blue-500 font-medium\">WP</AvatarFallback>\r\n      </Avatar>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default FallbackDemo;\r\n",
+      "content": "\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\";\nconst FallbackDemo = () => {\n  return (\n    <div className=\"flex items-center justify-center px-4\">\n      <Avatar>\n        <AvatarFallback className=\"bg-blue-200 text-blue-500 font-medium\">WP</AvatarFallback>\n      </Avatar>\n    </div>\n  );\n};\n\nexport default FallbackDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/avatar/avatar-06.tsx"
     }

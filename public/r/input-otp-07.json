@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/input-otp/input-otp-07.tsx",
-      "content": "\"use client\"\r\n\r\nimport { REGEXP_ONLY_DIGITS } from \"input-otp\"\r\nimport {\r\n  InputOTP,\r\n  InputOTPGroup,\r\n  InputOTPSlot,\r\n} from \"@/components/ui/input-otp\"\r\n\r\nexport default function FourDigits() {\r\n  return (\r\n    <InputOTP maxLength={4} pattern={REGEXP_ONLY_DIGITS}>\r\n      <InputOTPGroup>\r\n        <InputOTPSlot index={0} />\r\n        <InputOTPSlot index={1} />\r\n        <InputOTPSlot index={2} />\r\n        <InputOTPSlot index={3} />\r\n      </InputOTPGroup>\r\n    </InputOTP>\r\n  )\r\n}\r\n",
+      "content": "\"use client\"\n\nimport { REGEXP_ONLY_DIGITS } from \"input-otp\"\nimport {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSlot,\n} from \"@/components/ui/input-otp\"\n\nexport default function FourDigits() {\n  return (\n    <InputOTP maxLength={4} pattern={REGEXP_ONLY_DIGITS}>\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n  )\n}\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/input-otp/input-otp-07.tsx"
     }

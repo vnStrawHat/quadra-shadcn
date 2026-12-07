@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/textarea/textarea-03.tsx",
-      "content": "import { useId } from 'react'\r\n\r\nimport { Label } from '@/components/ui/label'\r\nimport { Textarea } from '@/components/ui/textarea'\r\n\r\nconst TextareaRequiredDemo = () => {\r\n  const id = useId()\r\n\r\n  return (\r\n    <div className='w-full max-w-xs space-y-2'>\r\n      <Label htmlFor={id}>\r\n        Feedback <span className='text-destructive'>*</span>\r\n      </Label>\r\n      <Textarea placeholder='Share your feedback here' id={id} required />\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default TextareaRequiredDemo\r\n",
+      "content": "import { useId } from 'react'\n\nimport { Label } from '@/components/ui/label'\nimport { Textarea } from '@/components/ui/textarea'\n\nconst TextareaRequiredDemo = () => {\n  const id = useId()\n\n  return (\n    <div className='w-full max-w-xs space-y-2'>\n      <Label htmlFor={id}>\n        Feedback <span className='text-destructive'>*</span>\n      </Label>\n      <Textarea placeholder='Share your feedback here' id={id} required />\n    </div>\n  )\n}\n\nexport default TextareaRequiredDemo\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/textarea/textarea-03.tsx"
     }

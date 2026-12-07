@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/badge/badge-02.tsx",
-      "content": "import { Badge } from \"@/components/ui/badge\";\r\nconst CountBadgeDemo = () => (\r\n  <Badge className=\"flex size-5 items-center justify-center rounded-full p-0 bg-amber-200 text-amber-900\">\r\n    3\r\n  </Badge>\r\n);\r\n\r\nexport default CountBadgeDemo;\r\n",
+      "content": "import { Badge } from \"@/components/ui/badge\";\nconst CountBadgeDemo = () => (\n  <Badge className=\"flex size-5 items-center justify-center rounded-full p-0 bg-amber-200 text-amber-900\">\n    3\n  </Badge>\n);\n\nexport default CountBadgeDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/badge/badge-02.tsx"
     }

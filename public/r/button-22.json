@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-22.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\r\nimport { Loader } from \"lucide-react\";\r\n\r\nconst LoadingButtonDemo = () => {\r\n  return (\r\n    <Button disabled>\r\n      <Loader className=\"animate-spin\" />\r\n      Loading\r\n    </Button>\r\n  );\r\n};\r\n\r\nexport default LoadingButtonDemo;\r\n",
+      "content": "import { Button } from \"@/components/ui/button\";\nimport { Loader } from \"lucide-react\";\n\nconst LoadingButtonDemo = () => {\n  return (\n    <Button disabled>\n      <Loader className=\"animate-spin\" />\n      Loading\n    </Button>\n  );\n};\n\nexport default LoadingButtonDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-22.tsx"
     }

@@ -6,13 +6,13 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/animated-text/animated-text-01.tsx",
-      "content": "import \"@/components/quadra-shadcn/animated-text/animated-text-01.css\";\r\n\r\nconst AnimatedShinyText = () => {\r\n  return (\r\n    <>\r\n      <p className=\"shiny inline-block bg-[linear-gradient(120deg,rgba(0,0,0,0)_40%,rgba(0,0,0,0.8)_50%,rgba(0,0,0,0)_60%)] dark:bg-[linear-gradient(120deg,rgba(255,255,255,0)_40%,rgba(255,255,255,0.8)_50%,rgba(255,255,255,0)_60%)]  bg-[length:200%_100%] bg-clip-text text-xl sm:text-2xl font-medium text-muted-foreground/70\">\r\n        Shiny Button Text\r\n      </p>\r\n    </>\r\n  );\r\n};\r\n\r\nexport default AnimatedShinyText;\r\n",
+      "content": "import \"@/components/quadra-shadcn/animated-text/animated-text-01.css\";\n\nconst AnimatedShinyText = () => {\n  return (\n    <>\n      <p className=\"shiny inline-block bg-[linear-gradient(120deg,rgba(0,0,0,0)_40%,rgba(0,0,0,0.8)_50%,rgba(0,0,0,0)_60%)] dark:bg-[linear-gradient(120deg,rgba(255,255,255,0)_40%,rgba(255,255,255,0.8)_50%,rgba(255,255,255,0)_60%)]  bg-[length:200%_100%] bg-clip-text text-xl sm:text-2xl font-medium text-muted-foreground/70\">\n        Shiny Button Text\n      </p>\n    </>\n  );\n};\n\nexport default AnimatedShinyText;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/animated-text/animated-text-01.tsx"
     },
     {
       "path": "src/components/quadra-shadcn/animated-text/animated-text-01.css",
-      "content": ".shiny {\r\n  animation: shine 3s linear infinite;\r\n}\r\n\r\n@keyframes shine {\r\n  0% {\r\n    background-position: 100%;\r\n  }\r\n  100% {\r\n    background-position: -100%;\r\n  }\r\n}\r\n",
+      "content": ".shiny {\n  animation: shine 3s linear infinite;\n}\n\n@keyframes shine {\n  0% {\n    background-position: 100%;\n  }\n  100% {\n    background-position: -100%;\n  }\n}\n",
       "type": "registry:file",
       "target": "components/quadra-shadcn/animated-text/animated-text-01.css"
     }

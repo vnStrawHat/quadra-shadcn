@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/input/input-01.tsx",
-      "content": "\"use client\";\r\n\r\nimport { Calendar } from \"lucide-react\";\r\n\r\nimport { Input } from \"@/components/ui/input\";\r\nimport { Label } from \"@/components/ui/label\";\r\n\r\nexport const title = \"Date Input\";\r\n\r\nconst InputDateDemo = () => (\r\n  <div className=\"w-full max-w-sm space-y-2\">\r\n    <Label htmlFor=\"date-input\">Launching Date</Label>\r\n    <div className=\"relative\">\r\n      <Calendar className=\"absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground\" />\r\n      <Input className=\"bg-background pl-9\" id=\"date-input\" type=\"date\" />\r\n    </div>\r\n  </div>\r\n);\r\n\r\nexport default InputDateDemo;\r\n",
+      "content": "\"use client\";\n\nimport { Calendar } from \"lucide-react\";\n\nimport { Input } from \"@/components/ui/input\";\nimport { Label } from \"@/components/ui/label\";\n\nexport const title = \"Date Input\";\n\nconst InputDateDemo = () => (\n  <div className=\"w-full max-w-sm space-y-2\">\n    <Label htmlFor=\"date-input\">Launching Date</Label>\n    <div className=\"relative\">\n      <Calendar className=\"absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground\" />\n      <Input className=\"bg-background pl-9\" id=\"date-input\" type=\"date\" />\n    </div>\n  </div>\n);\n\nexport default InputDateDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/input/input-01.tsx"
     }

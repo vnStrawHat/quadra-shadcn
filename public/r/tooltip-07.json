@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/tooltip/tooltip-07.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\r\nimport {\r\n  Tooltip,\r\n  TooltipContent,\r\n  TooltipTrigger,\r\n} from \"@/components/ui/tooltip\";\r\n\r\nconst ErrorTooltipDemo = () => {\r\n  return (\r\n    <Tooltip>\r\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\r\n        Error Tooltip\r\n      </TooltipTrigger>\r\n      <TooltipContent className=\"bg-destructive text-white [&>*:last-child]:bg-destructive! [&>*:last-child]:fill-destructive!\">\r\n        <p>This is an error tooltip</p>\r\n      </TooltipContent>\r\n    </Tooltip>\r\n  );\r\n};\r\n\r\nexport default ErrorTooltipDemo;\r\n",
+      "content": "import { Button } from \"@/components/ui/button\";\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\";\n\nconst ErrorTooltipDemo = () => {\n  return (\n    <Tooltip>\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Error Tooltip\n      </TooltipTrigger>\n      <TooltipContent className=\"bg-destructive text-white [&>*:last-child]:bg-destructive! [&>*:last-child]:fill-destructive!\">\n        <p>This is an error tooltip</p>\n      </TooltipContent>\n    </Tooltip>\n  );\n};\n\nexport default ErrorTooltipDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/tooltip/tooltip-07.tsx"
     }

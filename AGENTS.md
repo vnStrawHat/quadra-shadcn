@@ -60,7 +60,8 @@ Run all of them before a commit. `public/r` and `public/llms.txt` are committed,
   faker while rendering, or server and browser render differently.
 - **Style.** New code: no semicolons, double quotes, `Array<T>`; eslint covers the docs
   and example apps. The files under `src/components` keep the style they have.
-- **Line endings** are mixed (CRLF and LF); keep each file's own when editing.
+- **Line endings** are LF everywhere, set by `.gitattributes` whatever `core.autocrlf`
+  says. Never write CRLF: the registry embeds the sources, so it would leak into `public/r`.
 - **Brand.** The product is "Quadra shadcn"; don't describe it as derived from or
   compared with other kits. The one credit is in README.
 - **Git.** Commit only when asked; never push or add a remote without being asked.

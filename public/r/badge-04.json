@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/badge/badge-04.tsx",
-      "content": "'use client'\r\nimport { StarIcon } from 'lucide-react'\r\nimport { Badge } from '@/components/ui/badge'\r\n\r\nconst BadgeWithIconDemo = () => {\r\n  return (\r\n    <Badge className='bg-teal-200 text-teal-900'>\r\n      <StarIcon className='size-3' />\r\n      With Icon\r\n    </Badge>\r\n  )\r\n}\r\n\r\nexport default BadgeWithIconDemo\r\n",
+      "content": "'use client'\nimport { StarIcon } from 'lucide-react'\nimport { Badge } from '@/components/ui/badge'\n\nconst BadgeWithIconDemo = () => {\n  return (\n    <Badge className='bg-teal-200 text-teal-900'>\n      <StarIcon className='size-3' />\n      With Icon\n    </Badge>\n  )\n}\n\nexport default BadgeWithIconDemo\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/badge/badge-04.tsx"
     }

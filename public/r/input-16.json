@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/input/input-16.tsx",
-      "content": "import { Input } from \"@/components/ui/input\";\r\n\r\nconst InputDefaultDemo = () => {\r\n  return (\r\n    <div className=\"w-full max-w-sm\">\r\n      <Input type=\"email\" placeholder=\"example@quadra-shadcn.com\" />\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default InputDefaultDemo;\r\n",
+      "content": "import { Input } from \"@/components/ui/input\";\n\nconst InputDefaultDemo = () => {\n  return (\n    <div className=\"w-full max-w-sm\">\n      <Input type=\"email\" placeholder=\"example@quadra-shadcn.com\" />\n    </div>\n  );\n};\n\nexport default InputDefaultDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/input/input-16.tsx"
     }
