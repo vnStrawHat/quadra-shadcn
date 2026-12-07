@@ -65,3 +65,7 @@ Run all of them before a commit. `public/r` and `public/llms.txt` are committed,
 - **Brand.** The product is "Quadra shadcn"; don't describe it as derived from or
   compared with other kits. The one credit is in README.
 - **Git.** Commit only when asked; never push or add a remote without being asked.
+  Messages follow [Conventional Commits](https://www.conventionalcommits.org):
+  `type(scope): summary`, with type one of `feat`, `fix`, `docs`, `style`, `refactor`,
+  `perf`, `test`, `build`, `ci`, `chore`, `revert`, and `!` or a `BREAKING CHANGE:`
+  footer for breaking changes, e.g. `feat(registry): rename the namespace to @quadra-shadcn`.
