@@ -1,16 +1,16 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox-04",
-  "title": "Checkbox-04 - Checkbox with todo list",
-  "description": "Checkbox example: Checkbox with todo list. Built from checkbox, label.",
-  "registryDependencies": [
-    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/checkbox.json",
-    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/label.json"
+  "title": "Checkbox-04 - Checkbox with custom icons",
+  "description": "Checkbox example: Checkbox with custom icons.",
+  "dependencies": [
+    "@base-ui/react@1.5.0",
+    "lucide-react@0.562.0"
   ],
   "files": [
     {
       "path": "src/components/quadra-shadcn/checkbox/checkbox-04.tsx",
-      "content": "import { useId } from 'react'\n\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Label } from '@/components/ui/label'\n\nconst CheckboxTodoListDemo = () => {\n  const id = useId()\n\n  return (\n    <div className='flex items-center gap-2'>\n      <Checkbox id={id} defaultChecked />\n      <Label htmlFor={id} className='peer-data-[checked]:line-through'>\n        One step closer to your goal\n      </Label>\n    </div>\n  )\n}\n\nexport default CheckboxTodoListDemo\n",
+      "content": "import { HeartIcon, StarIcon, Send } from \"lucide-react\";\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\";\n\nconst CheckboxCustomIconsDemo = () => {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <CheckboxPrimitive.Root\n        data-slot=\"checkbox\"\n        defaultChecked\n        className=\"group focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3 flex items-center gap-1.5\"\n        aria-label=\"Heart\"\n      >\n        <span className=\"group-data-[checked]:hidden\">\n          <HeartIcon className=\"stroke-1\" />\n        </span>\n        <span className=\"group-data-[unchecked]:hidden\">\n          <HeartIcon className=\"fill-destructive stroke-destructive stroke-1\" />\n        </span>\n        <span className=\"text-sm font-medium text-muted-foreground group-data-[checked]:text-destructive\">\n          15k\n        </span>\n      </CheckboxPrimitive.Root>\n      <CheckboxPrimitive.Root\n        data-slot=\"checkbox\"\n        defaultChecked\n        className=\"group focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3 flex items-center gap-1.5\"\n        aria-label=\"Star\"\n      >\n        <span className=\"group-data-[checked]:hidden\">\n          <StarIcon className=\"stroke-1\" />\n        </span>\n        <span className=\"group-data-[unchecked]:hidden\">\n          <StarIcon className=\"fill-amber-300 stroke-amber-300 stroke-1 dark:fill-amber-300 dark:stroke-amber-300\" />\n        </span>\n        <span className=\"text-sm font-medium text-muted-foreground group-data-[checked]:text-amber-400\">\n          20k\n        </span>\n      </CheckboxPrimitive.Root>\n      <CheckboxPrimitive.Root\n        data-slot=\"checkbox\"\n        defaultChecked\n        className=\"group focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3 flex items-center gap-1.5\"\n        aria-label=\"Send\"\n      >\n        <span className=\"group-data-[checked]:hidden\">\n          <Send className=\"stroke-1\" />\n        </span>\n        <span className=\"group-data-[unchecked]:hidden\">\n          <Send className=\"fill-sky-400 stroke-sky-400 stroke-1 dark:fill-sky-400 dark:stroke-sky-400\" />\n        </span>\n        <span className=\"text-sm font-medium text-muted-foreground group-data-[checked]:text-sky-500\">\n          24k\n        </span>\n      </CheckboxPrimitive.Root>\n    </div>\n  );\n};\n\nexport default CheckboxCustomIconsDemo;",
       "type": "registry:component",
       "target": "components/quadra-shadcn/checkbox/checkbox-04.tsx"
     }

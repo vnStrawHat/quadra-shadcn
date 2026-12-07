@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-05",
-  "title": "Button 05 - Get Figma File",
-  "description": "Button example: Get Figma File. Built from button.",
+  "title": "Button 05 - Default",
+  "description": "Button example: Default. Built from button.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
   ],
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-05.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\n\nconst ButtonFigmaDemo = () => {\n  return (\n    <>\n      <span className=\"inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#F24E1E] via-[#A259FF] to-[#1ABCFE] py-[1px] px-[0.5px]\">\n        <Button className=\"bg-background hover:bg-background text-foreground\">\n          <img\n            src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/svgs/icon-figma.svg\"\n            alt=\"figma\"\n            className=\"h-4 w-4\"\n          />\n          Get Figma File\n        </Button>\n      </span>\n    </>\n  );\n};\n\nexport default ButtonFigmaDemo;\n",
+      "content": "import { Button } from \"@/components/ui/button\";\n\nconst ButtonDefaultDemo = () => {\n  return (\n    <Button className=\"hover:-translate-y-1 transition-transform duration-200\">\n      Default\n    </Button>\n  );\n};\n\nexport default ButtonDefaultDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-05.tsx"
     }

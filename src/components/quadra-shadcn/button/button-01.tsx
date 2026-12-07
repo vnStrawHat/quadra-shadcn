@@ -1,17 +1,54 @@
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
 
-const ButtonWithIconDemo = () => {
+const ButtonSocialDemo = () => {
   return (
-    <Button className="relative text-sm font-medium rounded-full p-1 ps-4 pe-10 group transition-all duration-500 hover:ps-10 hover:pe-4 w-fit overflow-hidden">
-      <span className="relative z-10 transition-all duration-500">
-        Let's Collaborate
-      </span>
-      <div className="absolute right-1 w-6 h-6 bg-background text-foreground rounded-full flex items-center justify-center transition-all duration-500 group-hover:right-[calc(100%-28px)] group-hover:rotate-45">
-        <ArrowUpRight size={16} />
-      </div>
-    </Button>
+    <div className="flex items-center justify-center gap-4 flex-wrap">
+      {/* google */}
+      <Button
+        variant="outline"
+        type="button"
+        className="font-medium text-card-foreground gap-2 dark:bg-background rounded-lg"
+      >
+        <img
+          src="/assets/svgs/icon-google.svg"
+          alt="google icon"
+          className="h-4 w-4"
+        />
+        Sign in with Google
+      </Button>
+      {/* github */}
+      <Button
+        variant="outline"
+        type="button"
+        className="font-medium text-card-foreground gap-2 dark:bg-background rounded-lg"
+      >
+        <img
+          src="/assets/svgs/icon-github.svg"
+          alt="github icon"
+          className="dark:hidden h-4 w-4"
+        />
+        <img
+          src="/assets/svgs/icon-github-white.svg"
+          alt="github icon"
+          className="hidden dark:block h-4 w-4"
+        />
+        Sign in with Github
+      </Button>
+      {/* linkedin */}
+      <Button
+        variant="outline"
+        type="button"
+        className="font-medium text-card-foreground gap-2 dark:bg-background rounded-lg"
+      >
+        <img
+          src="/assets/svgs/icon-linkedin.svg"
+          alt="linkedin icon"
+          className="h-4 w-4"
+        />
+        Continue with Linkedin
+      </Button>
+    </div>
   );
 };
 
-export default ButtonWithIconDemo;
+export default ButtonSocialDemo;

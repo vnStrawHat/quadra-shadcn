@@ -1,10 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-10",
-  "title": "Button 10 - Save",
-  "description": "Button example: Save. Built from button.",
+  "title": "Button 10 - Copy Button",
+  "description": "Button example: Copy Button. Built from button.",
   "dependencies": [
-    "lucide-react@0.562.0"
+    "lucide-react@0.562.0",
+    "motion@11.18.2"
   ],
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
@@ -12,7 +13,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-10.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\nimport { CheckCheck } from \"lucide-react\";\n\nconst ButtonSaveDemo = () => {\n  return (\n    <Button className=\"hover:-translate-y-1 transition-transform duration-200 bg-green-500 text-white hover:bg-green-500/80 rounded-m\">\n      <CheckCheck className=\"size-4\" />\n      Save Changes\n    </Button>\n  );\n};\n\nexport default ButtonSaveDemo;\n",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { CheckIcon, CopyIcon } from \"lucide-react\";\nimport { motion, AnimatePresence } from \"motion/react\";\n\nconst MotionButton = motion.create(Button);\nconst MotionCopyIcon = motion.create(CopyIcon);\nconst MotionCheckIcon = motion.create(CheckIcon);\n\nconst copyIconVariants = {\n  initial: { rotate: 0, scale: 1, y: 0 },\n  hover: {\n    rotate: [0, -8, 8, -4, 0],\n    scale: 1.1,\n    y: -0.5,\n    transition: { duration: 0.4, ease: \"easeInOut\" },\n  },\n};\n\nconst checkIconVariants = {\n  initial: { scale: 0, rotate: -30 },\n  animate: {\n    scale: [0, 1.3, 0.95, 1],\n    rotate: 0,\n    transition: { duration: 0.4, ease: \"easeOut\" },\n  },\n};\n\nconst CopyButtonDemo = () => {\n  const [copied, setCopied] = useState<boolean>(false);\n\n  const handleCopy = async () => {\n    try {\n      await navigator.clipboard.writeText(\"Thank you for using Quadra shadcn :)\");\n      setCopied(true);\n      setTimeout(() => setCopied(false), 1500);\n    } catch (err) {\n      console.error(\"Failed to copy text: \", err);\n    }\n  };\n\n  return (\n    <MotionButton\n      variant=\"outline\"\n      layout\n      className=\"relative disabled:opacity-100 cursor-pointer min-w-22.5 overflow-hidden\"\n      onClick={handleCopy}\n      disabled={copied}\n      whileHover=\"hover\"\n      whileTap=\"tap\"\n      variants={{\n        hover: { scale: 1.02 },\n        tap: { scale: 0.98 },\n      }}\n      transition={{ type: \"spring\", stiffness: 400, damping: 25 }}\n    >\n      <AnimatePresence mode=\"wait\" initial={false}>\n        {copied ? (\n          <motion.span\n            key=\"copied\"\n            initial={{ opacity: 0, y: 6 }}\n            animate={{ opacity: 1, y: 0 }}\n            exit={{ opacity: 0, y: -6 }}\n            transition={{ duration: 0.15 }}\n            className=\"inline-flex items-center gap-1.5 text-teal-400\"\n          >\n            <MotionCheckIcon\n              className=\"size-3.5 stroke-teal-400\"\n              variants={checkIconVariants}\n              initial=\"initial\"\n              animate=\"animate\"\n            />\n            Copied!\n          </motion.span>\n        ) : (\n          <motion.span\n            key=\"copy\"\n            initial={{ opacity: 0, y: -6 }}\n            animate={{ opacity: 1, y: 0 }}\n            exit={{ opacity: 0, y: 6 }}\n            transition={{ duration: 0.15 }}\n            className=\"inline-flex items-center gap-1.5\"\n          >\n            <MotionCopyIcon\n              className=\"size-3.5\"\n              variants={copyIconVariants}\n              initial=\"initial\"\n            />\n            Copy\n          </motion.span>\n        )}\n      </AnimatePresence>\n    </MotionButton>\n  );\n};\n\nexport default CopyButtonDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-10.tsx"
     }

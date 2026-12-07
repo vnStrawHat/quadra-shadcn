@@ -1,81 +1,52 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { RotateCw } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
-const SkeletonDemo = () => {
-  const [loading, setLoading] = useState(true);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const load = () => {
-    setLoading(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setLoading(false), 1600);
-  };
-
-  useEffect(() => {
-    load();
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, []);
+// A shimmer sweeps across the block instead of the default pulse.
+function ShimmerBlock({ className, delay = 0 }: { className?: string; delay?: number }) {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3">
-      <article
-        aria-busy={loading}
-        className="overflow-hidden rounded-lg border border-border bg-background"
-      >
-        {loading ? (
-          <>
-            <Skeleton className="aspect-video w-full rounded-none motion-reduce:animate-none" />
-            <div className="flex flex-col gap-3 p-4">
-              <Skeleton className="h-5 w-16 rounded-full motion-reduce:animate-none" />
-              <div className="flex flex-col gap-2">
-                <Skeleton className="h-5 w-full motion-reduce:animate-none" />
-                <Skeleton className="h-5 w-2/3 motion-reduce:animate-none" />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <Skeleton className="h-3 w-full motion-reduce:animate-none" />
-                <Skeleton className="h-3 w-5/6 motion-reduce:animate-none" />
-              </div>
-              <div className="flex items-center gap-2 pt-1">
-                <Skeleton className="size-7 rounded-full motion-reduce:animate-none" />
-                <Skeleton className="h-3 w-24 motion-reduce:animate-none" />
-              </div>
-            </div>
-            <span className="sr-only">Loading article...</span>
-          </>
-        ) : (
-          <div className="animate-in fade-in-0 motion-reduce:animate-none">
-            <div className="aspect-video w-full bg-linear-to-br from-sky-400/40 via-blue-500/30 to-teal-400/40" />
-            <div className="flex flex-col gap-3 p-4">
-              <Badge variant="secondary" className="w-fit">Engineering</Badge>
-              <h3 className="text-base font-medium text-foreground">
-                How we cut our build times in half with incremental caching
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                A look at the cache layers, the mistakes we made, and the numbers after six months.
-              </p>
-              <div className="flex items-center gap-2 pt-1">
-                <Avatar className="size-7">
-                  <AvatarFallback className="bg-orange-400/20 text-xs text-foreground">AP</AvatarFallback>
-                </Avatar>
-                <p className="text-xs text-muted-foreground">Ava Patel, 6 min read</p>
-              </div>
-            </div>
-          </div>
-        )}
-      </article>
-      <Button variant="outline" size="sm" onClick={load} disabled={loading} className="self-start">
-        <RotateCw className={loading ? "animate-spin motion-reduce:animate-none" : undefined} />
-        Reload
-      </Button>
+    <div className={cn("relative overflow-hidden rounded-md bg-muted", className)}>
+      {!reduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-r from-transparent via-foreground/10 to-transparent"
+          initial={{ x: "-100%" }}
+          animate={{ x: "100%" }}
+          transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut", delay }}
+        />
+      )}
+    </div>
+  );
+}
+
+const paragraph = ["w-full", "w-full", "w-11/12", "w-full", "w-3/5"];
+
+const SkeletonDemo = () => {
+  return (
+    <div role="status" aria-label="Loading article" className="flex w-full max-w-lg flex-col gap-5">
+      <div className="flex flex-col gap-3">
+        <ShimmerBlock className="h-3 w-24" />
+        <ShimmerBlock className="h-7 w-full" delay={0.05} />
+        <ShimmerBlock className="h-7 w-3/4" delay={0.1} />
+      </div>
+      <div className="flex items-center gap-3">
+        <ShimmerBlock className="size-10 rounded-full" delay={0.15} />
+        <div className="flex flex-1 flex-col gap-2">
+          <ShimmerBlock className="h-3.5 w-32" delay={0.2} />
+          <ShimmerBlock className="h-3 w-20" delay={0.2} />
+        </div>
+      </div>
+      <ShimmerBlock className="aspect-video w-full rounded-lg" delay={0.25} />
+      <div className="flex flex-col gap-2.5">
+        {paragraph.map((width, index) => (
+          <ShimmerBlock key={index} className={cn("h-3.5", width)} delay={0.3 + index * 0.05} />
+        ))}
+      </div>
+      <span className="sr-only">Loading article...</span>
     </div>
   );
 };

@@ -1,52 +1,54 @@
-"use client"
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
-import { useRef } from "react"
-import { motion, useInView } from "motion/react"
-import { Skeleton } from "@/components/ui/skeleton"
+const messages = [
+  { mine: false, lines: ["w-48", "w-32"] },
+  { mine: true, lines: ["w-40"] },
+  { mine: false, lines: ["w-56", "w-44", "w-24"] },
+  { mine: true, lines: ["w-52", "w-28"] },
+  { mine: false, lines: ["w-36"] },
+];
 
-const fadeUp = (inView: boolean, delay: number) => ({
-  initial: { opacity: 0, y: 8 },
-  animate: inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 },
-  transition: { duration: 0.4, ease: "easeOut", delay },
-})
-
-const ListSkeleton = () => {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.3 })
-
+const SkeletonDemo = () => {
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="flex w-full max-w-md flex-col gap-4 rounded-md border p-4"
+    <div
+      role="status"
+      aria-label="Loading conversation"
+      className="flex w-full max-w-sm flex-col overflow-hidden rounded-lg border border-border bg-background"
     >
-      {/* List title + action */}
-      <motion.div {...fadeUp(inView, 0.05)} className="flex items-center justify-between">
-        <Skeleton className="h-5 w-28" />
-        <Skeleton className="h-7 w-16 rounded-md" />
-      </motion.div>
+      <div className="flex items-center gap-3 border-b border-border p-3">
+        <Skeleton className="size-9 rounded-full motion-reduce:animate-none" />
+        <div className="flex flex-col gap-1.5">
+          <Skeleton className="h-3.5 w-28 motion-reduce:animate-none" />
+          <Skeleton className="h-3 w-16 motion-reduce:animate-none" />
+        </div>
+      </div>
 
-      {/* List rows */}
-      <div className="flex flex-col gap-3">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <motion.div
-            key={i}
-            {...fadeUp(inView, 0.1 + i * 0.08)}
-            className="flex items-center gap-3 rounded-md border p-3"
-          >
-            <Skeleton className="size-9 shrink-0 rounded-md" />
-            <div className="flex flex-1 flex-col gap-2">
-              <Skeleton className="h-4 w-2/3" />
-              <Skeleton className="h-3 w-1/2" />
+      <div className="flex flex-col gap-4 p-4">
+        {messages.map((message, index) => (
+          <div key={index} className={cn("flex items-end gap-2", message.mine && "flex-row-reverse")}>
+            {!message.mine && <Skeleton className="size-6 shrink-0 rounded-full motion-reduce:animate-none" />}
+            <div
+              className={cn(
+                "flex flex-col gap-1.5 rounded-xl border border-border p-3",
+                message.mine ? "items-end rounded-br-sm bg-muted/30" : "rounded-bl-sm",
+              )}
+            >
+              {message.lines.map((width, line) => (
+                <Skeleton key={line} className={cn("h-3 motion-reduce:animate-none", width)} />
+              ))}
             </div>
-            <Skeleton className="h-6 w-14 shrink-0 rounded-full" />
-          </motion.div>
+          </div>
         ))}
       </div>
-    </motion.div>
-  )
-}
 
-export default ListSkeleton;
+      <div className="flex items-center gap-2 border-t border-border p-3">
+        <Skeleton className="h-9 flex-1 rounded-full motion-reduce:animate-none" />
+        <Skeleton className="size-9 rounded-full motion-reduce:animate-none" />
+      </div>
+      <span className="sr-only">Loading conversation...</span>
+    </div>
+  );
+};
+
+export default SkeletonDemo;

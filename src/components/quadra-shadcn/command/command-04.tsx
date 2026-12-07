@@ -1,9 +1,24 @@
 'use client'
 
 import * as React from 'react'
-import { PlusIcon } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import {
+  SearchIcon,
+  LayoutDashboardIcon,
+  TrendingUpIcon,
+  BriefcaseIcon,
+  ZapIcon,
+  SettingsIcon,
+  ClockIcon,
+  BookOpenIcon,
+  ScrollIcon,
+  MessageSquareIcon,
+  Undo2Icon,
+  ArrowUpIcon,
+  ArrowDownIcon,
+  type LucideIcon
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Kbd } from '@/components/ui/kbd'
 import {
   Command,
   CommandDialog,
@@ -15,122 +30,85 @@ import {
   CommandSeparator
 } from '@/components/ui/command'
 
-export interface CommandMember {
-  name: string
-  email: string
-  avatar: string
-  fallback: string
+export interface CommandSearchItem {
+  label: string
+  icon?: LucideIcon
+  timestamp?: string
   onSelect?: () => void
 }
 
-export interface CommandMemberGroup {
+export interface CommandSearchGroup {
   heading: string
-  members: CommandMember[]
+  items: CommandSearchItem[]
 }
 
-export interface CommandMembersProps {
+export interface CommandSearchProps {
   buttonLabel?: string
   placeholder?: string
   emptyMessage?: string
-  inviteLabel?: string
   showSeparators?: boolean
-  groups?: CommandMemberGroup[]
+  groups?: CommandSearchGroup[]
 }
 
-const defaultGroups: CommandMemberGroup[] = [
+const defaultGroups: CommandSearchGroup[] = [
   {
-    heading: 'Team Leads',
-    members: [
-      {
-        name: 'Olivia Carter',
-        email: 'olivia.carter@company.com',
-        avatar: '/assets/profiles/tom.webp',
-        fallback: 'OC'
-      },
-      {
-        name: 'Daniel Brooks',
-        email: 'daniel.brooks@company.com',
-        avatar: '/assets/profiles/albert.webp',
-        fallback: 'DB'
-      },
-      {
-        name: 'Ryan Mitchell',
-        email: 'ryan.mitchell@company.com',
-        avatar: '/assets/profiles/ben.webp',
-        fallback: 'RM'
-      },
-      {
-        name: 'Emma Wilson',
-        email: 'emma.wilson@company.com',
-        avatar: '/assets/profiles/linda.webp',
-        fallback: 'EW'
-      }
+    heading: 'Suggestions',
+    items: [
+      { label: 'Dashboard', icon: LayoutDashboardIcon },
+      { label: 'Analytics', icon: TrendingUpIcon },
+      { label: 'Projects', icon: BriefcaseIcon },
+      { label: 'Integrations', icon: ZapIcon },
+      { label: 'Settings', icon: SettingsIcon }
     ]
   },
   {
-    heading: 'Developers',
-    members: [
-      {
-        name: 'Ethan Walsh',
-        email: 'ethan.walsh@company.com',
-        avatar: '/assets/profiles/albert.webp',
-        fallback: 'ET'
-      },
-      {
-        name: 'Sofia Reyes',
-        email: 'sofia.reyes@company.com',
-        avatar: '/assets/profiles/jenny.webp',
-        fallback: 'SR'
-      },
-      {
-        name: 'Lucas Werner',
-        email: 'lucas.werner@company.com',
-        avatar: '/assets/profiles/rough.webp',
-        fallback: 'LW'
-      },
-      {
-        name: 'Claire Dupont',
-        email: 'claire.dupont@company.com',
-        avatar: '/assets/profiles/emily.webp',
-        fallback: 'CD'
-      }
+    heading: 'Recent',
+    items: [
+      { label: 'Q2 Sales Report', icon: ClockIcon, timestamp: '2m ago' },
+      { label: 'Sprint Planning', icon: ClockIcon, timestamp: '15m ago' },
+      { label: 'API Configuration', icon: ClockIcon, timestamp: '1h ago' },
+      { label: 'Team Permissions', icon: ClockIcon, timestamp: '3h ago' }
     ]
   },
   {
-    heading: 'Designers',
-    members: [
-      {
-        name: 'Sophia Bennett',
-        email: 'sophia.bennett@company.com',
-        avatar: '/assets/profiles/jenny.webp',
-        fallback: 'SB'
-      },
-      {
-        name: 'James Turner',
-        email: 'james.turner@company.com',
-        avatar: '/assets/profiles/rough.webp',
-        fallback: 'JT'
-      }
+    heading: 'Quick Links',
+    items: [
+      { label: 'Documentation', icon: BookOpenIcon },
+      { label: 'Changelog', icon: ScrollIcon },
+      { label: 'Community Forum', icon: MessageSquareIcon }
     ]
   }
 ]
 
-const CommandMembersDemo = ({
-  buttonLabel = 'Invite Members',
-  placeholder = 'Search members...',
-  emptyMessage = 'No members found.',
-  inviteLabel = 'Invite',
+const CommandSearchDemo = ({
+  buttonLabel = 'Search files...',
+  placeholder = 'Type a command or search...',
+  emptyMessage = 'No results found.',
   showSeparators = true,
   groups = defaultGroups
-}: CommandMembersProps) => {
+}: CommandSearchProps) => {
   const [open, setOpen] = React.useState(false)
+
+  React.useEffect(() => {
+    const down = (event: KeyboardEvent) => {
+      if (event.key === 'j' && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault()
+        setOpen(open => !open)
+      }
+    }
+
+    document.addEventListener('keydown', down)
+    return () => document.removeEventListener('keydown', down)
+  }, [])
 
   return (
     <div className='flex flex-col gap-4'>
-      <Button onClick={() => setOpen(true)} variant='outline' className='w-fit cursor-pointer'>
+      <Button onClick={() => setOpen(true)} variant='outline' className='w-52 cursor-pointer'>
+        <SearchIcon className='size-4' />
         {buttonLabel}
+        <Kbd className='ml-auto'>⌘J</Kbd>
       </Button>
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog open={open} onOpenChange={setOpen} className='w-full max-w-lg!'>
         <Command>
           <CommandInput placeholder={placeholder} />
           <CommandList>
@@ -139,36 +117,53 @@ const CommandMembersDemo = ({
               <React.Fragment key={group.heading}>
                 {showSeparators && index > 0 && <CommandSeparator />}
                 <CommandGroup heading={group.heading}>
-                  {group.members.map((member) => (
+                  {group.items.map((item) => (
                     <CommandItem
-                      key={member.email}
-                      className='cursor-pointer gap-2 py-2'
-                      onSelect={member.onSelect}
+                      key={item.label}
+                      className='cursor-pointer'
+                      onSelect={item.onSelect}
                     >
-                      <Avatar>
-                        <AvatarImage src={member.avatar} alt={member.name} />
-                        <AvatarFallback className='text-xs'>{member.fallback}</AvatarFallback>
-                      </Avatar>
-                      <div className='flex flex-1 flex-col'>
-                        <span className='text-sm font-medium'>{member.name}</span>
-                        <span className='text-xs text-muted-foreground'>{member.email}</span>
-                      </div>
-                      <div className='ml-auto' data-slot='command-shortcut'>
-                        <Button size='sm' className='cursor-pointer hover:bg-primary/80'>
-                          <PlusIcon />
-                          {inviteLabel}
-                        </Button>
-                      </div>
+                      {item.icon && (
+                        <item.icon className={item.timestamp ? 'text-muted-foreground' : ''} />
+                      )}
+                      <span>{item.label}</span>
+                      {item.timestamp && (
+                        <div className='ml-auto' data-slot='command-shortcut'>
+                          <span>{item.timestamp}</span>
+                        </div>
+                      )}
                     </CommandItem>
                   ))}
                 </CommandGroup>
               </React.Fragment>
             ))}
           </CommandList>
+          <CommandSeparator />
+          <div className='flex flex-wrap items-center gap-4 p-4 text-muted-foreground'>
+            <div className='flex flex-1 items-center gap-2'>
+              <kbd className='rounded border px-1 text-sm'>esc</kbd>
+              <span>To close</span>
+            </div>
+            <div className='flex items-center gap-2'>
+              <div className='flex size-5 items-center justify-center rounded border'>
+                <Undo2Icon className='size-4' />
+              </div>
+              <span>To Select</span>
+            </div>
+            <div className='flex items-center gap-2'>
+              <div className='flex size-5 items-center justify-center rounded border'>
+                <ArrowUpIcon className='size-4' />
+              </div>
+              <div className='flex size-5 items-center justify-center rounded border'>
+                <ArrowDownIcon className='size-4' />
+              </div>
+              <span>To Navigate</span>
+            </div>
+          </div>
         </Command>
       </CommandDialog>
     </div>
   )
 }
 
-export default CommandMembersDemo
+export default CommandSearchDemo

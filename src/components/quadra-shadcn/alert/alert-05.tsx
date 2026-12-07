@@ -1,40 +1,106 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { Check, XIcon } from 'lucide-react'
-import { Alert, AlertTitle } from '@/components/ui/alert'
-import { Button } from '@/components/ui/button'
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { InfoIcon, XIcon } from "lucide-react";
+import {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+} from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 
-const AlertDarkDemo = () => {
-  const [isActive, setIsActive] = useState(true)
-
-  if (!isActive) return null
-
-  return (
-    <Alert className='bg-gray-950 text-primary-foreground flex flex-col gap-4 justify-between border-none max-w-xs'>
-      <div className='flex items-start justify-between gap-2 w-full'>
-        <div className='flex items-start gap-2'>
-          <div className='bg-teal-400/40 p-1 rounded-full w-fit h-fit'>
-            <Check size={16} className='text-teal-400' />
-          </div>
-          <div className='flex flex-1 flex-col gap-4'>
-            <div className='flex-1 flex-col justify-center gap-1'>
-              <AlertTitle className='font-normal text-gray-50'>New location created successfully!</AlertTitle>
-            </div>
-          </div>
-        </div>
-        <button className='size-4 cursor-pointer' onClick={() => setIsActive(false)}>
-          <XIcon className='size-4 text-gray-50' />
-          <span className='sr-only'>Close</span>
-        </button>
-      </div>
-
-      <div className='grid grid-cols-2 items-center gap-4'>
-        <Button className="rounded-lg bg-teal-400/20 text-teal-400 hover:bg-teal-400/25">View Location</Button>
-        <Button variant={"outline"} className="rounded-lg bg-transparent hover:bg-gray-200/10 border border-gray-200/20 text-gray-50 hover:text-gray-50">Dismiss</Button>
-      </div>
-    </Alert>
-  )
+interface AlertEvaporateDemoProps {
+  title?: string;
+  description?: string;
 }
 
-export default AlertDarkDemo
+const VAPOR = [
+  { left: "10%", size: 9, delay: 0, duration: 0.9, travel: -32 },
+  { left: "26%", size: 6, delay: 0.05, duration: 1.05, travel: -46 },
+  { left: "44%", size: 11, delay: 0.02, duration: 0.85, travel: -28 },
+  { left: "60%", size: 7, delay: 0.09, duration: 1.1, travel: -50 },
+  { left: "76%", size: 9, delay: 0.03, duration: 0.95, travel: -38 },
+  { left: "90%", size: 6, delay: 0.07, duration: 1, travel: -42 },
+];
+
+const AlertEvaporateDemo = ({
+  title = "New update available",
+  description = "A new version of the app is ready to install. Restart to apply the update.",
+}: AlertEvaporateDemoProps) => {
+  const [visible, setVisible] = useState(true);
+
+  return (
+    <div className="w-full max-w-md">
+      <AnimatePresence>
+        {visible && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{
+              opacity: 0,
+              scale: 1.03,
+              y: -8,
+              filter: "blur(6px)",
+              transition: { duration: 0.6, ease: "easeOut" },
+            }}
+            transition={{ type: "spring", stiffness: 400, damping: 32 }}
+            className="relative"
+          >
+            {VAPOR.map((dot, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0 }}
+                exit={{
+                  opacity: [0, 0.8, 0],
+                  y: dot.travel,
+                  scale: [0.4, 1, 1.4],
+                  filter: ["blur(0px)", "blur(1px)", "blur(3px)"],
+                  transition: {
+                    duration: dot.duration,
+                    delay: dot.delay,
+                    ease: "easeOut",
+                  },
+                }}
+                className="pointer-events-none absolute bottom-2 rounded-full bg-blue-500/70"
+                style={{
+                  left: dot.left,
+                  width: dot.size,
+                  height: dot.size,
+                }}
+              />
+            ))}
+
+            <Alert className="relative flex items-start gap-3 overflow-hidden rounded-xl border-border/60 bg-card py-3.5 pr-10 pl-4">
+              <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-500/10">
+                <InfoIcon className="size-4! text-blue-500" />
+              </div>
+
+              <div className="flex min-w-0 flex-1 flex-col gap-1 pt-0.5">
+                <AlertTitle className="text-sm font-medium tracking-tight">
+                  {title}
+                </AlertTitle>
+                <AlertDescription className="text-xs text-muted-foreground">
+                  {description}
+                </AlertDescription>
+              </div>
+
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                onClick={() => setVisible(false)}
+                className="absolute top-3 right-3 shrink-0 cursor-pointer rounded-full text-muted-foreground/60 hover:text-foreground"
+              >
+                <XIcon className="size-3.5" />
+                <span className="sr-only">Dismiss</span>
+              </Button>
+            </Alert>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default AlertEvaporateDemo;

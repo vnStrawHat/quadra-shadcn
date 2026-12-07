@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tooltip-04",
-  "title": "Tooltip-04 - Rounded Tooltip",
-  "description": "Tooltip example: Rounded Tooltip. Built from button, tooltip.",
+  "title": "Tooltip-04 - Tooltip Position",
+  "description": "Tooltip example: Tooltip Position. Built from button, tooltip.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/tooltip.json"
@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/tooltip/tooltip-04.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\";\n\nconst RoundedTooltipDemo = () => {\n  return (\n     <Tooltip>\n      <TooltipTrigger render={<Button variant='outline' />}>\n        Rounded\n      </TooltipTrigger>\n      <TooltipContent className='rounded-full'>\n        <p>This tooltip is rounded</p>\n      </TooltipContent>\n    </Tooltip>\n  );\n};\n\nexport default RoundedTooltipDemo;\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\n\nconst TooltipDirectionsDemo = () => {\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <Tooltip>\n        <TooltipTrigger render={<Button variant='outline' />}>\n          Left\n        </TooltipTrigger>\n        <TooltipContent side='left'>Left</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button variant='outline' />}>\n          Top\n        </TooltipTrigger>\n        <TooltipContent side='top'>Top</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button variant='outline' />}>\n          Bottom\n        </TooltipTrigger>\n        <TooltipContent side='bottom'>Bottom</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button variant='outline' />}>\n          Right\n        </TooltipTrigger>\n        <TooltipContent side='right'>Right</TooltipContent>\n      </Tooltip>\n    </div>\n  )\n}\n\nexport default TooltipDirectionsDemo\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/tooltip/tooltip-04.tsx"
     }

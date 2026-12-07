@@ -1,65 +1,107 @@
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { ArrowRight, Bath, BedDouble, Expand } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
-const PreviewCard = () => (
-  <Card className="relative gap-0 py-0 rounded-2xl group hover:shadow-3xl duration-300">
-    <div className="overflow-hidden rounded-t-2xl">
-      <a href="#">
-        <div className="w-full h-72">
-          <img
-            src="/assets/card/property-cover-1.jpg"
-            alt="Serenity Residential Home"
-            width={440}
-            height={300}
-            className="w-full h-full object-cover rounded-t-2xl group-hover:brightness-50 group-hover:scale-125 transition duration-300 delay-75"
-          />
+type DashboardMetric = {
+    label: string;
+    value: string;
+    percentage: string;
+    isPositive?: boolean;
+};
+
+type MainDashboardData = {
+    title: string;
+    description: string;
+    metrics: DashboardMetric[];
+};
+
+type WidgetProps = {
+    mainDashboard?: MainDashboardData;
+};
+
+const mainDashboardData: MainDashboardData = {
+    title: "Analytics Dashboard",
+    description: "Check all the statistics",
+    metrics: [
+        {
+            label: "Earnings",
+            value: "$27,850",
+            percentage: "+18%",
+            isPositive: true,
+        },
+        {
+            label: "Expense",
+            value: "$18,453",
+            percentage: "-5%",
+            isPositive: false,
+        },
+    ],
+};
+
+const AnalyticsCard = ({
+    mainDashboard = mainDashboardData,
+}: WidgetProps) => {
+    return (
+        <div className="flex items-center justify-center w-full">
+            <div className="max-w-7xl mx-auto px-4 py-4 w-full">
+                <Card className="p-0 ring-0 border rounded-2xl relative h-full max-w-xl w-full mx-auto">
+                    <CardContent className="p-0">
+                        <div className="ps-6 py-4 flex flex-col gap-9 justify-between">
+                            <div>
+                                <p className="text-base font-medium text-card-foreground">
+                                    {mainDashboard.title}
+                                </p>
+                                <p className="text-xs font-normal text-muted-foreground">
+                                    {mainDashboard.description}
+                                </p>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                {mainDashboard.metrics.map((metric, index) => (
+                                    <div key={index} className="flex items-center gap-4">
+                                        <div>
+                                            <p className="text-xs font-normal text-muted-foreground">
+                                                {metric.label}
+                                            </p>
+                                            <div className="flex items-center gap-1">
+                                                <p className="text-xl font-medium text-card-foreground">
+                                                    {metric.value}
+                                                </p>
+                                                <Badge
+                                                    className={cn(
+                                                        "font-normal text-muted-foreground",
+                                                        metric.isPositive
+                                                            ? "bg-teal-400/10 "
+                                                            : "bg-red-500/10"
+                                                    )}
+                                                >
+                                                    {metric.percentage}
+                                                </Badge>
+                                            </div>
+                                        </div>
+                                        {index < mainDashboard.metrics.length - 1 && (
+                                            <Separator
+                                                orientation="vertical"
+                                                className={"h-10"}
+                                            />
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                        {/* image */}
+                        <img
+                            src="/assets/backgrounds/stats-01.webp"
+                            alt="user-img"
+                            width={211}
+                            height={168}
+                            className="absolute bottom-0 right-0 hidden sm:block"
+                        />
+                    </CardContent>
+                </Card>
+            </div>
         </div>
-      </a>
+    );
+};
 
-      <div className="absolute top-6 right-6 hidden p-4 bg-white rounded-full group-hover:block">
-        <ArrowRight className="text-card-foreground" />
-      </div>
-    </div>
-
-    <div className="p-4">
-      <div className="flex justify-between gap-4 mb-4">
-        <div>
-          <a href="#">
-            <h3 className="text-base font-medium duration-300 group-hover:text-primary">
-              Serenity Residential Home
-            </h3>
-          </a>
-          <p className="text-sm font-normal text-muted-foreground">
-            15 S Aurora Ave, Miami
-          </p>
-        </div>
-
-        <Badge className="font-normal rounded-full bg-teal-500/10 text-teal-500">
-          $570,000
-        </Badge>
-      </div>
-
-      <div className="flex">
-        <div className="flex flex-col gap-2 xs:pr-4 pr-8 border-e border-border">
-          <BedDouble size={20}/>
-          <p className="text-sm">5 Bedrooms</p>
-        </div>
-
-        <div className="flex flex-col gap-2 px-4 border-e border-border">
-          <Bath size={20}/>
-          <p className="text-sm">3 Bathrooms</p>
-        </div>
-
-        <div className="flex flex-col gap-2 xs:pl-4 pl-8">
-          <Expand size={20}/>
-          <p className="text-sm">
-            120m<sup>2</sup>
-          </p>
-        </div>
-      </div>
-    </div>
-  </Card>
-);
-
-export default PreviewCard;
+export default AnalyticsCard;

@@ -1,62 +1,97 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarCheckIcon } from "lucide-react";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ArrowRightIcon, TimerIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-const slots = [
-  { time: "09:00 AM", booked: false },
-  { time: "09:30 AM", booked: true },
-  { time: "10:00 AM", booked: false },
-  { time: "10:30 AM", booked: false },
-  { time: "11:00 AM", booked: true },
-  { time: "11:30 AM", booked: false },
-  { time: "02:00 PM", booked: false },
-  { time: "02:30 PM", booked: true },
-  { time: "03:00 PM", booked: false },
-];
+// 30 minute steps from 8:00 AM to 8:00 PM
+const options = Array.from({ length: 25 }, (_, i) => {
+  const total = 8 * 60 + i * 30;
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+  const label = `${hour12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
+  return { label, total };
+});
+
+const toMinutes = (label: string) =>
+  options.find((option) => option.label === label)?.total ?? 0;
+
+const formatDuration = (minutes: number) => {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (h && m) return `${h}h ${m}m`;
+  return h ? `${h}h` : `${m}m`;
+};
+
+type TimeSelectProps = {
+  id: string;
+  label: string;
+  value: string;
+  invalid?: boolean;
+  onChange: (value: string) => void;
+};
+
+const TimeSelect = ({ id, label, value, invalid, onChange }: TimeSelectProps) => (
+  <Field data-invalid={invalid} className="flex-1">
+    <FieldLabel htmlFor={id}>{label}</FieldLabel>
+    <Select value={value} onValueChange={(next) => next && onChange(next)}>
+      <SelectTrigger id={id} aria-invalid={invalid} className="w-full cursor-pointer tabular-nums">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((option) => (
+          <SelectItem key={option.label} value={option.label} className="tabular-nums">
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  </Field>
+);
 
 export default function TimePicker02() {
-  const [selected, setSelected] = useState<string[]>(["10:00 AM"]);
+  const [start, setStart] = useState("9:00 AM");
+  const [end, setEnd] = useState("11:30 AM");
+
+  const duration = toMinutes(end) - toMinutes(start);
+  const invalid = duration <= 0;
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-border p-4">
-      <div className="flex flex-col">
-        <span className="text-sm font-semibold text-foreground">
-          Thursday, 16 October
-        </span>
-        <span className="text-xs text-muted-foreground">
-          30 min call, times shown in your time zone
-        </span>
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-semibold text-foreground">Working hours</span>
+        <Badge
+          variant={invalid ? "destructive" : "secondary"}
+          className="tabular-nums"
+          aria-live="polite"
+        >
+          <TimerIcon />
+          {invalid ? "Invalid range" : formatDuration(duration)}
+        </Badge>
       </div>
 
-      <ToggleGroup
-        aria-label="Available time slots"
-        value={selected}
-        onValueChange={(value) => {
-          if (value && value.length > 0) setSelected(value);
-        }}
-        className="grid w-full grid-cols-3 gap-2"
-      >
-        {slots.map((slot) => (
-          <ToggleGroupItem
-            key={slot.time}
-            value={slot.time}
-            disabled={slot.booked}
-            aria-label={slot.booked ? `${slot.time}, booked` : slot.time}
-            className="cursor-pointer rounded-lg border border-border text-sm tabular-nums transition-colors hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground disabled:cursor-not-allowed disabled:line-through"
-          >
-            {slot.time}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-
-      <div className="flex items-center gap-2 rounded-lg bg-teal-400/10 px-3 py-2 text-sm text-foreground">
-        <CalendarCheckIcon aria-hidden="true" className="size-4 text-teal-400" />
-        <span aria-live="polite">
-          Your slot: <span className="font-semibold">{selected[0]}</span>
-        </span>
+      <div className="flex items-end gap-2">
+        <TimeSelect id="time-picker-02-start" label="Start" value={start} onChange={setStart} />
+        <ArrowRightIcon aria-hidden="true" className="mb-2 size-4 shrink-0 text-muted-foreground" />
+        <TimeSelect
+          id="time-picker-02-end"
+          label="End"
+          value={end}
+          invalid={invalid}
+          onChange={setEnd}
+        />
       </div>
+
+      {invalid && <FieldError>End time must be after the start time.</FieldError>}
     </div>
   );
 }

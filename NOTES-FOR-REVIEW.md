@@ -112,10 +112,10 @@ cmdk's, except that the highlighted item is `data-highlighted`.
 - Filtering: a substring match on each item's value and keywords, ignoring case
   and accents. Empty groups hide; `CommandEmpty` shows when nothing matches.
 - Not there: fuzzy scoring and re-sorting, Home/End, Ctrl+N/P.
-- Checked in the browser on the seven command demos and seven comboboxes: first
+- Checked in the browser on the command demos and seven comboboxes: first
   item highlighted with the focus in the input, ArrowDown moves, no match shows
   the empty text, Escape closes and returns the focus; plus command-02's scroll
-  into view, command-06's Ctrl+J, command-07's checkboxes, combobox-04's 418
+  into view, command-04's Ctrl+J, combobox-04's 418
   timezones (about 30 ms), combobox-07's "Create …", select-06's chips, and the
   IAM invite dialog and ⌘K palette. Not checked: a disabled item.
 
@@ -128,8 +128,7 @@ inputs `#31363f`, primary and ring `#74ade8`, charts its series palette. Code is
 highlighted with one-dark-pro, and `body` has `dark:text-white`. Light mode is
 shadcn's, with the sidebar on gray-50 (gray-900 before the dark swap) of the
 same blue-tinted scale. The registry's `theme` item ships these. Examples that
-set `bg-background` inside a card (card-14's chips, card-18) show as a darker
-inset.
+set `bg-background` inside a card show as a darker inset.
 
 ## Radius: a ladder of its own, 4 to 16px
 

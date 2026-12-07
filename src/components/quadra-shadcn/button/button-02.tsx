@@ -1,14 +1,27 @@
 import { Button } from "@/components/ui/button";
-import "@/components/quadra-shadcn/button/button-02.css";
+import { Redo2, Undo2 } from "lucide-react";
 
-const ButtonShinyTextDemo = () => {
+const ButtonOutlineWithIconDemo = () => {
   return (
-    <Button className="transition-all">
-      <div className="shiny inline-block bg-[linear-gradient(120deg,rgba(255,255,255,0)_40%,rgba(255,255,255,0.8)_50%,rgba(255,255,255,0)_60%)] dark:bg-[linear-gradient(120deg,rgba(0,0,0,0)_40%,rgba(0,0,0,0.8)_50%,rgba(0,0,0,0)_60%)] bg-[length:200%_100%] bg-clip-text text-sm font-medium text-white/70 dark:text-background/60">
-        Shiny Button Text
-      </div>
-    </Button>
+    <div className="flex items-center justify-center gap-4 flex-wrap">
+      {/*  */}
+      <Button
+        variant="outline"
+        className="rounded-lg hover:-translate-y-1 transition-transform duration-200"
+      >
+        <Undo2 size={16} />
+        Undo
+      </Button>
+      {/*  */}
+      <Button
+        variant="outline"
+        className="rounded-lg hover:-translate-y-1 transition-transform duration-200"
+      >
+        Redo
+        <Redo2 size={16} />
+      </Button>
+    </div>
   );
 };
 
-export default ButtonShinyTextDemo;
+export default ButtonOutlineWithIconDemo;

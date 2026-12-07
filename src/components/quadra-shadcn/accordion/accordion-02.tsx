@@ -1,167 +1,153 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "motion/react";
+import { Plus } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { cn } from "@/lib/utils";
-import {
-  ChevronDown,
-  FileText,
-  Folder,
-  Handshake,
-  MinusIcon,
-  PlusIcon,
-  Users,
-} from "lucide-react";
 
-// Static data instead of faker
-const items = [
+interface AccordionItem {
+  id: string;
+  number: string;
+  title: string;
+  content: string;
+}
+
+const items: AccordionItem[] = [
   {
-    id: "item-1",
-    title: "Company Overview",
-    icon: FileText,
-    textColor: "text-blue-500",
-    bgColor: "bg-blue-500/10",
-    collapsibles: [
-      {
-        id: "collapsible-1-1",
-        title: "Mission Statement",
-        content:
-          "Our mission is to deliver high-quality products that improve the lives of our customers.",
-      },
-      {
-        id: "collapsible-1-2",
-        title: "Core Values",
-        content:
-          "Integrity, innovation, and customer satisfaction are at the heart of everything we do.",
-      },
-    ],
+    id: "discovery",
+    number: "01",
+    title: "Discovery",
+    content:
+      "We dive deep into your business goals, target audience, and competitive landscape to uncover what truly drives growth and shapes a clear product direction.",
   },
   {
-    id: "item-2",
-    title: "Products & Services",
-    icon: Folder,
-    textColor: "text-orange-400",
-    bgColor: "bg-orange-400/10",
-    collapsibles: [
-      {
-        id: "collapsible-2-1",
-        title: "Software Solutions",
-        content:
-          "We offer a range of software tools designed to enhance business efficiency and productivity.",
-      },
-      {
-        id: "collapsible-2-2",
-        title: "Consulting Services",
-        content:
-          "Our consulting team helps clients identify opportunities, streamline operations, and drive growth.",
-      },
-    ],
+    id: "design",
+    number: "02",
+    title: "Design",
+    content:
+      "Our designers craft pixel-perfect interfaces that blend aesthetics with functionality, translating research into intuitive experiences users love at first interaction.",
   },
   {
-    id: "item-3",
-    title: "Team & Culture",
-    icon: Handshake,
-    textColor: "text-teal-400",
-    bgColor: "bg-teal-400/10",
-    collapsibles: [
-      {
-        id: "collapsible-3-1",
-        title: "Leadership Team",
-        content:
-          "Our leadership team is composed of experienced professionals committed to innovation and growth.",
-      },
-      {
-        id: "collapsible-3-2",
-        title: "Work Environment",
-        content:
-          "We foster a collaborative and inclusive culture where everyone can thrive.",
-      },
-    ],
+    id: "engineering",
+    number: "03",
+    title: "Engineering",
+    content:
+      "We build robust, performant solutions with modern tech stacks — clean architecture, test coverage, and a codebase that scales as confidently as your product does.",
   },
   {
-    id: "item-4",
-    title: "Contact Information",
-    icon: Users,
-    textColor: "text-red-500",
-    bgColor: "bg-red-500/10",
-    collapsibles: [
-      {
-        id: "collapsible-4-1",
-        title: "Support",
-        content:
-          "Reach out to our support team via email or phone for any inquiries or assistance.",
-      },
-      {
-        id: "collapsible-4-2",
-        title: "Locations",
-        content:
-          "Our offices are located in New York, San Francisco, and London to serve clients globally.",
-      },
-    ],
+    id: "launch",
+    number: "04",
+    title: "Launch",
+    content:
+      "From staging to production, we handle deployment pipelines, monitoring setup, and rollout strategies so your release day is smooth, stable, and celebrated.",
   },
 ];
 
-const AccordionMultiLevelDemo = () => (
-  <div className="flex items-center justify-center max-w-md w-full">
-    <Accordion className="w-full -space-y-1" defaultValue={[items[0].id]}>
-      {items.map((item) => (
-        <AccordionItem
-          className="overflow-hidden border bg-background first:rounded-t-lg last:rounded-b-lg last:border-b"
-          key={item.id}
-          value={item.id}
-        >
-          <AccordionTrigger className="group px-4 py-3 hover:no-underline last:[&>svg]:hidden">
-            <div className="flex w-full items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div
-                  className={cn(
-                    "p-2 rounded-xl",
-                    item.bgColor,
-                    item.textColor,
-                  )}
-                >
-                  <item.icon size={16} className="size-4" />
-                </div>
-                <span className="flex-1 text-left">{item.title}</span>
-              </div>
-              <div className="relative size-4 shrink-0">
-                <PlusIcon className="absolute inset-0 size-4 text-muted-foreground transition-opacity duration-200 group-data-[panel-open]:opacity-0" />
-                <MinusIcon className="absolute inset-0 size-4 text-muted-foreground opacity-0 transition-opacity duration-200 group-data-[panel-open]:opacity-100" />
-              </div>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="p-0">
-            {item.collapsibles.map((collapsible) => (
-              <Collapsible
-                className="space-y-1 border-t border-border bg-accent px-4 py-3"
-                key={collapsible.id}
-              >
-                <CollapsibleTrigger className="flex items-center gap-2 font-medium [&[data-panel-open]>svg]:rotate-180">
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="shrink-0 opacity-60 transition-transform duration-200"
-                    size={16}
-                    strokeWidth={2}
-                  />
-                  {collapsible.title}
-                </CollapsibleTrigger>
-                <CollapsibleContent className="overflow-hidden ps-6 text-sm text-muted-foreground h-(--collapsible-panel-height) transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0">
-                  {collapsible.content}
-                </CollapsibleContent>
-              </Collapsible>
-            ))}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
-  </div>
-);
+const AccordionMotionServices = () => {
+  const [openItems, setOpenItems] = useState<string[]>(["discovery"]);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-export default AccordionMultiLevelDemo;
+  return (
+    <div className="flex items-center justify-center px-4 py-4 w-full">
+      <div className="w-full max-w-lg">
+        <Accordion
+          value={openItems}
+          onValueChange={setOpenItems}
+          className="w-full"
+        >
+          {items.map((item) => {
+            const isActive = openItems.includes(item.id);
+            const isHovered = hoveredId === item.id;
+
+            return (
+              <AccordionItem
+                key={item.id}
+                value={item.id}
+                className="relative border-none not-last:border-none"
+                onMouseEnter={() => setHoveredId(item.id)}
+                onMouseLeave={() => setHoveredId(null)}
+              >
+                <AccordionTrigger className="hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden px-1 py-3 cursor-pointer">
+                  <div className="flex items-center gap-6 w-full">
+                    {/* Number bubble */}
+                    <div className="relative flex h-8 w-8 items-center justify-center shrink-0">
+                      <motion.div
+                        className="absolute inset-0 rounded-full bg-foreground"
+                        initial={false}
+                        animate={{
+                          scale: isActive ? 1 : isHovered ? 0.85 : 0,
+                          opacity: isActive ? 1 : isHovered ? 0.1 : 0,
+                        }}
+                        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                      />
+                      <motion.span
+                        className="relative z-10 text-sm font-medium tracking-wide"
+                        animate={{
+                          color: isActive
+                            ? "var(--color-primary-foreground)"
+                            : "var(--color-muted-foreground)",
+                        }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {item.number}
+                      </motion.span>
+                    </div>
+
+                    {/* Title */}
+                    <motion.span
+                      className="text-base font-medium"
+                      animate={{
+                        x: isActive || isHovered ? 4 : 0,
+                        color:
+                          isActive || isHovered
+                            ? "var(--color-foreground)"
+                            : "var(--color-muted-foreground)",
+                      }}
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    >
+                      {item.title}
+                    </motion.span>
+
+                    {/* Plus / X icon */}
+                    <motion.div
+                      className="ml-auto flex h-8 w-8 items-center justify-center shrink-0"
+                      animate={{
+                        rotate: isActive ? 45 : 0,
+                        opacity: isActive || isHovered ? 1 : 0.4,
+                      }}
+                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    >
+                      <Plus className="size-4 text-foreground" />
+                    </motion.div>
+                  </div>
+                </AccordionTrigger>
+
+                <AccordionContent className="pl-15 pr-4 pb-4 text-sm text-muted-foreground leading-relaxed">
+                  {item.content}
+                </AccordionContent>
+
+                {/* Static border */}
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
+
+                {/* Animated active/hover line */}
+                <motion.div
+                  className="absolute bottom-0 left-0 h-px origin-left bg-foreground"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: isActive ? 1 : isHovered ? 0.3 : 0 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                />
+              </AccordionItem>
+            );
+          })}
+        </Accordion>
+      </div>
+    </div>
+  );
+};
+
+export default AccordionMotionServices;

@@ -1,11 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox-05",
-  "title": "Checkbox-05 - Checkbox with list group",
-  "description": "Checkbox example: Checkbox with list group. Built from checkbox, label.",
-  "dependencies": [
-    "lucide-react@0.562.0"
-  ],
+  "title": "Checkbox-05 - Checkbox with dashed border",
+  "description": "Checkbox example: Checkbox with dashed border. Built from checkbox, label.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/checkbox.json",
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/label.json"
@@ -13,7 +10,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/checkbox/checkbox-05.tsx",
-      "content": "import { Gamepad2, MapPinned, Music2 } from 'lucide-react'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Label } from '@/components/ui/label'\n\nconst skills = [\n  { label: 'Music & Singing', icon: Music2  },\n  { label: 'Gaming', icon: Gamepad2 },\n  { label: 'Traveling', icon: MapPinned },\n]\n\nconst CheckboxListGroupDemo = () => {\n  return (\n    <ul className='flex w-full flex-col divide-y rounded-md border'>\n      {skills.map(({ label, icon: Icon }) => (\n        <li key={label}>\n          <Label htmlFor={label} className='flex items-center justify-between gap-2 px-4 py-3'>\n            <span className='flex items-center gap-2'>\n              <Icon className='size-4' /> {label}\n            </span>\n            <Checkbox id={label} />\n          </Label>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport default CheckboxListGroupDemo\n",
+      "content": "import { useId } from 'react'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Label } from '@/components/ui/label'\n\nconst CheckboxDashedDemo = () => {\n  const id = useId()\n\n  return (\n    <div className='flex items-center gap-2'>\n      <Checkbox id={id} className='border-primary border-dashed' />\n      <Label htmlFor={id}>Yes, I agree to the terms</Label>\n    </div>\n  )\n}\n\nexport default CheckboxDashedDemo\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/checkbox/checkbox-05.tsx"
     }

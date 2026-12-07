@@ -1,23 +1,20 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-02",
-  "title": "Button 02 - Shiny Text",
-  "description": "Button example: Shiny Text. Built from button.",
+  "title": "Button 02 - Outline With Icon",
+  "description": "Button example: Outline With Icon. Built from button.",
+  "dependencies": [
+    "lucide-react@0.562.0"
+  ],
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
   ],
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-02.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\nimport \"@/components/quadra-shadcn/button/button-02.css\";\n\nconst ButtonShinyTextDemo = () => {\n  return (\n    <Button className=\"transition-all\">\n      <div className=\"shiny inline-block bg-[linear-gradient(120deg,rgba(255,255,255,0)_40%,rgba(255,255,255,0.8)_50%,rgba(255,255,255,0)_60%)] dark:bg-[linear-gradient(120deg,rgba(0,0,0,0)_40%,rgba(0,0,0,0.8)_50%,rgba(0,0,0,0)_60%)] bg-[length:200%_100%] bg-clip-text text-sm font-medium text-white/70 dark:text-background/60\">\n        Shiny Button Text\n      </div>\n    </Button>\n  );\n};\n\nexport default ButtonShinyTextDemo;\n",
+      "content": "import { Button } from \"@/components/ui/button\";\nimport { Redo2, Undo2 } from \"lucide-react\";\n\nconst ButtonOutlineWithIconDemo = () => {\n  return (\n    <div className=\"flex items-center justify-center gap-4 flex-wrap\">\n      {/*  */}\n      <Button\n        variant=\"outline\"\n        className=\"rounded-lg hover:-translate-y-1 transition-transform duration-200\"\n      >\n        <Undo2 size={16} />\n        Undo\n      </Button>\n      {/*  */}\n      <Button\n        variant=\"outline\"\n        className=\"rounded-lg hover:-translate-y-1 transition-transform duration-200\"\n      >\n        Redo\n        <Redo2 size={16} />\n      </Button>\n    </div>\n  );\n};\n\nexport default ButtonOutlineWithIconDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-02.tsx"
-    },
-    {
-      "path": "src/components/quadra-shadcn/button/button-02.css",
-      "content": ".shiny {\n  animation: shine 3s linear infinite;\n}\n\n@keyframes shine {\n  0% {\n    background-position: 100%;\n  }\n  100% {\n    background-position: -100%;\n  }\n}\n",
-      "type": "registry:file",
-      "target": "components/quadra-shadcn/button/button-02.css"
     }
   ],
   "categories": [

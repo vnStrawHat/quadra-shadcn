@@ -1,59 +1,60 @@
-import { HeartIcon, StarIcon, Send } from "lucide-react";
-import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
+"use client";
 
-const CheckboxCustomIconsDemo = () => {
+import { useState } from "react";
+
+import { Checkbox } from "@/components/ui/checkbox";
+
+const tags = [
+  { id: "remote", label: "Remote", count: 42 },
+  { id: "full-time", label: "Full time", count: 87 },
+  { id: "contract", label: "Contract", count: 19 },
+  { id: "senior", label: "Senior", count: 34 },
+  { id: "design", label: "Design", count: 23 },
+  { id: "engineering", label: "Engineering", count: 61 },
+  { id: "visa", label: "Visa sponsor", count: 8 },
+];
+
+const CheckboxDemo = () => {
+  const [selected, setSelected] = useState<string[]>(["remote", "engineering"]);
+
+  const toggle = (id: string, checked: boolean) =>
+    setSelected((current) => (checked ? [...current, id] : current.filter((item) => item !== id)));
+
   return (
-    <div className="flex items-center gap-6">
-      <CheckboxPrimitive.Root
-        data-slot="checkbox"
-        defaultChecked
-        className="group focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3 flex items-center gap-1.5"
-        aria-label="Heart"
-      >
-        <span className="group-data-[checked]:hidden">
-          <HeartIcon className="stroke-1" />
-        </span>
-        <span className="group-data-[unchecked]:hidden">
-          <HeartIcon className="fill-destructive stroke-destructive stroke-1" />
-        </span>
-        <span className="text-sm font-medium text-muted-foreground group-data-[checked]:text-destructive">
-          15k
-        </span>
-      </CheckboxPrimitive.Root>
-      <CheckboxPrimitive.Root
-        data-slot="checkbox"
-        defaultChecked
-        className="group focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3 flex items-center gap-1.5"
-        aria-label="Star"
-      >
-        <span className="group-data-[checked]:hidden">
-          <StarIcon className="stroke-1" />
-        </span>
-        <span className="group-data-[unchecked]:hidden">
-          <StarIcon className="fill-amber-300 stroke-amber-300 stroke-1 dark:fill-amber-300 dark:stroke-amber-300" />
-        </span>
-        <span className="text-sm font-medium text-muted-foreground group-data-[checked]:text-amber-400">
-          20k
-        </span>
-      </CheckboxPrimitive.Root>
-      <CheckboxPrimitive.Root
-        data-slot="checkbox"
-        defaultChecked
-        className="group focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3 flex items-center gap-1.5"
-        aria-label="Send"
-      >
-        <span className="group-data-[checked]:hidden">
-          <Send className="stroke-1" />
-        </span>
-        <span className="group-data-[unchecked]:hidden">
-          <Send className="fill-sky-400 stroke-sky-400 stroke-1 dark:fill-sky-400 dark:stroke-sky-400" />
-        </span>
-        <span className="text-sm font-medium text-muted-foreground group-data-[checked]:text-sky-500">
-          24k
-        </span>
-      </CheckboxPrimitive.Root>
+    <div role="group" aria-labelledby="job-filters-label" className="flex w-full max-w-md flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <p id="job-filters-label" className="text-sm font-medium text-foreground">Filter jobs</p>
+        {selected.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setSelected([])}
+            className="text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            Clear all
+          </button>
+        )}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <label
+            key={tag.id}
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-border py-1.5 pr-3 pl-2 text-sm text-muted-foreground transition-colors select-none hover:bg-muted hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-data-checked:border-foreground/40 has-data-checked:bg-muted has-data-checked:text-foreground"
+          >
+            <Checkbox
+              checked={selected.includes(tag.id)}
+              onCheckedChange={(checked) => toggle(tag.id, checked)}
+              className="rounded-full"
+            />
+            {tag.label}
+            <span className="text-xs text-muted-foreground tabular-nums">{tag.count}</span>
+          </label>
+        ))}
+      </div>
+      <p className="text-xs text-muted-foreground" aria-live="polite">
+        {selected.length ? `${selected.length} filters applied` : "Showing all jobs"}
+      </p>
     </div>
   );
 };
 
-export default CheckboxCustomIconsDemo;
+export default CheckboxDemo;

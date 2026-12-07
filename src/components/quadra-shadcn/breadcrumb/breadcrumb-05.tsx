@@ -1,47 +1,42 @@
-import { ChevronDownIcon, ChevronsLeft, Command, HomeIcon, TriangleAlert } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { Breadcrumb,BreadcrumbItem,BreadcrumbLink,BreadcrumbList,BreadcrumbPage,BreadcrumbSeparator } from '@/components/ui/breadcrumb'
-import { DropdownMenu,DropdownMenuContent,DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Breadcrumb,BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage,BreadcrumbSeparator} from "@/components/ui/breadcrumb";
+import {DropdownMenu,DropdownMenuContent,DropdownMenuItem,DropdownMenuTrigger} from "@/components/ui/dropdown-menu";
 
-const BreadcrumbWithDropdownDemo = () => {
+export default function Component() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href='#'>
-            <Badge variant='outline' className='text-muted-foreground hover:text-foreground'>
-              <HomeIcon className='size-3' />
-              Home
-            </Badge>
-          </BreadcrumbLink>
+          <BreadcrumbLink href="#">Home</BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator> / </BreadcrumbSeparator>
+        <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href='#'>
-            <Badge variant='outline' className='text-muted-foreground hover:text-foreground'>
-              Design System
-            </Badge>
-          </BreadcrumbLink>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="hover:text-foreground">
+              <BreadcrumbEllipsis />
+              <span className="sr-only">Toggle menu</span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuItem>
+                <a href="#">Design System</a>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <a href="#">Accessibility</a>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <a href="#">Guidelines</a>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </BreadcrumbItem>
-        <BreadcrumbSeparator> / </BreadcrumbSeparator>
+        <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>
-            <DropdownMenu>
-              <DropdownMenuTrigger className='flex items-center gap-1'>
-                Components
-                <ChevronDownIcon className='size-4' />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align='start'>
-                <DropdownMenuItem className="cursor-pointer"><TriangleAlert size={16}/>Alert</DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer"><Command size={16}/>Buttons</DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer"><ChevronsLeft size={16}/>Breadcrumb</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </BreadcrumbPage>
+          <BreadcrumbLink href="#">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
-  )
+  );
 }
-
-export default BreadcrumbWithDropdownDemo

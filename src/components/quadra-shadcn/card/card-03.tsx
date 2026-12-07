@@ -1,49 +1,82 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { cn } from "@/lib/utils";
+"use client"
+import { ChartColumnBig, Package, ShoppingBag, Star, TrendingDown, TrendingUp } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 
-const ProductCard = () => {
+const StatisticsCard = () => {
+    const EcommerceActions = [
+        {
+            title: 'Orders',
+            subtitle: '5868',
+            cardIcon: ShoppingBag,
+            badgeColor: 'bg-teal-400/10',
+            statusValue: '+18%',
+            statusIcon: TrendingUp,
+        },
+        {
+            title: 'Sales',
+            subtitle: '$96,850',
+            cardIcon: Package,
+            badgeColor: 'bg-orange-400/10',
+            statusValue: '-5%',
+            statusIcon: TrendingDown,
+        },
+        {
+            title: 'Profit',
+            subtitle: '$82,906',
+            cardIcon: ChartColumnBig,
+            badgeColor: 'bg-teal-400/10',
+            statusValue: '+18%',
+            statusIcon: TrendingUp,
+        },
+        {
+            title: 'Expense',
+            subtitle: '$14,653',
+            cardIcon: Star,
+            badgeColor: 'bg-teal-400/10',
+            statusValue: '+18%',
+            statusIcon: TrendingUp,
+        },
+    ];
+
     return (
-        <Card className="overflow-hidden h-full bg-blue-500 max-w-sm w-full">
-            <CardHeader>
-                <CardTitle className="font-medium text-white">Best Selling Products</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <div className="flex justify-center mt-3">
-                    <img src={'/assets/backgrounds/best-selling-bg.png'} width={251} height={162} alt="best-selling-bg" className="w-full" />
-                </div>
-                <div className="bg-card p-4 flex flex-col gap-4 rounded-xl">
-                    <div>
-                        <div className="flex justify-between items-baseline mb-3">
-                            <div>
-                                <h6 className="text-sm font-medium">MaterialPro Dashboard</h6>
-                                <p className="text-sm text-muted-foreground">$23,568</p>
+        <div className="max-w-7xl mx-auto px-4 w-full">
+            <Card className="p-0">
+                <CardContent className="flex items-center w-full lg:flex-nowrap flex-wrap px-0">
+                    {EcommerceActions.map((item, index) => {
+                        return (
+                            <div
+                                className="lg:w-3/12 md:w-6/12 w-full border-e border-border last:border-e-0"
+                                key={index}
+                            >
+                                <div className="p-4">
+                                    <div className="flex flex-col gap-1">
+                                        <div className="flex justify-between items-start">
+                                            <h5 className="text-sm font-medium">{item.title}</h5>
+                                            <div className={`p-3 rounded-full outline outline-border text-primary`}>
+                                                <item.cardIcon size={16} />
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col gap-1">
+                                            <h5 className="text-xl font-semibold">{item.subtitle}</h5>
+                                            <div className="flex items-center gap-2">
+                                                <p className="text-xs text-muted-foreground">Last 7 days</p>
+                                                <Badge className={`${item.badgeColor} text-muted-foreground`}>
+                                                    <div className="flex items-center gap-1">
+                                                        {item.statusValue}
+                                                        <item.statusIcon size={14} />
+                                                    </div>
+                                                </Badge>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <Badge className="bg-blue-500/10 text-blue-500">
-                                55%
-                            </Badge>
-                        </div>
-                        <Progress value={55} className={cn("w-full", "**:data-[slot=progress-indicator]:bg-blue-500", "**:data-[slot=progress-track]:bg-blue-500/10")} />
-                    </div>
-                    <div>
-                        <div className="flex justify-between items-baseline mb-3">
-                            <div>
-                                <h6 className="text-sm font-medium">Flexy Admin Template</h6>
-                                <p className="text-sm text-muted-foreground">$24,468</p>
-                            </div>
-                            <div>
-                                <Badge className="bg-sky-400/10 text-sky-400">
-                                    65%
-                                </Badge>
-                            </div>
-                        </div>
-                        <Progress value={65} className={cn("w-full", "**:data-[slot=progress-indicator]:bg-sky-400", "**:data-[slot=progress-track]:bg-sky-400/10")} />
-                    </div>
-                </div>
-            </CardContent>
-        </Card>
+                        );
+                    })}
+                </CardContent>
+            </Card>
+        </div>
     );
-};
-
-export default ProductCard
+}
+export default StatisticsCard;

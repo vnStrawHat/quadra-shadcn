@@ -1,106 +1,87 @@
-"use client";
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator"
+import { Label } from "@/components/ui/label"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Plus, Copy } from "lucide-react"
 
-import { Card } from "@/components/ui/card";
-import { TrendingUp } from "lucide-react";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useTransform,
-} from "motion/react";
-import { useEffect, useRef } from "react";
+const InviteCard = () => {
+    return (
+        <div className="max-w-sm mx-auto px-4 w-full">
+            <Card className="flex flex-col">
+                <CardHeader className="grid auto-rows-min items-start gap-1">
+                    <CardTitle>Invite Team</CardTitle>
+                    <CardDescription>Add members to your workspace</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-3">
+                        <div className="flex items-center gap-2">
+                            <Input
+                                className="flex-1"
+                                defaultValue="quadra-shadcn@example.com"
+                                placeholder="Email address"
+                            />
+                            <Select defaultValue="admin">
+                                <SelectTrigger className="w-24">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem className="cursor-pointer" value="admin">Admin</SelectItem>
+                                    <SelectItem className="cursor-pointer" value="editor">Editor</SelectItem>
+                                    <SelectItem className="cursor-pointer" value="viewer">Viewer</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Input
+                                className="flex-1"
+                                defaultValue="ss@example.com"
+                                placeholder="Email address"
+                            />
+                            <Select defaultValue="editor">
+                                <SelectTrigger className="w-24">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem className="cursor-pointer" value="admin">Admin</SelectItem>
+                                    <SelectItem className="cursor-pointer" value="editor">Editor</SelectItem>
+                                    <SelectItem className="cursor-pointer" value="viewer">Viewer</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
 
-function AnimatedCounter({
-  value,
-  prefix = "",
-  suffix = "",
-  isInView = true,
-}: {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  isInView?: boolean;
-}) {
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (latest) =>
-    Math.round(latest).toLocaleString(),
-  );
+                    <Button variant="outline" className="w-full cursor-pointer">
+                        <Plus />
+                        Add another
+                    </Button>
 
-  useEffect(() => {
-    if (isInView) {
-      const controls = animate(count, value, { duration: 1.5 });
-      return controls.stop;
-    }
-  }, [value, isInView]);
+                    <Separator />
 
-  return (
-    <span>
-      {prefix}
-      <motion.span>{rounded}</motion.span>
-      {suffix}
-    </span>
-  );
+                    <div className="space-y-2">
+                        <Label htmlFor="invite-link">Or share invite link</Label>
+                        <InputGroup>
+                            <InputGroupInput
+                                id="invite-link"
+                                readOnly
+                                defaultValue="https://app.co/invite/x8f2k"
+                            />
+                            <InputGroupAddon align="inline-end">
+                                <InputGroupButton size="icon-xs" variant="ghost" aria-label="Copy link">
+                                    <Copy />
+                                </InputGroupButton>
+                            </InputGroupAddon>
+                        </InputGroup>
+                    </div>
+                </CardContent>
+                <CardFooter>
+                    <Button className="w-full cursor-pointer hover:bg-primary/80">Send Invites</Button>
+                </CardFooter>
+            </Card>
+        </div>
+    )
 }
 
-const WelcomeCard = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
-
-  return (
-    <div ref={ref} className="flex flex-col items-center justify-center">
-      <Card className="p-4 bg-blue-500 dark:bg-blue-500 pb-0 max-w-[500px] mx-auto my-auto relative overflow-hidden">
-        <div className="grid grid-cols-12">
-          {/* LEFT SIDE */}
-          <div className="md:col-span-7 col-span-12">
-            <div className="flex gap-4 items-center">
-              <div className="h-10 w-10 rounded-xl bg-white flex items-center justify-center shrink-0">
-                <TrendingUp size={20} className="text-neutral-600" />
-              </div>
-
-              <h5 className="text-base font-medium text-white">Welcome Back David</h5>
-            </div>
-
-            {/* COUNTERS */}
-            <div className="flex w-full xl:mt-12 sm:mt-12 lg:mt-6 mt-6">
-              <div className="border-e border-white/20 pe-4">
-                <p className="text-white opacity-75 text-sm mb-1">Budget</p>
-                <h2 className="text-white text-xl! font-semibold tracking-tight">
-                  <AnimatedCounter
-                    value={98450}
-                    isInView={isInView}
-                    prefix="$"
-                  />
-                </h2>
-              </div>
-
-              <div className="ps-4">
-                <p className="text-white opacity-75 text-sm mb-1">Expenses</p>
-                <h2 className="text-white text-xl! font-semibold tracking-tight">
-                  <AnimatedCounter
-                    value={2440}
-                    isInView={isInView}
-                    prefix="$"
-                  />
-                </h2>
-              </div>
-            </div>
-          </div>
-
-          {/* IMAGE RIGHT */}
-          <div className="md:col-span-5 col-span-12 md:ms-auto ms-auto me-auto">
-            <img
-              src="/assets/backgrounds/welcome-bg-1.png"
-              alt="background"
-              className="-mb-n5 xl:max-w-[170px] lg:max-w-36 md:max-w-36 max-w-32 lg:ps-4 md:pt-0 pt-6"
-              width={1024}
-              height={195}
-            />
-          </div>
-        </div>
-      </Card>
-    </div>
-  );
-};
-
-export default WelcomeCard;
+export default InviteCard

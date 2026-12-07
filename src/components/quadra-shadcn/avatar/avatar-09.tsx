@@ -1,49 +1,86 @@
-import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
+"use client";
 
-const statusStyles = {
-  online: { label: "Online", className: "bg-teal-400" },
-  away: { label: "Away", className: "bg-amber-300" },
-  busy: { label: "Do not disturb", className: "bg-orange-400" },
-  offline: { label: "Offline", className: "bg-muted-foreground" },
-} as const;
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from "@/components/ui/avatar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
-const people = [
-  { name: "Albert Flores", initials: "AF", image: "/assets/profiles/albert.webp", status: "online" as const },
-  { name: "Jessica Hall", initials: "JH", image: "/assets/profiles/jessica.webp", status: "away" as const },
-  { name: "Jenny Wilson", initials: "JW", image: "/assets/profiles/jenny.webp", status: "busy" as const },
-  { name: "Robert Fox", initials: "RF", image: "/assets/profiles/rough.webp", status: "offline" as const },
+const members = [
+  { name: "Albert Flores", initials: "AF", image: "/assets/profiles/albert.webp", role: "Owner" },
+  { name: "Jessica Hall", initials: "JH", image: "/assets/profiles/jessica.webp", role: "Admin" },
+  { name: "Jenny Wilson", initials: "JW", image: "/assets/profiles/jenny.webp", role: "Editor" },
+  { name: "Robert Fox", initials: "RF", image: "/assets/profiles/rough.webp", role: "Editor" },
+  { name: "Darlene Robertson", initials: "DR", image: "/assets/profiles/user-1.jpg", role: "Viewer" },
+  { name: "Cody Fisher", initials: "CF", image: "/assets/profiles/user-3.jpg", role: "Viewer" },
+  { name: "Kristin Watson", initials: "KW", image: "/assets/profiles/user-4.jpg", role: "Viewer" },
 ];
 
+const VISIBLE = 4;
+
 const AvatarDemo = () => {
+  const visible = members.slice(0, VISIBLE);
+  const hidden = members.slice(VISIBLE);
+
   return (
-    <ul className="flex w-full max-w-xs flex-col gap-3">
-      {people.map((person) => {
-        const status = statusStyles[person.status];
-        return (
-          <li key={person.name} className="flex items-center gap-3">
-            <Avatar size="lg">
-              <AvatarImage
-                src={person.image}
-                alt={person.name}
-                className={cn(person.status === "offline" && "grayscale")}
+    <TooltipProvider delay={150}>
+      <div className="flex flex-col items-center gap-3">
+        <AvatarGroup>
+          {visible.map((member) => (
+            <Tooltip key={member.name}>
+              <TooltipTrigger
+                render={
+                  <Avatar className="transition-transform hover:z-10 hover:-translate-y-0.5 motion-reduce:transition-none">
+                    <AvatarImage src={member.image} alt={member.name} />
+                    <AvatarFallback>{member.initials}</AvatarFallback>
+                  </Avatar>
+                }
               />
-              <AvatarFallback>{person.initials}</AvatarFallback>
-              <AvatarBadge className={status.className}>
-                <span className="sr-only">{status.label}</span>
-              </AvatarBadge>
-            </Avatar>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-foreground">{person.name}</p>
-              <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span className={cn("size-1.5 rounded-full", status.className)} aria-hidden="true" />
-                {status.label}
-              </p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+              <TooltipContent>{member.name}</TooltipContent>
+            </Tooltip>
+          ))}
+          {hidden.length > 0 && (
+            <Popover>
+              <PopoverTrigger
+                render={
+                  <button
+                    type="button"
+                    aria-label={`Show ${hidden.length} more members`}
+                    className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <AvatarGroupCount className="transition-colors hover:bg-muted/70 hover:text-foreground">
+                      +{hidden.length}
+                    </AvatarGroupCount>
+                  </button>
+                }
+              />
+              <PopoverContent align="start" className="w-60 gap-1 p-1.5">
+                <p className="px-2 py-1 text-xs font-medium text-muted-foreground">
+                  {members.length} members
+                </p>
+                <ul className="flex flex-col">
+                  {hidden.map((member) => (
+                    <li key={member.name} className="flex items-center gap-2.5 rounded-md px-2 py-1.5">
+                      <Avatar size="sm">
+                        <AvatarImage src={member.image} alt="" />
+                        <AvatarFallback>{member.initials}</AvatarFallback>
+                      </Avatar>
+                      <span className="min-w-0 flex-1 truncate text-sm text-foreground">{member.name}</span>
+                      <span className="text-xs text-muted-foreground">{member.role}</span>
+                    </li>
+                  ))}
+                </ul>
+              </PopoverContent>
+            </Popover>
+          )}
+        </AvatarGroup>
+        <p className="text-xs text-muted-foreground">Hover a face to see who it is</p>
+      </div>
+    </TooltipProvider>
   );
 };
 

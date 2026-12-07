@@ -1,14 +1,13 @@
 import { Button } from "@/components/ui/button";
-import "@/components/quadra-shadcn/button/button-04.css";
+import { X } from "lucide-react";
 
-const ButtonHeartbeatEffectDemo = () => {
+const ButtonCancelDemo = () => {
   return (
-    <>
-      <Button variant="destructive" className="heartbeateffect">
-        Heartbeat Effect
-      </Button>
-    </>
+    <Button className="hover:-translate-y-1 transition-transform duration-200 bg-red-500 text-white hover:bg-red-500/80">
+      <X className="size-4" />
+      Cancel
+    </Button>
   );
 };
 
-export default ButtonHeartbeatEffectDemo;
+export default ButtonCancelDemo;

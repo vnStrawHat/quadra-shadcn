@@ -42,9 +42,9 @@ An example or block brings the ui files it uses with it.
   from `data-state="selected"`, which you set.
 - Checkbox: `checked` and `onCheckedChange`, plus a separate `indeterminate` boolean for
   a partly selected group.
-- Data tables are `table` driven by @tanstack/react-table: the data-table examples
-  (data-table-01 … 05) bring it, and data-table-05 has sorting, filter, paging, row
-  selection, column visibility and row actions. TableFrame gives the bordered frame.
+- Data tables are `table` driven by @tanstack/react-table: data-table-01 brings it,
+  with sorting, filter, paging, row selection, column visibility and row actions.
+  TableFrame gives the bordered frame.
 - Status badges: `<Badge variant="outline">` with a coloured dot
   (`<span className="size-1.5 rounded-full bg-emerald-500" />`) and the label; Badge has
   no success or warning variant.
@@ -178,69 +178,69 @@ Whole pages or sections, installed to components/quadra-shadcn/blocks/<name>/.
 Ready-made uses of the primitives, named <category>-NN and installed to
 components/quadra-shadcn/<category>/. Each line is a category, then its examples.
 
-- Accordion (7): accordion-01 Default; accordion-02 Multi-level; accordion-03 Numbered FAQ; accordion-04 Card; accordion-05 Media; accordion-06 Filled Trigger; accordion-07 Motion Services
-- Avatar (13): avatar-01 Default; avatar-02 Group; avatar-03 Badge; avatar-04 Border; avatar-05 Counter; avatar-06 Fallback; avatar-07 Selectable Avatar; avatar-08 Avatar stack; avatar-09 Status Indicators; avatar-10 Upload with Preview; avatar-11 Group with Tooltips; avatar-12 Instagram Story Rings; avatar-13 Generated Initials
+- Accordion (2): accordion-01 Default; accordion-02 Motion Services
+- Avatar (9): avatar-01 Default; avatar-02 Group; avatar-03 Badge; avatar-04 Border; avatar-05 Counter; avatar-06 Fallback; avatar-07 Selectable Avatar; avatar-08 Avatar stack; avatar-09 Group with Tooltips
 - Marquee (4): marquee-01 Testimonials; marquee-02 Brands; marquee-03 Vertical Testimonials; marquee-05 Trending Stocks
 - Animated List (3): animated-list-01 Default; animated-list-02 Setup Steps; animated-list-03 Expandable Stack
 - Apple Dock (1): apple-dock
 - Animated Text (12): animated-text-01 Shiny Text; animated-text-02 Gradient Text; animated-text-03 Typing; animated-text-04 Rolling Text; animated-text-05 Shimmer Text; animated-text-06 Reveal Text; animated-text-07 Morph Text; animated-text-08 Marker Highlight; animated-text-09 Text Decoder; animated-text-10 Scanner; animated-text-11 Light Leak; animated-text-12 Origami Fold
-- Button (35): button-01 With Icon; button-02 Shiny Text; button-03 Shine Hover; button-04 Heartbeat Effect; button-05 Get Figma File; button-06 Animated Border; button-07 Social; button-08 Social Icon; button-09 Outline With Icon; button-10 Save; button-11 Cancel; button-12 Default; button-13 Size xs; button-14 Size sm; button-15 Size lg; button-16 Ripple Spotlight; button-17 Blob Fill; button-18 Promo Code Copy; button-19 Interactive Hover; button-20 Animated Like Button; button-21 Animated Upvote Button; button-22 Loading Button; button-23 Permissions Button; button-24 Copy Button; button-25 Ripple Button; button-26 Encrypt; button-27 Slide to Confirm; button-28 Hold to Charge; button-29 Multi-State Send; button-30 Confetti; button-31 Emoji Burst; button-32 Generate AI; button-33 Liquid Metal; button-34 Kids Play; button-35 Level Up
-- Badge (14): badge-01 Default; badge-02 Count; badge-03 Outline; badge-04 With Icon; badge-05 Link; badge-06 Error; badge-07 Success; badge-08 Pending; badge-09 Failed; badge-10 With Avatar; badge-11 Count Pop; badge-12 Removable Filter Chip; badge-13 Streak Display; badge-14 Live Status Dots
+- Button (12): button-01 Social; button-02 Outline With Icon; button-03 Save; button-04 Cancel; button-05 Default; button-06 Size xs; button-07 Size sm; button-08 Size lg; button-09 Permissions Button; button-10 Copy Button; button-11 Multi-State Send; button-12 Confetti
+- Badge (6): badge-01 Default; badge-02 Count; badge-03 Outline; badge-04 With Icon; badge-05 Count Pop; badge-06 Live Status Dots
 - Calendar (16): calendar-01 Standard calendar; calendar-02 Style calendar; calendar-03 Time calendar; calendar-04 Dialog calendar; calendar-05 Month and Year Select; calendar-06 Disable Weekends; calendar-07 Variable Size; calendar-08 With Event List; calendar-09 Custom Range Select; calendar-10 Right Side Navigation; calendar-11 Left Side Navigation; calendar-12 With Today Button; calendar-13 With Date Input; calendar-14 Range Selection; calendar-15 With Pricing; calendar-16 Date Time Scheduler
 - Orbiting Circles (1): orbiting-circles
-- Tooltip (9): tooltip-01 Hover Blog Card; tooltip-02 Content Tooltip; tooltip-03 Animated Tooltip; tooltip-04 Rounded Tooltip; tooltip-05 Tooltip Position; tooltip-06 Avatar Tooltip; tooltip-07 Error Tooltip; tooltip-08 Editor Toolbar Tooltip; tooltip-09 Gooey Status Tooltip
+- Tooltip (4): tooltip-01 Hover Blog Card; tooltip-02 Content Tooltip; tooltip-03 Animated Tooltip; tooltip-04 Tooltip Position
 - Input (25): input-01 Input with date; input-02 Input with time; input-03 Input with currency; input-04 Real Time Validation; input-05 Input with start select; input-06 Input with character counter; input-07 Input with controls; input-08 Input with add-ons; input-09 Input with floating label; input-10 Input with clear button; input-11 Input with end inline button; input-12 Input with end button; input-13 Input with file; input-14 Input with error; input-15 Required Input; input-16 Standard Input; input-17 Input with label; input-18 Disabled; input-19 With Animated Checkmark; input-20 Range; input-21 Password Strength; input-22 Search with Shortcut; input-23 Username Availability; input-24 Email Typo Suggestion; input-25 Inline Edit
 - Textarea (13): textarea-01 Feedback Textarea; textarea-02 Textarea with icon; textarea-03 Required Textarea; textarea-04 Textarea with button; textarea-05 Auto growing textarea; textarea-06 Textarea with characters left; textarea-07 Textarea with floating label; textarea-08 Textarea with helper text; textarea-09 Disabled Textarea; textarea-10 AI Prompt Composer; textarea-11 Mentions; textarea-12 Autosave Draft; textarea-13 JSON Validation
 - Switch (13): switch-01 Active effect; switch-02 With Icon; switch-03 Toggle theme; switch-04 With Description; switch-05 With label; switch-06 Custom Colors; switch-07 Labeled Toggle; switch-08 Role Picker; switch-09 Sizes & States; switch-10 Async Save; switch-11 Parent & Child Switches; switch-12 Notification Matrix; switch-13 Confirm Before Enabling
 - Tabs (15): tabs-01 Animated; tabs-02 Transition; tabs-03 With Icon; tabs-04 With Count; tabs-05 Underline; tabs-06 Vertical; tabs-07 Icon & Description; tabs-08 Animated Dashboard Tabs; tabs-09 Seasonal PixelSnow Tabs; tabs-10 Package Manager; tabs-11 Browser Tabs; tabs-12 Scrollable Overflow; tabs-13 Billing Toggle; tabs-14 Status Dots; tabs-15 Wizard Steps
 - Select (12): select-01 Required select; select-02 Select with icon; select-03 Select with status; select-04 Select with timezone; select-05 Select with overlapping label; select-06 Select with multiple options; select-07 Select with avatars; select-08 Select with leading text; select-09 Select with separator; select-10 Flip Clock Daypart Picker; select-11 Alert Channels Multi-Select; select-12 Workspace Role Select
-- Checkbox (12): checkbox-01 Checkbox with sizes; checkbox-02 Checkbox with vertical group; checkbox-03 Checkbox with colors; checkbox-04 Checkbox with todo list; checkbox-05 Checkbox with list group; checkbox-06 Checkbox with form; checkbox-07 Checkbox with custom icons; checkbox-08 Checkbox with dashed border; checkbox-09 Checkbox with tree; checkbox-10 Add-on Cards; checkbox-11 Terms Consent; checkbox-12 Filter Chips
+- Checkbox (7): checkbox-01 Checkbox with sizes; checkbox-02 Checkbox with vertical group; checkbox-03 Checkbox with colors; checkbox-04 Checkbox with custom icons; checkbox-05 Checkbox with dashed border; checkbox-06 Terms Consent; checkbox-07 Filter Chips
 - Radio Group (8): radio-group-01 Radio Group with tree; radio-group-02 Radio Group with tree; radio-group-03 Radio Group with tree; radio-group-04 Radio Group with tree; radio-group-05 Radio Group with tree; radio-group-06 Radio Group with tree; radio-group-07 Ripple Effect; radio-group-08 Hop Effect
-- Card (20): card-01 ArticlePreviewCard; card-02 Preview Card; card-03 Product Card; card-04 Welcome Card; card-05 Analytics Card; card-06 Statistics Card; card-07 Audio Frequency Visualizer; card-08 Invite Card; card-09 Invite Member Card; card-10 Appointment Card; card-11 Assign Task Card; card-12 Weekly Card; card-13 Contributed Card; card-14 Ecommerce Product Card; card-15 Credit Card; card-16 Integration Card; card-17 Testimonial Card; card-18 Highlighted Comparison Card; card-19 Place Card; card-20 Animated Event Card
+- Card (5): card-01 Welcome Card; card-02 Analytics Card; card-03 Statistics Card; card-04 Invite Card; card-05 Invite Member Card
 - Shine Border (7): shine-border-01 Basic; shine-border-02 Security Card; shine-border-03 Feature Card; shine-border-04 Stats Card; shine-border-05 Aurora Glow; shine-border-06 Focus Frame; shine-border-07 Marching Dashes
 - Number Ticker (8): number-ticker-01 Basic; number-ticker-02 Currency Counter; number-ticker-03 Countdown Counter; number-ticker-04 Growth Metrics Counter; number-ticker-05 Real-Time Metrics Counter; number-ticker-06 Social Proof; number-ticker-07 Trading; number-ticker-08 Segmented LCD
 - Spinning Text (2): spinning-text-01 Basic; spinning-text-02 With Icon
-- Date Picker (6): date-picker-01 Data & Time Picker; date-picker-02 Date Range; date-picker-03 Time Picker; date-picker-04 Date of Birth; date-picker-05 Task Due Date; date-picker-06 Multiple Dates
+- Date Picker (2): date-picker-01 Date Range; date-picker-02 Date of Birth
 - File Upload (1): file-upload-01 Animated File Upload
-- Button Group (13): button-group-01 Basic; button-group-02 Vertical; button-group-03 Pagination; button-group-04 Separator; button-group-05 Currency; button-group-06 Vercel; button-group-07 Alignment; button-group-08 Github star bar; button-group-09 Follow; button-group-10 Editor Toolbar; button-group-11 Deploy Environment; button-group-12 Action Dropdown; button-group-13 Star Rating
+- Button Group (7): button-group-01 Basic; button-group-02 Vertical; button-group-03 Pagination; button-group-04 Separator; button-group-05 Editor Toolbar; button-group-06 Deploy Environment; button-group-07 Star Rating
 - Combobox (7): combobox-01 With Icons; combobox-02 With Custom Check Icon; combobox-03 With Add Button; combobox-04 Timezone; combobox-05 Users; combobox-06 With Flag; combobox-07 Creatable
 - Carousel (4): carousel-01 Custom Dots; carousel-02 Custom Navigation; carousel-03 Index; carousel-04 Cards
-- Alert (19): alert-01 Alert with Password Detail; alert-02 Alert with User Detail; alert-03 Social Alert; alert-04 Indicator Destructive Alert; alert-05 Dark Alert; alert-06 Gradient Alert; alert-07 With Hover-Fill Dismiss; alert-08 Evaporate Dismiss; alert-09 Publish Confirmation; alert-10 Two Step Delete; alert-11 Hold to Confirm; alert-12 Type to Confirm; alert-13 Async with Success; alert-14 Logout with Profile; alert-15 Semantic Variants; alert-16 Update Available; alert-17 Announcement Banner; alert-18 Form Error Summary; alert-19 Usage Limit
-- Breadcrumb (6): breadcrumb-01 Breadcrumb; breadcrumb-02 Breadcrumb; breadcrumb-03 Breadcrumb; breadcrumb-04 Breadcrumb; breadcrumb-05 Breadcrumb; breadcrumb-06 Breadcrumb
-- Dialog (14): dialog-01 Slide from Top; dialog-02 Slide from Bottom; dialog-03 Slide from Left; dialog-04 Slide from Right; dialog-05 Zoom In; dialog-06 Zoom Out; dialog-07 Connect Integration; dialog-08 Connectors; dialog-09 Edit Profile; dialog-10 Sign In; dialog-11 Sign Up; dialog-12 OTP Verification; dialog-13 Upgrade Plan; dialog-14 Responsive Dialog
-- Popover (9): popover-01 About Quadra shadcn; popover-02 User Profile Card; popover-03 Notifications; popover-04 Volume Control; popover-05 Download Progress; popover-06 Location; popover-07 Color Picker; popover-08 Product Tour; popover-09 Status Picker
+- Alert (7): alert-01 Alert with Password Detail; alert-02 Alert with User Detail; alert-03 Social Alert; alert-04 Indicator Destructive Alert; alert-05 Evaporate Dismiss; alert-06 Semantic Variants; alert-07 Update Available
+- Breadcrumb (5): breadcrumb-01 Breadcrumb; breadcrumb-02 Breadcrumb; breadcrumb-03 Breadcrumb; breadcrumb-04 Breadcrumb; breadcrumb-05 Breadcrumb
+- Dialog (2): dialog-01 Animations; dialog-02 Upgrade Plan
+- Popover (3): popover-01 About Quadra shadcn; popover-02 User Profile Card; popover-03 Status Picker
 - Slider (10): slider-01 Volume Control; slider-02 Emoji Rating; slider-03 Temperature Control; slider-04 Modern Volume; slider-05 Price Range Filter; slider-06 Slingshot Launch Power; slider-07 Circular Volume Dial; slider-08 With Number Input; slider-09 Ticks & Labels; slider-10 Floating Value Label
-- Skeleton (8): skeleton-01 Profile with Stats; skeleton-02 Table with Avatars; skeleton-03 List with Icons; skeleton-04 Product Card Grid; skeleton-05 Loading to Content; skeleton-06 Chat Conversation; skeleton-07 Dashboard; skeleton-08 Shimmer Article
+- Skeleton (5): skeleton-01 Profile with Stats; skeleton-02 Table with Avatars; skeleton-03 Chat Conversation; skeleton-04 Dashboard; skeleton-05 Shimmer Article
 - Spinner (10): spinner-01 Default; spinner-02 Throbber; spinner-03 Pinwheel; spinner-04 Circle Filled; spinner-05 Ellipsis; spinner-06 Bars; spinner-07 Orbital Spinner; spinner-08 Clock Ring; spinner-09 Ripple; spinner-10 Liquid Wave
 - Sonner (10): sonner-01 Upload File; sonner-02 Delete Project; sonner-03 Invite Member; sonner-04 Custom PR Merge; sonner-05 Custom Sync Status; sonner-06 Success Payout; sonner-07 Failed Payout; sonner-08 Toast Types; sonner-09 Undo Action; sonner-10 Positions
-- Pagination (6): pagination-01 Floating Pill; pagination-02 Premium Ribbon; pagination-03 Interactive Jump; pagination-04 Numbered with Ellipsis; pagination-05 Table Footer; pagination-06 Docs Previous / Next
+- Pagination (4): pagination-01 Floating Pill; pagination-02 Premium Ribbon; pagination-03 Interactive Jump; pagination-04 Numbered with Ellipsis
 - Scroll Area (3): scroll-area-01 Custom File Explorer; scroll-area-02 Horizontal Profile Stories; scroll-area-03 Vertical Image Gallery
 - Input Mask (3): input-mask-01 Card Number; input-mask-02 Card Expiry Date; input-mask-03 MAC Address
-- Collapsible (9): collapsible-01 Release Changelog; collapsible-02 Dashboard Sidebar; collapsible-03 API Keys Manager; collapsible-04 User Profile; collapsible-05 Token Usage; collapsible-06 Read More; collapsible-07 Order Summary; collapsible-08 Advanced Options; collapsible-09 Expandable Code
+- Collapsible (4): collapsible-01 Release Changelog; collapsible-02 User Profile; collapsible-03 Read More; collapsible-04 Advanced Options
 - Progress (9): progress-01 Simple Upload; progress-02 Onboarding Stepper; progress-03 Skills Dashboard; progress-04 Shimmer Status Progress; progress-05 Circular Rings; progress-06 Labeled Colors; progress-07 Segmented Storage; progress-08 Multi File Upload; progress-09 Page Loading & Indeterminate
-- Dropdown Menu (8): dropdown-menu-01 User Profile; dropdown-menu-02 Notifications; dropdown-menu-03 Voice Chat; dropdown-menu-04 Shopping Cart; dropdown-menu-05 Search; dropdown-menu-06 Filters; dropdown-menu-07 Export; dropdown-menu-08 Language Selector
+- Dropdown Menu (3): dropdown-menu-01 User Profile; dropdown-menu-02 Notifications; dropdown-menu-03 Export
 - Input OTP (9): input-otp-01 Default; input-otp-02 Digits Only; input-otp-03 With Separator; input-otp-04 Disabled; input-otp-05 Controlled; input-otp-06 Invalid; input-otp-07 Four Digits; input-otp-08 Alphanumeric; input-otp-09 Animated
 - Autocomplete (6): autocomplete-01 Default; autocomplete-02 Size variants; autocomplete-03 Vanish Animation; autocomplete-04 Team Member Search; autocomplete-05 Async Search; autocomplete-06 With Icon
-- Context Menu (5): context-menu-01 Animated Actions; context-menu-02 Radial Bubble; context-menu-03 File Manager; context-menu-04 View Options; context-menu-05 Table Row Actions
-- Command (7): command-01 Shortcut Menu; command-02 Scrollable; command-03 Palette; command-04 Team Member Search; command-05 Developer Actions; command-06 Search Files; command-07 Filter Search
+- Context Menu (2): context-menu-01 View Options; context-menu-02 Table Row Actions
+- Command (4): command-01 Shortcut Menu; command-02 Scrollable; command-03 Palette; command-04 Search Files
 - Code Block (7): code-block-01 Default; code-block-02 Scrollable; code-block-03 Custom Background; code-block-04 Highlighted Line; code-block-05 Multi File; code-block-06 Language Tabs; code-block-07 Install Command
 - KBD (5): kbd-01 KBD in Button; kbd-02 KBD Group; kbd-03 KBD in Tooltip; kbd-04 KBD in Search Input; kbd-05 KBD Generator
 - Label (6): label-01 With Checkbox; label-02 With Input; label-03 With Badge; label-04 With Textarea; label-05 With Switch; label-06 Floating Label
 - Separator (8): separator-01 Default; separator-02 Vertical; separator-03 Horizontal Label Placement; separator-04 Vertical Label Placement; separator-05 Dashed; separator-06 Gradient Faded; separator-07 With Badge; separator-08 With Icon
-- Sheet (4): sheet-01 Different Directions; sheet-02 Scrollable Content; sheet-03 Shopping Cart; sheet-04 Filter Panel
-- Toggle (8): toggle-01 Animated Sun/Moon; toggle-02 Animated Like Button; toggle-03 Animated Upvote Button; toggle-04 Variants & Sizes; toggle-05 Bookmark; toggle-06 Follow Button; toggle-07 Call Controls; toggle-08 Editor View Options
-- Resizable (4): resizable-01 Master-Detail Split Pane; resizable-02 Horizontal Split; resizable-03 Vertical Split; resizable-04 Nested Panels
+- Sheet (3): sheet-01 Different Directions; sheet-02 Scrollable Content; sheet-03 Filter Panel
+- Toggle (6): toggle-01 Animated Sun/Moon; toggle-02 Animated Like Button; toggle-03 Animated Upvote Button; toggle-04 Variants & Sizes; toggle-05 Bookmark; toggle-06 Call Controls
+- Resizable (3): resizable-01 Horizontal Split; resizable-02 Vertical Split; resizable-03 Nested Panels
 - Item (2): item-01 Team Members List; item-02 Model Grid Cards
 - Field (4): field-01 Sign In Form; field-02 Notification Settings; field-03 Choose a Plan; field-04 Shipping Address
 - Stepper (7): stepper-01 Custom Square Badges; stepper-02 Multi-Step Wizards; stepper-03 Animated Progress Indicators; stepper-04 Segmented Progress Pill; stepper-05 Checkout with Validation; stepper-06 Compact Mobile Onboarding; stepper-07 Optional & Skipped Steps
 - Input Group (2): input-group-01 Autosave Typing Indicator; input-group-02 Email Validation Indicator
-- Toggle Group (7): toggle-group-01 Animated Formatting Toolbar; toggle-group-02 Animated Social Reactions Widget; toggle-group-03 Variants & Sizes; toggle-group-04 View Switcher; toggle-group-05 Weekday Picker; toggle-group-06 Chart Time Range; toggle-group-07 Product Options
-- Drawer (6): drawer-01 Onboarding Checklist; drawer-02 Shopping Cart; drawer-03 Filters Panel; drawer-04 Notifications; drawer-05 Snap Points Order Tracking; drawer-06 Mobile Navigation
+- Toggle Group (3): toggle-group-01 Animated Formatting Toolbar; toggle-group-02 Animated Social Reactions Widget; toggle-group-03 Variants & Sizes
+- Drawer (2): drawer-01 Onboarding Checklist; drawer-02 Filters Panel
 - Rating (3): rating-01 Star Rating; rating-02 Emoji Rating; rating-03 NPS Scale Rating
-- Sortable (6): sortable-01 Sortable Asset List; sortable-02 Sortable Asset Grid; sortable-03 Sortable Grouped List; sortable-04 Sortable Media Library Grid; sortable-05 Sortable Numbered Checklist; sortable-06 Sortable Music Queue
+- Sortable (3): sortable-01 Sortable Asset List; sortable-02 Sortable Asset Grid; sortable-03 Sortable Grouped List
 - Aspect Ratio (6): aspect-ratio-01 Default; aspect-ratio-02 Square Grid; aspect-ratio-03 Caption Overlay; aspect-ratio-04 Video Thumbnail; aspect-ratio-05 Ratio Switcher; aspect-ratio-06 Product Card
 - Questionnaire (1): questionnaire-01 Topic-Based Assessment
 - Animated Beam (4): animated-beam-01 Hub and Spoke; animated-beam-02 Pipeline; animated-beam-03 Radial Hub; animated-beam-04 App Flow
-- Time Picker (8): time-picker-01 Scroll Columns; time-picker-02 Booking Slots; time-picker-03 Ring Track; time-picker-04 Time Range; time-picker-05 Stepper; time-picker-06 Across Time Zones; time-picker-07 Analog Clock Popover; time-picker-08 Analog Clock Dialog
+- Time Picker (5): time-picker-01 Ring Track; time-picker-02 Time Range; time-picker-03 Stepper; time-picker-04 Analog Clock Popover; time-picker-05 Analog Clock Dialog
 - Table (6): table-01 Basic; table-02 With Footer; table-03 Status Badges; table-04 Actions Column; table-05 Selectable Rows; table-06 In a Card
-- Data Table (5): data-table-01 Basic; data-table-02 Sorting; data-table-03 Filter & Pagination; data-table-04 Row Selection; data-table-05 Filter, Sort, Select & Hide Columns
+- Data Table (1): data-table-01 Filter, Sort, Select & Hide Columns

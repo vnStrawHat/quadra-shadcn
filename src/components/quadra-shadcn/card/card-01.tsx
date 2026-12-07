@@ -1,124 +1,106 @@
-'use client'
+"use client";
 
-import { Card, CardContent } from '@/components/ui/card'
-import { motion } from 'motion/react'
+import { Card } from "@/components/ui/card";
+import { TrendingUp } from "lucide-react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useTransform,
+} from "motion/react";
+import { useEffect, useRef } from "react";
 
-const userImg = [
-  {
-    user: '/assets/profiles/user-4.jpg',
-  },
-  {
-    user: '/assets/profiles/user-2.jpg',
-  },
-  {
-    user: '/assets/profiles/user-3.jpg',
-  },
-]
+function AnimatedCounter({
+  value,
+  prefix = "",
+  suffix = "",
+  isInView = true,
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  isInView?: boolean;
+}) {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (latest) =>
+    Math.round(latest).toLocaleString(),
+  );
 
-const ArticlePreviewCard = () => {
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(count, value, { duration: 1.5 });
+      return controls.stop;
+    }
+  }, [value, isInView]);
+
   return (
-    <div className='flex items-center justify-center px-6'>
-      {/* Card Motion Wrapper */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className='w-full max-w-sm'>
-        <Card className='p-0 w-full gap-0 border-0 overflow-hidden'>
-          {/* Top Image Animation */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}>
-            <img
-              src={
-                '/assets/blog/blog-img12.jpg'
-              }
-              alt='matdash'
-              height={220}
-              width={500}
-              className='rounded-t-xl'
-            />
-          </motion.div>
-
-          {/* Content Area */}
-          <CardContent className='p-4'>
-            <motion.div
-              initial='hidden'
-              animate='visible'
-              variants={{
-                visible: { transition: { staggerChildren: 0.15 } },
-              }}>
-              <motion.h6
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.4 }}
-                className='text-base font-semibold text-foreground'>
-                Figma tips and tricks with Stephan
-              </motion.h6>
-
-              <motion.p
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.45 }}
-                className='text-sm font-medium text-muted-foreground mt-2'>
-                Nullam lobortis sodales dolor vitae viverra.
-                <br />
-                Cras lacinia bibendum metus vel rhoncus.
-              </motion.p>
-            </motion.div>
-
-            <motion.div
-              className='flex mt-4'
-              initial='hidden'
-              animate='visible'
-              variants={{
-                visible: {
-                  transition: { staggerChildren: 0.12 },
-                },
-              }}>
-              {userImg.map((item, index) => (
-                <motion.div
-                  key={index}
-                  variants={{
-                    hidden: { opacity: 0, scale: 1 },
-                    visible: { opacity: 1, scale: 1 },
-                  }}
-                  whileHover={{ scale: 1.08 }}
-                  transition={{ type: 'spring', stiffness: 250 }}
-                  className='-ms-2 h-8 w-8'>
-                  <img
-                    src={item.user}
-                    className='outline-2 outline-background rounded-full'
-                    alt='icon'
-                    width={44}
-                    height={44}
-                  />
-                </motion.div>
-              ))}
-
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, scale: 1 },
-                  visible: { opacity: 1, scale: 1 },
-                }}
-                whileHover={{ scale: 1.08 }}
-                transition={{ type: 'spring', stiffness: 250 }}
-                className='-ms-2'>
-                <div className='bg-primary-foreground outline-2 outline-background h-8 w-8 flex justify-center items-center text-foreground rounded-full text-sm font-medium'>
-                  +4
-                </div>
-              </motion.div>
-            </motion.div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    </div>
-  )
+    <span>
+      {prefix}
+      <motion.span>{rounded}</motion.span>
+      {suffix}
+    </span>
+  );
 }
 
-export default ArticlePreviewCard
+const WelcomeCard = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
+
+  return (
+    <div ref={ref} className="flex flex-col items-center justify-center">
+      <Card className="p-4 bg-blue-500 dark:bg-blue-500 pb-0 max-w-[500px] mx-auto my-auto relative overflow-hidden">
+        <div className="grid grid-cols-12">
+          {/* LEFT SIDE */}
+          <div className="md:col-span-7 col-span-12">
+            <div className="flex gap-4 items-center">
+              <div className="h-10 w-10 rounded-xl bg-white flex items-center justify-center shrink-0">
+                <TrendingUp size={20} className="text-neutral-600" />
+              </div>
+
+              <h5 className="text-base font-medium text-white">Welcome Back David</h5>
+            </div>
+
+            {/* COUNTERS */}
+            <div className="flex w-full xl:mt-12 sm:mt-12 lg:mt-6 mt-6">
+              <div className="border-e border-white/20 pe-4">
+                <p className="text-white opacity-75 text-sm mb-1">Budget</p>
+                <h2 className="text-white text-xl! font-semibold tracking-tight">
+                  <AnimatedCounter
+                    value={98450}
+                    isInView={isInView}
+                    prefix="$"
+                  />
+                </h2>
+              </div>
+
+              <div className="ps-4">
+                <p className="text-white opacity-75 text-sm mb-1">Expenses</p>
+                <h2 className="text-white text-xl! font-semibold tracking-tight">
+                  <AnimatedCounter
+                    value={2440}
+                    isInView={isInView}
+                    prefix="$"
+                  />
+                </h2>
+              </div>
+            </div>
+          </div>
+
+          {/* IMAGE RIGHT */}
+          <div className="md:col-span-5 col-span-12 md:ms-auto ms-auto me-auto">
+            <img
+              src="/assets/backgrounds/welcome-bg-1.png"
+              alt="background"
+              className="-mb-n5 xl:max-w-[170px] lg:max-w-36 md:max-w-36 max-w-32 lg:ps-4 md:pt-0 pt-6"
+              width={1024}
+              height={195}
+            />
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+export default WelcomeCard;

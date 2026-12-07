@@ -1,28 +1,16 @@
-import { Gamepad2, MapPinned, Music2 } from 'lucide-react'
+import { useId } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 
-const skills = [
-  { label: 'Music & Singing', icon: Music2  },
-  { label: 'Gaming', icon: Gamepad2 },
-  { label: 'Traveling', icon: MapPinned },
-]
+const CheckboxDashedDemo = () => {
+  const id = useId()
 
-const CheckboxListGroupDemo = () => {
   return (
-    <ul className='flex w-full flex-col divide-y rounded-md border'>
-      {skills.map(({ label, icon: Icon }) => (
-        <li key={label}>
-          <Label htmlFor={label} className='flex items-center justify-between gap-2 px-4 py-3'>
-            <span className='flex items-center gap-2'>
-              <Icon className='size-4' /> {label}
-            </span>
-            <Checkbox id={label} />
-          </Label>
-        </li>
-      ))}
-    </ul>
+    <div className='flex items-center gap-2'>
+      <Checkbox id={id} className='border-primary border-dashed' />
+      <Label htmlFor={id}>Yes, I agree to the terms</Label>
+    </div>
   )
 }
 
-export default CheckboxListGroupDemo
+export default CheckboxDashedDemo

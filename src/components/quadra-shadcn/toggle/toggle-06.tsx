@@ -1,58 +1,88 @@
 "use client";
 
 import { useState } from "react";
-import { Check, UserMinus, UserPlus } from "lucide-react";
+import {
+  Hand,
+  Mic,
+  MicOff,
+  MonitorUp,
+  Video,
+  VideoOff,
+} from "lucide-react";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Toggle } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils";
 
 const ToggleDemo = () => {
-  const [following, setFollowing] = useState(false);
-  const followers = 1284 + (following ? 1 : 0);
+  const [mic, setMic] = useState(true);
+  const [camera, setCamera] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [hand, setHand] = useState(false);
+
+  const status = [
+    mic ? "Mic on" : "Muted",
+    camera ? "Camera on" : "Camera off",
+    sharing && "Sharing screen",
+    hand && "Hand raised",
+  ].filter(Boolean);
+
+  // Mic and camera are "on" when pressed; turning them off is the state to flag.
+  const deviceClass = (on: boolean) =>
+    cn(
+      "size-8 rounded-full border",
+      on
+        ? "border-border bg-background aria-pressed:bg-background hover:bg-muted"
+        : "border-orange-400/40 bg-orange-400/15 hover:bg-orange-400/25",
+    );
+
+  const extraClass =
+    "size-8 rounded-full border border-border bg-background hover:bg-muted";
 
   return (
-    <div className="flex w-full max-w-sm items-center gap-3 rounded-lg border border-border bg-background p-3">
-      <Avatar>
-        <AvatarFallback className="bg-teal-400/15 font-medium text-foreground">
-          MR
-        </AvatarFallback>
-      </Avatar>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-foreground">Maya Rivera</p>
-        <p className="text-xs text-muted-foreground tabular-nums">
-          {followers.toLocaleString("en-US")} followers
-        </p>
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex items-center gap-2 rounded-full border border-border bg-muted/40 p-2">
+        <Toggle
+          pressed={mic}
+          onPressedChange={setMic}
+          aria-label={mic ? "Mute microphone" : "Unmute microphone"}
+          className={deviceClass(mic)}
+        >
+          {mic ? <Mic /> : <MicOff />}
+        </Toggle>
+        <Toggle
+          pressed={camera}
+          onPressedChange={setCamera}
+          aria-label={camera ? "Turn camera off" : "Turn camera on"}
+          className={deviceClass(camera)}
+        >
+          {camera ? <Video /> : <VideoOff />}
+        </Toggle>
+        <Toggle
+          pressed={sharing}
+          onPressedChange={setSharing}
+          aria-label={sharing ? "Stop sharing screen" : "Share screen"}
+          className={cn(
+            extraClass,
+            "aria-pressed:border-blue-500 aria-pressed:bg-blue-500 aria-pressed:text-white aria-pressed:hover:bg-blue-500/90",
+          )}
+        >
+          <MonitorUp />
+        </Toggle>
+        <Toggle
+          pressed={hand}
+          onPressedChange={setHand}
+          aria-label={hand ? "Lower hand" : "Raise hand"}
+          className={cn(
+            extraClass,
+            "aria-pressed:border-amber-300 aria-pressed:bg-amber-300 aria-pressed:text-gray-950 aria-pressed:hover:bg-amber-300/90",
+          )}
+        >
+          <Hand />
+        </Toggle>
       </div>
-      <Toggle
-        pressed={following}
-        onPressedChange={setFollowing}
-        aria-label={following ? "Unfollow Maya Rivera" : "Follow Maya Rivera"}
-        className={cn(
-          "w-28 gap-1.5 border",
-          following
-            ? "border-border bg-background aria-pressed:bg-background hover:border-orange-400/40 hover:bg-orange-400/10 hover:text-foreground"
-            : "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
-        )}
-      >
-        {following ? (
-          <>
-            <span className="flex items-center gap-1.5 group-hover/toggle:hidden">
-              <Check />
-              Following
-            </span>
-            <span className="hidden items-center gap-1.5 group-hover/toggle:flex">
-              <UserMinus />
-              Unfollow
-            </span>
-          </>
-        ) : (
-          <>
-            <UserPlus />
-            Follow
-          </>
-        )}
-      </Toggle>
+      <p className="text-xs text-muted-foreground" aria-live="polite">
+        {status.join(", ")}
+      </p>
     </div>
   );
 };

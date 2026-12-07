@@ -1,18 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-06",
-  "title": "Button 06 - Animated Border",
-  "description": "Button example: Animated Border. Built from button.",
-  "dependencies": [
-    "lucide-react@0.562.0"
-  ],
+  "title": "Button 06 - Size xs",
+  "description": "Button example: Size xs. Built from button.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
   ],
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-06.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\nimport { Gem } from \"lucide-react\";\n\nconst ButtonAnimatedBorderDemo = () => {\n  return (\n    <>\n      <span className=\"relative inline-flex rounded-md\">\n        {/* Button */}\n        <Button\n          variant=\"outline\"\n          className=\"relative z-10 shadow-none rounded-md border-border/50 bg-background dark:bg-background hover:bg-background dark:hover:bg-background\"\n        >\n          <Gem className=\"size-4\" />\n          Get Pro\n        </Button>\n\n        {/* Gradient border on top */}\n        <span className=\"absolute inset-0 rounded-md pointer-events-none overflow-hidden\">\n          <span className=\"absolute -inset-full animate-spin [animation-duration:4s] bg-[conic-gradient(from_0deg,_#2b7fff_0deg,_#2b7fff_40deg,_transparent_60deg)]\" />\n        </span>\n      </span>\n    </>\n  );\n};\n\nexport default ButtonAnimatedBorderDemo;\n",
+      "content": "import { Button } from \"@/components/ui/button\";\n\nconst ButtonSizeDemo = () => {\n  return (\n    <Button\n      variant=\"default\"\n      size={\"xs\"}\n      className=\"hover:-translate-y-1 transition-transform duration-200\"\n    >\n      Button Size: xs\n    </Button>\n  );\n};\n\nexport default ButtonSizeDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-06.tsx"
     }

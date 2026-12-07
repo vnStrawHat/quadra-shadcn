@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-07",
-  "title": "Button 07 - Social",
-  "description": "Button example: Social. Built from button.",
+  "title": "Button 07 - Size sm",
+  "description": "Button example: Size sm. Built from button.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
   ],
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-07.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\n\nconst ButtonSocialDemo = () => {\n  return (\n    <div className=\"flex items-center justify-center gap-4 flex-wrap\">\n      {/* google */}\n      <Button\n        variant=\"outline\"\n        type=\"button\"\n        className=\"font-medium text-card-foreground gap-2 dark:bg-background rounded-lg\"\n      >\n        <img\n          src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/svgs/icon-google.svg\"\n          alt=\"google icon\"\n          className=\"h-4 w-4\"\n        />\n        Sign in with Google\n      </Button>\n      {/* github */}\n      <Button\n        variant=\"outline\"\n        type=\"button\"\n        className=\"font-medium text-card-foreground gap-2 dark:bg-background rounded-lg\"\n      >\n        <img\n          src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/svgs/icon-github.svg\"\n          alt=\"github icon\"\n          className=\"dark:hidden h-4 w-4\"\n        />\n        <img\n          src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/svgs/icon-github-white.svg\"\n          alt=\"github icon\"\n          className=\"hidden dark:block h-4 w-4\"\n        />\n        Sign in with Github\n      </Button>\n      {/* linkedin */}\n      <Button\n        variant=\"outline\"\n        type=\"button\"\n        className=\"font-medium text-card-foreground gap-2 dark:bg-background rounded-lg\"\n      >\n        <img\n          src=\"https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/assets/svgs/icon-linkedin.svg\"\n          alt=\"linkedin icon\"\n          className=\"h-4 w-4\"\n        />\n        Continue with Linkedin\n      </Button>\n    </div>\n  );\n};\n\nexport default ButtonSocialDemo;\n",
+      "content": "import { Button } from \"@/components/ui/button\";\n\nconst ButtonSizeDemo = () => {\n  return (\n    <Button\n      variant=\"default\"\n      size={\"sm\"}\n      className=\"hover:-translate-y-1 transition-transform duration-200\"\n    >\n      Button Size: sm\n    </Button>\n  );\n};\n\nexport default ButtonSizeDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-07.tsx"
     }

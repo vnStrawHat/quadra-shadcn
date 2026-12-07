@@ -23,7 +23,7 @@ export const categories: Array<Category> = [
     "name": "accordion",
     "title": "Accordion",
     "headingTitle": "Shadcn Accordion",
-    "description": "Discover a curated collection of Shadcn Accordion components with 4+ customizable and interactive accordion variants built using React and Tailwind CSS.",
+    "description": "Discover a curated collection of Shadcn Accordion components with customizable and interactive accordion variants built using React and Tailwind CSS.",
     "columns": 1
   },
   {
@@ -72,7 +72,7 @@ export const categories: Array<Category> = [
     "name": "badge",
     "title": "Badge",
     "headingTitle": "Shadcn Badge",
-    "description": "Discover a curated collection of Shadcn Badge components with 11+ customizable and interactive badge variants built using React and Tailwind CSS.",
+    "description": "Discover a curated collection of Shadcn Badge components with customizable and interactive badge variants built using React and Tailwind CSS.",
     "columns": 3
   },
   {
@@ -93,7 +93,7 @@ export const categories: Array<Category> = [
     "name": "tooltip",
     "title": "Tooltip",
     "headingTitle": "Shadcn Tooltip",
-    "description": "Explore the collection of awesome Shadcn Tooltip components, featuring 11+ tooltip variants designed for customizable and interactive UI elements built with React and Tailwind CSS.",
+    "description": "Explore the collection of awesome Shadcn Tooltip components, featuring tooltip variants designed for customizable and interactive UI elements built with React and Tailwind CSS.",
     "columns": 3
   },
   {
@@ -135,7 +135,7 @@ export const categories: Array<Category> = [
     "name": "checkbox",
     "title": "Checkbox",
     "headingTitle": "Shadcn Checkbox",
-    "description": "Discover a curated collection of Shadcn Checkbox components with 9+ customizable and interactive checkbox variants built using React and Tailwind CSS.",
+    "description": "Discover a curated collection of Shadcn Checkbox components with customizable and interactive checkbox variants built using React and Tailwind CSS.",
     "columns": 2
   },
   {
@@ -571,50 +571,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "accordion-02",
-    "title": "Accordion-02 - Multi-level",
+    "title": "Accordion-02 - Motion Services",
     "category": "accordion",
     "files": [
       "components/quadra-shadcn/accordion/accordion-02.tsx"
-    ]
-  },
-  {
-    "name": "accordion-03",
-    "title": "Accordion-03 - Numbered FAQ",
-    "category": "accordion",
-    "files": [
-      "components/quadra-shadcn/accordion/accordion-03.tsx"
-    ]
-  },
-  {
-    "name": "accordion-04",
-    "title": "Accordion-04 - Card",
-    "category": "accordion",
-    "files": [
-      "components/quadra-shadcn/accordion/accordion-04.tsx"
-    ]
-  },
-  {
-    "name": "accordion-05",
-    "title": "Accordion-05 - Media",
-    "category": "accordion",
-    "files": [
-      "components/quadra-shadcn/accordion/accordion-05.tsx"
-    ]
-  },
-  {
-    "name": "accordion-06",
-    "title": "Accordion-06 - Filled Trigger",
-    "category": "accordion",
-    "files": [
-      "components/quadra-shadcn/accordion/accordion-06.tsx"
-    ]
-  },
-  {
-    "name": "accordion-07",
-    "title": "Accordion-07 - Motion Services",
-    "category": "accordion",
-    "files": [
-      "components/quadra-shadcn/accordion/accordion-07.tsx"
     ]
   },
   {
@@ -683,7 +643,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "avatar-09",
-    "title": "Avatar 09 - Status Indicators",
+    "title": "Avatar 09 - Group with Tooltips",
     "category": "avatar",
     "isNew": true,
     "files": [
@@ -691,44 +651,8 @@ export const components: Array<Component> = [
     ]
   },
   {
-    "name": "avatar-10",
-    "title": "Avatar 10 - Upload with Preview",
-    "category": "avatar",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/avatar/avatar-10.tsx"
-    ]
-  },
-  {
-    "name": "avatar-11",
-    "title": "Avatar 11 - Group with Tooltips",
-    "category": "avatar",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/avatar/avatar-11.tsx"
-    ]
-  },
-  {
-    "name": "avatar-12",
-    "title": "Avatar 12 - Instagram Story Rings",
-    "category": "avatar",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/avatar/avatar-12.tsx"
-    ]
-  },
-  {
-    "name": "avatar-13",
-    "title": "Avatar 13 - Generated Initials",
-    "category": "avatar",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/avatar/avatar-13.tsx"
-    ]
-  },
-  {
     "name": "button-01",
-    "title": "Button 01 - With Icon",
+    "title": "Button 01 - Social",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-01.tsx"
@@ -736,16 +660,15 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-02",
-    "title": "Button 02 - Shiny Text",
+    "title": "Button 02 - Outline With Icon",
     "category": "button",
     "files": [
-      "components/quadra-shadcn/button/button-02.tsx",
-      "components/quadra-shadcn/button/button-02.css"
+      "components/quadra-shadcn/button/button-02.tsx"
     ]
   },
   {
     "name": "button-03",
-    "title": "Button 03 - Shine Hover",
+    "title": "Button 03 - Save",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-03.tsx"
@@ -753,16 +676,15 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-04",
-    "title": "Button 04 - Heartbeat Effect",
+    "title": "Button 04 - Cancel",
     "category": "button",
     "files": [
-      "components/quadra-shadcn/button/button-04.tsx",
-      "components/quadra-shadcn/button/button-04.css"
+      "components/quadra-shadcn/button/button-04.tsx"
     ]
   },
   {
     "name": "button-05",
-    "title": "Button 05 - Get Figma File",
+    "title": "Button 05 - Default",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-05.tsx"
@@ -770,7 +692,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-06",
-    "title": "Button 06 - Animated Border",
+    "title": "Button 06 - Size xs",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-06.tsx"
@@ -778,7 +700,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-07",
-    "title": "Button 07 - Social",
+    "title": "Button 07 - Size sm",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-07.tsx"
@@ -786,7 +708,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-08",
-    "title": "Button 08 - Social Icon",
+    "title": "Button 08 - Size lg",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-08.tsx"
@@ -794,7 +716,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-09",
-    "title": "Button 09 - Outline With Icon",
+    "title": "Button 09 - Permissions Button",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-09.tsx"
@@ -802,7 +724,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-10",
-    "title": "Button 10 - Save",
+    "title": "Button 10 - Copy Button",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-10.tsx"
@@ -810,7 +732,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-11",
-    "title": "Button 11 - Cancel",
+    "title": "Button 11 - Multi-State Send",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-11.tsx"
@@ -818,194 +740,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-12",
-    "title": "Button 12 - Default",
+    "title": "Button 12 - Confetti",
     "category": "button",
     "files": [
       "components/quadra-shadcn/button/button-12.tsx"
-    ]
-  },
-  {
-    "name": "button-13",
-    "title": "Button 13 - Size xs",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-13.tsx"
-    ]
-  },
-  {
-    "name": "button-14",
-    "title": "Button 14 - Size sm",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-14.tsx"
-    ]
-  },
-  {
-    "name": "button-15",
-    "title": "Button 15 - Size lg",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-15.tsx"
-    ]
-  },
-  {
-    "name": "button-16",
-    "title": "Button 16 - Ripple Spotlight",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-16.tsx"
-    ]
-  },
-  {
-    "name": "button-17",
-    "title": "Button 17 - Blob Fill",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-17.tsx"
-    ]
-  },
-  {
-    "name": "button-18",
-    "title": "Button 18 - Promo Code Copy",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-18.tsx"
-    ]
-  },
-  {
-    "name": "button-19",
-    "title": "Button 19 - Interactive Hover",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-19.tsx"
-    ]
-  },
-  {
-    "name": "button-20",
-    "title": "Button 20 - Animated Like Button",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-20.tsx"
-    ]
-  },
-  {
-    "name": "button-21",
-    "title": "Button 21 - Animated Upvote Button",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-21.tsx"
-    ]
-  },
-  {
-    "name": "button-22",
-    "title": "Button 22 - Loading Button",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-22.tsx"
-    ]
-  },
-  {
-    "name": "button-23",
-    "title": "Button 23 - Permissions Button",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-23.tsx"
-    ]
-  },
-  {
-    "name": "button-24",
-    "title": "Button 24 - Copy Button",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-24.tsx"
-    ]
-  },
-  {
-    "name": "button-25",
-    "title": "Button 25 - Ripple Button",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-25.tsx"
-    ]
-  },
-  {
-    "name": "button-26",
-    "title": "Button 26 - Encrypt",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-26.tsx"
-    ]
-  },
-  {
-    "name": "button-27",
-    "title": "Button 27 - Slide to Confirm",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-27.tsx"
-    ]
-  },
-  {
-    "name": "button-28",
-    "title": "Button 28 - Hold to Charge",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-28.tsx"
-    ]
-  },
-  {
-    "name": "button-29",
-    "title": "Button 29 - Multi-State Send",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-29.tsx"
-    ]
-  },
-  {
-    "name": "button-30",
-    "title": "Button 30 - Confetti",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-30.tsx"
-    ]
-  },
-  {
-    "name": "button-31",
-    "title": "Button 31 - Emoji Burst",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-31.tsx"
-    ]
-  },
-  {
-    "name": "button-32",
-    "title": "Button 32 - Generate AI",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-32.tsx"
-    ]
-  },
-  {
-    "name": "button-33",
-    "title": "Button 33 - Liquid Metal",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-33.tsx"
-    ]
-  },
-  {
-    "name": "button-34",
-    "title": "Button 34 - Kids Play",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-34.tsx"
-    ]
-  },
-  {
-    "name": "button-35",
-    "title": "Button 35 - Level Up",
-    "category": "button",
-    "files": [
-      "components/quadra-shadcn/button/button-35.tsx"
     ]
   },
   {
@@ -1042,7 +780,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-group-05",
-    "title": "Button Group-05 - Currency",
+    "title": "Button Group 05 - Editor Toolbar",
     "category": "button-group",
     "files": [
       "components/quadra-shadcn/button-group/button-group-05.tsx"
@@ -1050,7 +788,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-group-06",
-    "title": "Button Group-06 - Vercel",
+    "title": "Button Group 06 - Deploy Environment",
     "category": "button-group",
     "files": [
       "components/quadra-shadcn/button-group/button-group-06.tsx"
@@ -1058,58 +796,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "button-group-07",
-    "title": "Button Group 07 - Alignment",
+    "title": "Button Group 07 - Star Rating",
     "category": "button-group",
     "files": [
       "components/quadra-shadcn/button-group/button-group-07.tsx"
-    ]
-  },
-  {
-    "name": "button-group-08",
-    "title": "Button Group 08 - Github star bar",
-    "category": "button-group",
-    "files": [
-      "components/quadra-shadcn/button-group/button-group-08.tsx"
-    ]
-  },
-  {
-    "name": "button-group-09",
-    "title": "Button Group 09 - Follow",
-    "category": "button-group",
-    "files": [
-      "components/quadra-shadcn/button-group/button-group-09.tsx"
-    ]
-  },
-  {
-    "name": "button-group-10",
-    "title": "Button Group 10 - Editor Toolbar",
-    "category": "button-group",
-    "files": [
-      "components/quadra-shadcn/button-group/button-group-10.tsx"
-    ]
-  },
-  {
-    "name": "button-group-11",
-    "title": "Button Group 11 - Deploy Environment",
-    "category": "button-group",
-    "files": [
-      "components/quadra-shadcn/button-group/button-group-11.tsx"
-    ]
-  },
-  {
-    "name": "button-group-12",
-    "title": "Button Group 12 - Action Dropdown",
-    "category": "button-group",
-    "files": [
-      "components/quadra-shadcn/button-group/button-group-12.tsx"
-    ]
-  },
-  {
-    "name": "button-group-13",
-    "title": "Button Group 13 - Star Rating",
-    "category": "button-group",
-    "files": [
-      "components/quadra-shadcn/button-group/button-group-13.tsx"
     ]
   },
   {
@@ -1146,89 +836,20 @@ export const components: Array<Component> = [
   },
   {
     "name": "badge-05",
-    "title": "Badge-05 - Link",
+    "title": "Badge 05 - Count Pop",
     "category": "badge",
+    "isAnimate": true,
     "files": [
       "components/quadra-shadcn/badge/badge-05.tsx"
     ]
   },
   {
     "name": "badge-06",
-    "title": "Badge-06 - Error",
-    "category": "badge",
-    "files": [
-      "components/quadra-shadcn/badge/badge-06.tsx"
-    ]
-  },
-  {
-    "name": "badge-07",
-    "title": "Badge-07 - Success",
-    "category": "badge",
-    "isAnimate": true,
-    "files": [
-      "components/quadra-shadcn/badge/badge-07.tsx"
-    ]
-  },
-  {
-    "name": "badge-08",
-    "title": "Badge-08 - Pending",
-    "category": "badge",
-    "isAnimate": true,
-    "files": [
-      "components/quadra-shadcn/badge/badge-08.tsx"
-    ]
-  },
-  {
-    "name": "badge-09",
-    "title": "Badge-09 - Failed",
-    "category": "badge",
-    "isAnimate": true,
-    "files": [
-      "components/quadra-shadcn/badge/badge-09.tsx"
-    ]
-  },
-  {
-    "name": "badge-10",
-    "title": "Badge 10 - With Avatar",
-    "category": "badge",
-    "files": [
-      "components/quadra-shadcn/badge/badge-10.tsx"
-    ]
-  },
-  {
-    "name": "badge-11",
-    "title": "Badge 11 - Count Pop",
-    "category": "badge",
-    "isAnimate": true,
-    "files": [
-      "components/quadra-shadcn/badge/badge-11.tsx"
-    ]
-  },
-  {
-    "name": "badge-12",
-    "title": "Badge 12 - Removable Filter Chip",
-    "category": "badge",
-    "isAnimate": true,
-    "files": [
-      "components/quadra-shadcn/badge/badge-12.tsx"
-    ]
-  },
-  {
-    "name": "badge-13",
-    "title": "Badge 13 - Streak Display",
-    "category": "badge",
-    "isAnimate": true,
-    "files": [
-      "components/quadra-shadcn/badge/badge-13.tsx"
-    ]
-  },
-  {
-    "name": "badge-14",
-    "title": "Badge 14 - Live Status Dots",
+    "title": "Badge 06 - Live Status Dots",
     "category": "badge",
     "isNew": true,
     "files": [
-      "components/quadra-shadcn/badge/badge-14.tsx"
+      "components/quadra-shadcn/badge/badge-06.tsx"
     ]
   },
   {
@@ -1385,50 +1006,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "tooltip-04",
-    "title": "Tooltip-04 - Rounded Tooltip",
+    "title": "Tooltip-04 - Tooltip Position",
     "category": "tooltip",
     "files": [
       "components/quadra-shadcn/tooltip/tooltip-04.tsx"
-    ]
-  },
-  {
-    "name": "tooltip-05",
-    "title": "Tooltip-05 - Tooltip Position",
-    "category": "tooltip",
-    "files": [
-      "components/quadra-shadcn/tooltip/tooltip-05.tsx"
-    ]
-  },
-  {
-    "name": "tooltip-06",
-    "title": "Tooltip-06 - Avatar Tooltip",
-    "category": "tooltip",
-    "files": [
-      "components/quadra-shadcn/tooltip/tooltip-06.tsx"
-    ]
-  },
-  {
-    "name": "tooltip-07",
-    "title": "Tooltip-07 - Error Tooltip",
-    "category": "tooltip",
-    "files": [
-      "components/quadra-shadcn/tooltip/tooltip-07.tsx"
-    ]
-  },
-  {
-    "name": "tooltip-08",
-    "title": "Tooltip 08 - Editor Toolbar Tooltip",
-    "category": "tooltip",
-    "files": [
-      "components/quadra-shadcn/tooltip/tooltip-08.tsx"
-    ]
-  },
-  {
-    "name": "tooltip-09",
-    "title": "Tooltip 09 - Gooey Status Tooltip",
-    "category": "tooltip",
-    "files": [
-      "components/quadra-shadcn/tooltip/tooltip-09.tsx"
     ]
   },
   {
@@ -1966,7 +1547,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "checkbox-04",
-    "title": "Checkbox-04 - Checkbox with todo list",
+    "title": "Checkbox-04 - Checkbox with custom icons",
     "category": "checkbox",
     "files": [
       "components/quadra-shadcn/checkbox/checkbox-04.tsx"
@@ -1974,7 +1555,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "checkbox-05",
-    "title": "Checkbox-05 - Checkbox with list group",
+    "title": "Checkbox-05 - Checkbox with dashed border",
     "category": "checkbox",
     "files": [
       "components/quadra-shadcn/checkbox/checkbox-05.tsx"
@@ -1982,61 +1563,20 @@ export const components: Array<Component> = [
   },
   {
     "name": "checkbox-06",
-    "title": "Checkbox-06 - Checkbox with form",
+    "title": "Checkbox 06 - Terms Consent",
     "category": "checkbox",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/checkbox/checkbox-06.tsx"
     ]
   },
   {
     "name": "checkbox-07",
-    "title": "Checkbox-07 - Checkbox with custom icons",
+    "title": "Checkbox 07 - Filter Chips",
     "category": "checkbox",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/checkbox/checkbox-07.tsx"
-    ]
-  },
-  {
-    "name": "checkbox-08",
-    "title": "Checkbox-08 - Checkbox with dashed border",
-    "category": "checkbox",
-    "files": [
-      "components/quadra-shadcn/checkbox/checkbox-08.tsx"
-    ]
-  },
-  {
-    "name": "checkbox-09",
-    "title": "Checkbox-09 - Checkbox with tree",
-    "category": "checkbox",
-    "files": [
-      "components/quadra-shadcn/checkbox/checkbox-09.tsx"
-    ]
-  },
-  {
-    "name": "checkbox-10",
-    "title": "Checkbox 10 - Add-on Cards",
-    "category": "checkbox",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/checkbox/checkbox-10.tsx"
-    ]
-  },
-  {
-    "name": "checkbox-11",
-    "title": "Checkbox 11 - Terms Consent",
-    "category": "checkbox",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/checkbox/checkbox-11.tsx"
-    ]
-  },
-  {
-    "name": "checkbox-12",
-    "title": "Checkbox 12 - Filter Chips",
-    "category": "checkbox",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/checkbox/checkbox-12.tsx"
     ]
   },
   {
@@ -2345,7 +1885,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "card-01",
-    "title": "Card-01 - ArticlePreviewCard",
+    "title": "Card-01 - Welcome Card",
     "category": "card",
     "files": [
       "components/quadra-shadcn/card/card-01.tsx"
@@ -2353,7 +1893,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "card-02",
-    "title": "Card-02 - Preview Card",
+    "title": "Card-02 - Analytics Card",
     "category": "card",
     "files": [
       "components/quadra-shadcn/card/card-02.tsx"
@@ -2361,7 +1901,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "card-03",
-    "title": "Card-03 - Product Card",
+    "title": "Card-03 - Statistics Card",
     "category": "card",
     "files": [
       "components/quadra-shadcn/card/card-03.tsx"
@@ -2369,7 +1909,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "card-04",
-    "title": "Card-04 - Welcome Card",
+    "title": "Card-04 - Invite Card",
     "category": "card",
     "files": [
       "components/quadra-shadcn/card/card-04.tsx"
@@ -2377,131 +1917,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "card-05",
-    "title": "Card-05 - Analytics Card",
+    "title": "Card-05 - Invite Member Card",
     "category": "card",
     "files": [
       "components/quadra-shadcn/card/card-05.tsx"
-    ]
-  },
-  {
-    "name": "card-06",
-    "title": "Card-06 - Statistics Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-06.tsx"
-    ]
-  },
-  {
-    "name": "card-07",
-    "title": "Card-07 - Audio Frequency Visualizer",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-07.tsx"
-    ]
-  },
-  {
-    "name": "card-08",
-    "title": "Card-08 - Invite Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-08.tsx"
-    ]
-  },
-  {
-    "name": "card-09",
-    "title": "Card-09 - Invite Member Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-09.tsx"
-    ]
-  },
-  {
-    "name": "card-10",
-    "title": "Card-10 - Appointment Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-10.tsx"
-    ]
-  },
-  {
-    "name": "card-11",
-    "title": "Card-11 - Assign Task Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-11.tsx"
-    ]
-  },
-  {
-    "name": "card-12",
-    "title": "Card-12 - Weekly Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-12.tsx"
-    ]
-  },
-  {
-    "name": "card-13",
-    "title": "Card-13 - Contributed Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-13.tsx"
-    ]
-  },
-  {
-    "name": "card-14",
-    "title": "Card-14 - Ecommerce Product Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-14.tsx"
-    ]
-  },
-  {
-    "name": "card-15",
-    "title": "Card-15 - Credit Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-15.tsx"
-    ]
-  },
-  {
-    "name": "card-16",
-    "title": "Card 16 - Integration Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-16.tsx"
-    ]
-  },
-  {
-    "name": "card-17",
-    "title": "Card 17 - Testimonial Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-17.tsx"
-    ]
-  },
-  {
-    "name": "card-18",
-    "title": "Card 18 - Highlighted Comparison Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-18.tsx"
-    ]
-  },
-  {
-    "name": "card-19",
-    "title": "Card 19 - Place Card",
-    "category": "card",
-    "files": [
-      "components/quadra-shadcn/card/card-19.tsx"
-    ]
-  },
-  {
-    "name": "card-20",
-    "title": "Card 20 - Animated Event Card",
-    "category": "card",
-    "isAnimate": true,
-    "files": [
-      "components/quadra-shadcn/card/card-20.tsx"
     ]
   },
   {
@@ -2642,7 +2061,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "date-picker-01",
-    "title": "Date Picker 01 - Data & Time Picker",
+    "title": "Date Picker 01 - Date Range",
     "category": "date-picker",
     "files": [
       "components/quadra-shadcn/date-picker/date-picker-01.tsx"
@@ -2650,45 +2069,11 @@ export const components: Array<Component> = [
   },
   {
     "name": "date-picker-02",
-    "title": "Date Picker 02 - Date Range",
+    "title": "Date Picker 02 - Date of Birth",
     "category": "date-picker",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/date-picker/date-picker-02.tsx"
-    ]
-  },
-  {
-    "name": "date-picker-03",
-    "title": "Date Picker 03 - Time Picker",
-    "category": "date-picker",
-    "files": [
-      "components/quadra-shadcn/date-picker/date-picker-03.tsx"
-    ]
-  },
-  {
-    "name": "date-picker-04",
-    "title": "Date Picker 04 - Date of Birth",
-    "category": "date-picker",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/date-picker/date-picker-04.tsx"
-    ]
-  },
-  {
-    "name": "date-picker-05",
-    "title": "Date Picker 05 - Task Due Date",
-    "category": "date-picker",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/date-picker/date-picker-05.tsx"
-    ]
-  },
-  {
-    "name": "date-picker-06",
-    "title": "Date Picker 06 - Multiple Dates",
-    "category": "date-picker",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/date-picker/date-picker-06.tsx"
     ]
   },
   {
@@ -2822,7 +2207,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "alert-05",
-    "title": "Alert-05 - Dark Alert",
+    "title": "Alert 05 - Evaporate Dismiss",
     "category": "alert",
     "files": [
       "components/quadra-shadcn/alert/alert-05.tsx"
@@ -2830,119 +2215,20 @@ export const components: Array<Component> = [
   },
   {
     "name": "alert-06",
-    "title": "Alert-06 - Gradient Alert",
+    "title": "Alert 06 - Semantic Variants",
     "category": "alert",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/alert/alert-06.tsx"
     ]
   },
   {
     "name": "alert-07",
-    "title": "Alert 07 - With Hover-Fill Dismiss",
+    "title": "Alert 07 - Update Available",
     "category": "alert",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/alert/alert-07.tsx"
-    ]
-  },
-  {
-    "name": "alert-08",
-    "title": "Alert 08 - Evaporate Dismiss",
-    "category": "alert",
-    "files": [
-      "components/quadra-shadcn/alert/alert-08.tsx"
-    ]
-  },
-  {
-    "name": "alert-09",
-    "title": "Alert 09 - Publish Confirmation",
-    "category": "alert",
-    "files": [
-      "components/quadra-shadcn/alert/alert-09.tsx"
-    ]
-  },
-  {
-    "name": "alert-10",
-    "title": "Alert 10 - Two Step Delete",
-    "category": "alert",
-    "files": [
-      "components/quadra-shadcn/alert/alert-10.tsx"
-    ]
-  },
-  {
-    "name": "alert-11",
-    "title": "Alert 11 - Hold to Confirm",
-    "category": "alert",
-    "files": [
-      "components/quadra-shadcn/alert/alert-11.tsx"
-    ]
-  },
-  {
-    "name": "alert-12",
-    "title": "Alert 12 - Type to Confirm",
-    "category": "alert",
-    "files": [
-      "components/quadra-shadcn/alert/alert-12.tsx"
-    ]
-  },
-  {
-    "name": "alert-13",
-    "title": "Alert 13 - Async with Success",
-    "category": "alert",
-    "files": [
-      "components/quadra-shadcn/alert/alert-13.tsx"
-    ]
-  },
-  {
-    "name": "alert-14",
-    "title": "Alert 14 - Logout with Profile",
-    "category": "alert",
-    "files": [
-      "components/quadra-shadcn/alert/alert-14.tsx"
-    ]
-  },
-  {
-    "name": "alert-15",
-    "title": "Alert 15 - Semantic Variants",
-    "category": "alert",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/alert/alert-15.tsx"
-    ]
-  },
-  {
-    "name": "alert-16",
-    "title": "Alert 16 - Update Available",
-    "category": "alert",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/alert/alert-16.tsx"
-    ]
-  },
-  {
-    "name": "alert-17",
-    "title": "Alert 17 - Announcement Banner",
-    "category": "alert",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/alert/alert-17.tsx"
-    ]
-  },
-  {
-    "name": "alert-18",
-    "title": "Alert 18 - Form Error Summary",
-    "category": "alert",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/alert/alert-18.tsx"
-    ]
-  },
-  {
-    "name": "alert-19",
-    "title": "Alert 19 - Usage Limit",
-    "category": "alert",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/alert/alert-19.tsx"
     ]
   },
   {
@@ -2986,16 +2272,8 @@ export const components: Array<Component> = [
     ]
   },
   {
-    "name": "breadcrumb-06",
-    "title": "breadcrumb-06 - Breadcrumb",
-    "category": "breadcrumb",
-    "files": [
-      "components/quadra-shadcn/breadcrumb/breadcrumb-06.tsx"
-    ]
-  },
-  {
     "name": "dialog-01",
-    "title": "Dialog 01 - Slide from Top",
+    "title": "Dialog 01 - Animations",
     "category": "dialog",
     "files": [
       "components/quadra-shadcn/dialog/dialog-01.tsx"
@@ -3003,113 +2281,11 @@ export const components: Array<Component> = [
   },
   {
     "name": "dialog-02",
-    "title": "Dialog 02 - Slide from Bottom",
+    "title": "Dialog 02 - Upgrade Plan",
     "category": "dialog",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/dialog/dialog-02.tsx"
-    ]
-  },
-  {
-    "name": "dialog-03",
-    "title": "Dialog 03 - Slide from Left",
-    "category": "dialog",
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-03.tsx"
-    ]
-  },
-  {
-    "name": "dialog-04",
-    "title": "Dialog 04 - Slide from Right",
-    "category": "dialog",
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-04.tsx"
-    ]
-  },
-  {
-    "name": "dialog-05",
-    "title": "Dialog 05 - Zoom In",
-    "category": "dialog",
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-05.tsx"
-    ]
-  },
-  {
-    "name": "dialog-06",
-    "title": "Dialog 06 - Zoom Out",
-    "category": "dialog",
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-06.tsx"
-    ]
-  },
-  {
-    "name": "dialog-07",
-    "title": "Dialog 07 - Connect Integration",
-    "category": "dialog",
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-07.tsx",
-      "components/quadra-shadcn/dialog/dialog-07.css"
-    ]
-  },
-  {
-    "name": "dialog-08",
-    "title": "Dialog 08 - Connectors",
-    "category": "dialog",
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-08.tsx"
-    ]
-  },
-  {
-    "name": "dialog-09",
-    "title": "Dialog 09 - Edit Profile",
-    "category": "dialog",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-09.tsx"
-    ]
-  },
-  {
-    "name": "dialog-10",
-    "title": "Dialog 10 - Sign In",
-    "category": "dialog",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-10.tsx"
-    ]
-  },
-  {
-    "name": "dialog-11",
-    "title": "Dialog 11 - Sign Up",
-    "category": "dialog",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-11.tsx"
-    ]
-  },
-  {
-    "name": "dialog-12",
-    "title": "Dialog 12 - OTP Verification",
-    "category": "dialog",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-12.tsx"
-    ]
-  },
-  {
-    "name": "dialog-13",
-    "title": "Dialog 13 - Upgrade Plan",
-    "category": "dialog",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-13.tsx"
-    ]
-  },
-  {
-    "name": "dialog-14",
-    "title": "Dialog 14 - Responsive Dialog",
-    "category": "dialog",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/dialog/dialog-14.tsx"
     ]
   },
   {
@@ -3130,58 +2306,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "popover-03",
-    "title": "Popover 03 - Notifications",
+    "title": "Popover 03 - Status Picker",
     "category": "popover",
     "files": [
       "components/quadra-shadcn/popover/popover-03.tsx"
-    ]
-  },
-  {
-    "name": "popover-04",
-    "title": "Popover 04 - Volume Control",
-    "category": "popover",
-    "files": [
-      "components/quadra-shadcn/popover/popover-04.tsx"
-    ]
-  },
-  {
-    "name": "popover-05",
-    "title": "Popover 05 - Download Progress",
-    "category": "popover",
-    "files": [
-      "components/quadra-shadcn/popover/popover-05.tsx"
-    ]
-  },
-  {
-    "name": "popover-06",
-    "title": "Popover 06 - Location",
-    "category": "popover",
-    "files": [
-      "components/quadra-shadcn/popover/popover-06.tsx"
-    ]
-  },
-  {
-    "name": "popover-07",
-    "title": "Popover 07 - Color Picker",
-    "category": "popover",
-    "files": [
-      "components/quadra-shadcn/popover/popover-07.tsx"
-    ]
-  },
-  {
-    "name": "popover-08",
-    "title": "Popover 08 - Product Tour",
-    "category": "popover",
-    "files": [
-      "components/quadra-shadcn/popover/popover-08.tsx"
-    ]
-  },
-  {
-    "name": "popover-09",
-    "title": "Popover 09 - Status Picker",
-    "category": "popover",
-    "files": [
-      "components/quadra-shadcn/popover/popover-09.tsx"
     ]
   },
   {
@@ -3287,16 +2415,16 @@ export const components: Array<Component> = [
   },
   {
     "name": "skeleton-03",
-    "title": "Skeleton 03 - List with Icons",
+    "title": "Skeleton 03 - Chat Conversation",
     "category": "skeleton",
-    "isAnimate": true,
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/skeleton/skeleton-03.tsx"
     ]
   },
   {
     "name": "skeleton-04",
-    "title": "Skeleton 04 - Product Card Grid",
+    "title": "Skeleton 04 - Dashboard",
     "category": "skeleton",
     "isNew": true,
     "files": [
@@ -3305,39 +2433,12 @@ export const components: Array<Component> = [
   },
   {
     "name": "skeleton-05",
-    "title": "Skeleton 05 - Loading to Content",
-    "category": "skeleton",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/skeleton/skeleton-05.tsx"
-    ]
-  },
-  {
-    "name": "skeleton-06",
-    "title": "Skeleton 06 - Chat Conversation",
-    "category": "skeleton",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/skeleton/skeleton-06.tsx"
-    ]
-  },
-  {
-    "name": "skeleton-07",
-    "title": "Skeleton 07 - Dashboard",
-    "category": "skeleton",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/skeleton/skeleton-07.tsx"
-    ]
-  },
-  {
-    "name": "skeleton-08",
-    "title": "Skeleton 08 - Shimmer Article",
+    "title": "Skeleton 05 - Shimmer Article",
     "category": "skeleton",
     "isNew": true,
     "isAnimate": true,
     "files": [
-      "components/quadra-shadcn/skeleton/skeleton-08.tsx"
+      "components/quadra-shadcn/skeleton/skeleton-05.tsx"
     ]
   },
   {
@@ -3540,24 +2641,6 @@ export const components: Array<Component> = [
     ]
   },
   {
-    "name": "pagination-05",
-    "title": "Pagination 05 - Table Footer",
-    "category": "pagination",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/pagination/pagination-05.tsx"
-    ]
-  },
-  {
-    "name": "pagination-06",
-    "title": "Pagination 06 - Docs Previous / Next",
-    "category": "pagination",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/pagination/pagination-06.tsx"
-    ]
-  },
-  {
     "name": "scroll-area-01",
     "title": "Scroll Area 01 - Custom File Explorer",
     "category": "scroll-area",
@@ -3615,7 +2698,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "collapsible-02",
-    "title": "Collapsible 02 - Dashboard Sidebar",
+    "title": "Collapsible 02 - User Profile",
     "category": "collapsible",
     "files": [
       "components/quadra-shadcn/collapsible/collapsible-02.tsx"
@@ -3623,62 +2706,20 @@ export const components: Array<Component> = [
   },
   {
     "name": "collapsible-03",
-    "title": "Collapsible 03 - API Keys Manager",
+    "title": "Collapsible 03 - Read More",
     "category": "collapsible",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/collapsible/collapsible-03.tsx"
     ]
   },
   {
     "name": "collapsible-04",
-    "title": "Collapsible 04 - User Profile",
+    "title": "Collapsible 04 - Advanced Options",
     "category": "collapsible",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/collapsible/collapsible-04.tsx"
-    ]
-  },
-  {
-    "name": "collapsible-05",
-    "title": "Collapsible 05 - Token Usage",
-    "category": "collapsible",
-    "files": [
-      "components/quadra-shadcn/collapsible/collapsible-05.tsx"
-    ]
-  },
-  {
-    "name": "collapsible-06",
-    "title": "Collapsible 06 - Read More",
-    "category": "collapsible",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/collapsible/collapsible-06.tsx"
-    ]
-  },
-  {
-    "name": "collapsible-07",
-    "title": "Collapsible 07 - Order Summary",
-    "category": "collapsible",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/collapsible/collapsible-07.tsx"
-    ]
-  },
-  {
-    "name": "collapsible-08",
-    "title": "Collapsible 08 - Advanced Options",
-    "category": "collapsible",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/collapsible/collapsible-08.tsx"
-    ]
-  },
-  {
-    "name": "collapsible-09",
-    "title": "Collapsible 09 - Expandable Code",
-    "category": "collapsible",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/collapsible/collapsible-09.tsx"
     ]
   },
   {
@@ -3777,50 +2818,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "dropdown-menu-03",
-    "title": "Dropdown Menu 03 - Voice Chat",
+    "title": "Dropdown Menu 03 - Export",
     "category": "dropdown-menu",
     "files": [
       "components/quadra-shadcn/dropdown-menu/dropdown-menu-03.tsx"
-    ]
-  },
-  {
-    "name": "dropdown-menu-04",
-    "title": "Dropdown Menu 04 - Shopping Cart",
-    "category": "dropdown-menu",
-    "files": [
-      "components/quadra-shadcn/dropdown-menu/dropdown-menu-04.tsx"
-    ]
-  },
-  {
-    "name": "dropdown-menu-05",
-    "title": "Dropdown Menu 05 - Search",
-    "category": "dropdown-menu",
-    "files": [
-      "components/quadra-shadcn/dropdown-menu/dropdown-menu-05.tsx"
-    ]
-  },
-  {
-    "name": "dropdown-menu-06",
-    "title": "Dropdown Menu 06 - Filters",
-    "category": "dropdown-menu",
-    "files": [
-      "components/quadra-shadcn/dropdown-menu/dropdown-menu-06.tsx"
-    ]
-  },
-  {
-    "name": "dropdown-menu-07",
-    "title": "Dropdown Menu 07 - Export",
-    "category": "dropdown-menu",
-    "files": [
-      "components/quadra-shadcn/dropdown-menu/dropdown-menu-07.tsx"
-    ]
-  },
-  {
-    "name": "dropdown-menu-08",
-    "title": "Dropdown Menu 08 - Language Selector",
-    "category": "dropdown-menu",
-    "files": [
-      "components/quadra-shadcn/dropdown-menu/dropdown-menu-08.tsx"
     ]
   },
   {
@@ -3951,45 +2952,20 @@ export const components: Array<Component> = [
   },
   {
     "name": "context-menu-01",
-    "title": "Context Menu-01 - Animated Actions",
+    "title": "Context Menu 01 - View Options",
     "category": "context-menu",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/context-menu/context-menu-01.tsx"
     ]
   },
   {
     "name": "context-menu-02",
-    "title": "Context Menu-02 - Radial Bubble",
+    "title": "Context Menu 02 - Table Row Actions",
     "category": "context-menu",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/context-menu/context-menu-02.tsx"
-    ]
-  },
-  {
-    "name": "context-menu-03",
-    "title": "Context Menu 03 - File Manager",
-    "category": "context-menu",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/context-menu/context-menu-03.tsx"
-    ]
-  },
-  {
-    "name": "context-menu-04",
-    "title": "Context Menu 04 - View Options",
-    "category": "context-menu",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/context-menu/context-menu-04.tsx"
-    ]
-  },
-  {
-    "name": "context-menu-05",
-    "title": "Context Menu 05 - Table Row Actions",
-    "category": "context-menu",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/context-menu/context-menu-05.tsx"
     ]
   },
   {
@@ -4018,34 +2994,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "command-04",
-    "title": "Command-04 - Team Member Search",
+    "title": "Command-04 - Search Files",
     "category": "command",
     "files": [
       "components/quadra-shadcn/command/command-04.tsx"
-    ]
-  },
-  {
-    "name": "command-05",
-    "title": "Command-05 - Developer Actions",
-    "category": "command",
-    "files": [
-      "components/quadra-shadcn/command/command-05.tsx"
-    ]
-  },
-  {
-    "name": "command-06",
-    "title": "Command-06 - Search Files",
-    "category": "command",
-    "files": [
-      "components/quadra-shadcn/command/command-06.tsx"
-    ]
-  },
-  {
-    "name": "command-07",
-    "title": "Command-07 - Filter Search",
-    "category": "command",
-    "files": [
-      "components/quadra-shadcn/command/command-07.tsx"
     ]
   },
   {
@@ -4281,18 +3233,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "sheet-03",
-    "title": "Sheet 03 - Shopping Cart",
+    "title": "Sheet 03 - Filter Panel",
     "category": "sheet",
     "files": [
       "components/quadra-shadcn/sheet/sheet-03.tsx"
-    ]
-  },
-  {
-    "name": "sheet-04",
-    "title": "Sheet 04 - Filter Panel",
-    "category": "sheet",
-    "files": [
-      "components/quadra-shadcn/sheet/sheet-04.tsx"
     ]
   },
   {
@@ -4339,7 +3283,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "toggle-06",
-    "title": "Toggle 06 - Follow Button",
+    "title": "Toggle 06 - Call Controls",
     "category": "toggle",
     "isNew": true,
     "files": [
@@ -4347,26 +3291,8 @@ export const components: Array<Component> = [
     ]
   },
   {
-    "name": "toggle-07",
-    "title": "Toggle 07 - Call Controls",
-    "category": "toggle",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/toggle/toggle-07.tsx"
-    ]
-  },
-  {
-    "name": "toggle-08",
-    "title": "Toggle 08 - Editor View Options",
-    "category": "toggle",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/toggle/toggle-08.tsx"
-    ]
-  },
-  {
     "name": "resizable-01",
-    "title": "Resizable 01 - Master-Detail Split Pane",
+    "title": "Resizable 01 - Horizontal Split",
     "category": "resizable",
     "files": [
       "components/quadra-shadcn/resizable/resizable-01.tsx"
@@ -4374,7 +3300,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "resizable-02",
-    "title": "Resizable 02 - Horizontal Split",
+    "title": "Resizable 02 - Vertical Split",
     "category": "resizable",
     "files": [
       "components/quadra-shadcn/resizable/resizable-02.tsx"
@@ -4382,18 +3308,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "resizable-03",
-    "title": "Resizable 03 - Vertical Split",
+    "title": "Resizable 03 - Nested Panels",
     "category": "resizable",
     "files": [
       "components/quadra-shadcn/resizable/resizable-03.tsx"
-    ]
-  },
-  {
-    "name": "resizable-04",
-    "title": "Resizable 04 - Nested Panels",
-    "category": "resizable",
-    "files": [
-      "components/quadra-shadcn/resizable/resizable-04.tsx"
     ]
   },
   {
@@ -4545,42 +3463,6 @@ export const components: Array<Component> = [
     ]
   },
   {
-    "name": "toggle-group-04",
-    "title": "Toggle Group 04 - View Switcher",
-    "category": "toggle-group",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/toggle-group/toggle-group-04.tsx"
-    ]
-  },
-  {
-    "name": "toggle-group-05",
-    "title": "Toggle Group 05 - Weekday Picker",
-    "category": "toggle-group",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/toggle-group/toggle-group-05.tsx"
-    ]
-  },
-  {
-    "name": "toggle-group-06",
-    "title": "Toggle Group 06 - Chart Time Range",
-    "category": "toggle-group",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/toggle-group/toggle-group-06.tsx"
-    ]
-  },
-  {
-    "name": "toggle-group-07",
-    "title": "Toggle Group 07 - Product Options",
-    "category": "toggle-group",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/toggle-group/toggle-group-07.tsx"
-    ]
-  },
-  {
     "name": "drawer-01",
     "title": "Drawer 01 - Onboarding Checklist",
     "category": "drawer",
@@ -4590,46 +3472,11 @@ export const components: Array<Component> = [
   },
   {
     "name": "drawer-02",
-    "title": "Drawer 02 - Shopping Cart",
+    "title": "Drawer 02 - Filters Panel",
     "category": "drawer",
+    "isNew": true,
     "files": [
       "components/quadra-shadcn/drawer/drawer-02.tsx"
-    ]
-  },
-  {
-    "name": "drawer-03",
-    "title": "Drawer 03 - Filters Panel",
-    "category": "drawer",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/drawer/drawer-03.tsx"
-    ]
-  },
-  {
-    "name": "drawer-04",
-    "title": "Drawer 04 - Notifications",
-    "category": "drawer",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/drawer/drawer-04.tsx"
-    ]
-  },
-  {
-    "name": "drawer-05",
-    "title": "Drawer 05 - Snap Points Order Tracking",
-    "category": "drawer",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/drawer/drawer-05.tsx"
-    ]
-  },
-  {
-    "name": "drawer-06",
-    "title": "Drawer 06 - Mobile Navigation",
-    "category": "drawer",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/drawer/drawer-06.tsx"
     ]
   },
   {
@@ -4678,30 +3525,6 @@ export const components: Array<Component> = [
     "category": "sortable",
     "files": [
       "components/quadra-shadcn/sortable/sortable-03.tsx"
-    ]
-  },
-  {
-    "name": "sortable-04",
-    "title": "Sortable 04 - Sortable Media Library Grid",
-    "category": "sortable",
-    "files": [
-      "components/quadra-shadcn/sortable/sortable-04.tsx"
-    ]
-  },
-  {
-    "name": "sortable-05",
-    "title": "Sortable 05 - Sortable Numbered Checklist",
-    "category": "sortable",
-    "files": [
-      "components/quadra-shadcn/sortable/sortable-05.tsx"
-    ]
-  },
-  {
-    "name": "sortable-06",
-    "title": "Sortable 06 - Sortable Music Queue",
-    "category": "sortable",
-    "files": [
-      "components/quadra-shadcn/sortable/sortable-06.tsx"
     ]
   },
   {
@@ -4762,7 +3585,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "time-picker-01",
-    "title": "Time Picker 01 - Scroll Columns",
+    "title": "Time Picker 01 - Ring Track",
     "category": "time-picker",
     "files": [
       "components/quadra-shadcn/time-picker/time-picker-01.tsx"
@@ -4770,7 +3593,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "time-picker-02",
-    "title": "Time Picker 02 - Booking Slots",
+    "title": "Time Picker 02 - Time Range",
     "category": "time-picker",
     "files": [
       "components/quadra-shadcn/time-picker/time-picker-02.tsx"
@@ -4778,7 +3601,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "time-picker-03",
-    "title": "Time Picker 03 - Ring Track",
+    "title": "Time Picker 03 - Stepper",
     "category": "time-picker",
     "files": [
       "components/quadra-shadcn/time-picker/time-picker-03.tsx"
@@ -4786,7 +3609,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "time-picker-04",
-    "title": "Time Picker 04 - Time Range",
+    "title": "Time Picker 04 - Analog Clock Popover",
     "category": "time-picker",
     "files": [
       "components/quadra-shadcn/time-picker/time-picker-04.tsx"
@@ -4794,34 +3617,10 @@ export const components: Array<Component> = [
   },
   {
     "name": "time-picker-05",
-    "title": "Time Picker 05 - Stepper",
+    "title": "Time Picker 05 - Analog Clock Dialog",
     "category": "time-picker",
     "files": [
       "components/quadra-shadcn/time-picker/time-picker-05.tsx"
-    ]
-  },
-  {
-    "name": "time-picker-06",
-    "title": "Time Picker 06 - Across Time Zones",
-    "category": "time-picker",
-    "files": [
-      "components/quadra-shadcn/time-picker/time-picker-06.tsx"
-    ]
-  },
-  {
-    "name": "time-picker-07",
-    "title": "Time Picker 07 - Analog Clock Popover",
-    "category": "time-picker",
-    "files": [
-      "components/quadra-shadcn/time-picker/time-picker-07.tsx"
-    ]
-  },
-  {
-    "name": "time-picker-08",
-    "title": "Time Picker 08 - Analog Clock Dialog",
-    "category": "time-picker",
-    "files": [
-      "components/quadra-shadcn/time-picker/time-picker-08.tsx"
     ]
   },
   {
@@ -4916,47 +3715,11 @@ export const components: Array<Component> = [
   },
   {
     "name": "data-table-01",
-    "title": "Data Table 01 - Basic",
+    "title": "Data Table 01 - Filter, Sort, Select & Hide Columns",
     "category": "data-table",
     "isNew": true,
     "files": [
       "components/quadra-shadcn/data-table/data-table-01.tsx"
-    ]
-  },
-  {
-    "name": "data-table-02",
-    "title": "Data Table 02 - Sorting",
-    "category": "data-table",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/data-table/data-table-02.tsx"
-    ]
-  },
-  {
-    "name": "data-table-03",
-    "title": "Data Table 03 - Filter & Pagination",
-    "category": "data-table",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/data-table/data-table-03.tsx"
-    ]
-  },
-  {
-    "name": "data-table-04",
-    "title": "Data Table 04 - Row Selection",
-    "category": "data-table",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/data-table/data-table-04.tsx"
-    ]
-  },
-  {
-    "name": "data-table-05",
-    "title": "Data Table 05 - Filter, Sort, Select & Hide Columns",
-    "category": "data-table",
-    "isNew": true,
-    "files": [
-      "components/quadra-shadcn/data-table/data-table-05.tsx"
     ]
   }
 ]

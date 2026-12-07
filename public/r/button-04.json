@@ -1,23 +1,20 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-04",
-  "title": "Button 04 - Heartbeat Effect",
-  "description": "Button example: Heartbeat Effect. Built from button.",
+  "title": "Button 04 - Cancel",
+  "description": "Button example: Cancel. Built from button.",
+  "dependencies": [
+    "lucide-react@0.562.0"
+  ],
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
   ],
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-04.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\nimport \"@/components/quadra-shadcn/button/button-04.css\";\n\nconst ButtonHeartbeatEffectDemo = () => {\n  return (\n    <>\n      <Button variant=\"destructive\" className=\"heartbeateffect\">\n        Heartbeat Effect\n      </Button>\n    </>\n  );\n};\n\nexport default ButtonHeartbeatEffectDemo;\n",
+      "content": "import { Button } from \"@/components/ui/button\";\nimport { X } from \"lucide-react\";\n\nconst ButtonCancelDemo = () => {\n  return (\n    <Button className=\"hover:-translate-y-1 transition-transform duration-200 bg-red-500 text-white hover:bg-red-500/80\">\n      <X className=\"size-4\" />\n      Cancel\n    </Button>\n  );\n};\n\nexport default ButtonCancelDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-04.tsx"
-    },
-    {
-      "path": "src/components/quadra-shadcn/button/button-04.css",
-      "content": ".heartbeateffect {\n  animation: heartbeat 2s ease-in-out infinite;\n}\n\n@keyframes heartbeat {\n  0% {\n    box-shadow: 0 0 0 0 var(--heartbeat-color, var(--destructive));\n    transform: scale(1);\n  }\n  50% {\n    box-shadow: 0 0 0 7px transparent;\n    transform: scale(1.05);\n  }\n  100% {\n    box-shadow: 0 0 0 0 transparent;\n    transform: scale(1);\n  }\n}\n",
-      "type": "registry:file",
-      "target": "components/quadra-shadcn/button/button-04.css"
     }
   ],
   "categories": [

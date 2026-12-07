@@ -1,211 +1,135 @@
 "use client";
 
-import { MouseEvent, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { type LucideIcon, Copy, Edit, MoreVertical, Share2, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle2, Copy, ExternalLink, Mail, RotateCcw, Trash2 } from "lucide-react";
+
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuGroup,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuTrigger,
+} from "@/components/ui/context-menu";
 import { cn } from "@/lib/utils";
 
-// -- Types --
+type Status = "Paid" | "Pending" | "Overdue";
 
-export interface ContextMenuBubbleItem {
-  icon: LucideIcon;
-  label: string;
-  iconBg: string;
-  iconColor: string;
-  danger?: boolean;
-  onClick?: () => void;
-}
+const statusDot: Record<Status, string> = {
+  Paid: "bg-teal-400",
+  Pending: "bg-amber-300",
+  Overdue: "bg-orange-400",
+};
 
-export interface ContextMenuBubbleProps {
-  items: ContextMenuBubbleItem[];
-  className?: string;
-}
+const initialRows = [
+  { id: "INV-2041", customer: "Acme Inc.", amount: 1250, status: "Paid" as Status },
+  { id: "INV-2042", customer: "Globex", amount: 830, status: "Pending" as Status },
+  { id: "INV-2043", customer: "Initech", amount: 2400, status: "Overdue" as Status },
+  { id: "INV-2044", customer: "Umbrella Co.", amount: 560, status: "Pending" as Status },
+];
 
-// -- Component --
+const ContextMenuDemo = () => {
+  const [rows, setRows] = useState(initialRows);
+  const [message, setMessage] = useState("Right click any row");
 
-export const ContextMenuBubble = ({ items, className }: ContextMenuBubbleProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const updatePosition = () => {
-    if (triggerRef.current && containerRef.current) {
-      const buttonRect = triggerRef.current.getBoundingClientRect();
-      const containerRect = containerRef.current.getBoundingClientRect();
-      setPosition({
-        x: buttonRect.left + buttonRect.width / 2 - containerRect.left,
-        y: buttonRect.top + buttonRect.height / 2 - containerRect.top,
-      });
-    }
-  };
-
-  const handleContextMenu = (e: MouseEvent) => {
-    e.preventDefault();
-    updatePosition();
-    setIsOpen(true);
-  };
-
-  const handleClick = () => {
-    updatePosition();
-    setIsOpen(!isOpen);
-  };
-
-  const closeMenu = () => setIsOpen(false);
-
-  const itemCount = items.length;
-  const radius = 80;
-  const angleStep = (2 * Math.PI) / itemCount;
+  const setStatus = (id: string, status: Status) =>
+    setRows((current) => current.map((row) => (row.id === id ? { ...row, status } : row)));
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "relative flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl",
-        className
-      )}
-    >
-      <motion.button
-        ref={triggerRef}
-        onContextMenu={handleContextMenu}
-        onClick={handleClick}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md"
-      >
-        <MoreVertical className="h-5 w-5" />
-      </motion.button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={closeMenu}
-              className="fixed inset-0 z-40"
-            />
-
-            <motion.div
-              initial={{ scale: 0.3, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0, transition: { duration: 0.18 } }}
-              transition={{ type: "spring", stiffness: 380, damping: 20 }}
-              className="absolute z-50 flex h-40 w-40 items-center justify-center"
-              style={{
-                left: position.x - 80,
-                top: position.y - 80,
-              }}
-            >
-              {items.map((item, index) => {
-                const Icon = item.icon;
-
-                // Final position
-                const angle = index * angleStep - Math.PI / 2;
-                const x = Math.cos(angle) * radius;
-                const y = Math.sin(angle) * radius;
-
-                // Spiral path — both angle and radius grow together from the top origin,
-                // exactly like a circular table leaf pivoting outward from the center.
-                const origin = -Math.PI / 2;
-                const sweep = angle >= origin ? angle - origin : angle + 2 * Math.PI - origin;
-                const steps = [0, 0.25, 0.5, 0.75, 1];
-                const xFrames = steps.map(t =>
-                  t === 0 ? 0 : Math.cos(origin + t * sweep) * (t * radius)
-                );
-                const yFrames = steps.map(t =>
-                  t === 0 ? 0 : Math.sin(origin + t * sweep) * (t * radius)
-                );
-
-                return (
-                  <motion.button
-                    key={item.label}
-                    initial={{ scale: 0, opacity: 0, x: 0, y: 0 }}
-                    animate={{
-                      scale: [0, 0.6, 0.8, 0.95, 1],
-                      opacity: [0, 1,   1,   1,    1],
-                      x: xFrames,
-                      y: yFrames,
-                    }}
-                    exit={{
-                      scale: 0,
-                      opacity: 0,
-                      x: 0,
-                      y: 0,
-                      transition: { duration: 0.18, ease: "easeIn" },
-                    }}
-                    transition={{
-                      duration: 0.7,
-                      delay: index * 0.06,
-                      times: [0, 0.25, 0.5, 0.75, 1],
-                      ease: ["linear", "linear", "linear", "easeOut"],
-                    }}                    
-                    title={item.label}
+    <div className="flex w-full max-w-lg flex-col gap-2">
+      <div className="overflow-hidden rounded-lg border border-border bg-background">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-border text-left text-muted-foreground">
+              <th scope="col" className="px-4 py-2.5 font-medium">Invoice</th>
+              <th scope="col" className="px-4 py-2.5 font-medium">Customer</th>
+              <th scope="col" className="px-4 py-2.5 font-medium">Status</th>
+              <th scope="col" className="px-4 py-2.5 text-right font-medium">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <ContextMenu key={row.id}>
+                <ContextMenuTrigger
+                  render={<tr />}
+                  className="border-b border-border transition-colors last:border-0 hover:bg-muted/40 data-popup-open:bg-muted/60"
+                >
+                  <td className="px-4 py-2.5 font-mono text-xs text-foreground">{row.id}</td>
+                  <td className="px-4 py-2.5 text-foreground">{row.customer}</td>
+                  <td className="px-4 py-2.5">
+                    <span className="flex items-center gap-2 text-foreground">
+                      <span className={cn("size-1.5 rounded-full", statusDot[row.status])} aria-hidden="true" />
+                      {row.status}
+                    </span>
+                  </td>
+                  <td className="px-4 py-2.5 text-right text-foreground tabular-nums">${row.amount.toLocaleString("en-US")}</td>
+                </ContextMenuTrigger>
+                <ContextMenuContent className="w-52">
+                  <ContextMenuGroup>
+                    <ContextMenuLabel>{row.id}</ContextMenuLabel>
+                    <ContextMenuItem onClick={() => setMessage(`Opened ${row.id}`)}>
+                      <ExternalLink />
+                      Open invoice
+                    </ContextMenuItem>
+                    <ContextMenuItem
+                      onClick={() => {
+                        navigator.clipboard?.writeText(row.id).catch(() => undefined);
+                        setMessage(`Copied ${row.id}`);
+                      }}
+                    >
+                      <Copy />
+                      Copy invoice ID
+                      <ContextMenuShortcut>Ctrl C</ContextMenuShortcut>
+                    </ContextMenuItem>
+                    <ContextMenuItem disabled={row.status === "Paid"} onClick={() => setMessage(`Reminder sent to ${row.customer}`)}>
+                      <Mail />
+                      Send reminder
+                    </ContextMenuItem>
+                  </ContextMenuGroup>
+                  <ContextMenuSeparator />
+                  {row.status === "Paid" ? (
+                    <ContextMenuItem onClick={() => setStatus(row.id, "Pending")}>
+                      <RotateCcw />
+                      Mark as unpaid
+                    </ContextMenuItem>
+                  ) : (
+                    <ContextMenuItem onClick={() => setStatus(row.id, "Paid")}>
+                      <CheckCircle2 />
+                      Mark as paid
+                    </ContextMenuItem>
+                  )}
+                  <ContextMenuItem
+                    variant="destructive"
                     onClick={() => {
-                      item.onClick?.();
-                      closeMenu();
+                      setRows((current) => current.filter((item) => item.id !== row.id));
+                      setMessage(`Deleted ${row.id}`);
                     }}
-                    className={cn(
-                      "absolute flex h-10 w-10 items-center justify-center rounded-full shadow-xs transition-colors",
-                      item.iconBg,
-                      item.iconColor,
-                      item.danger
-                        ? "hover:border-red-500 hover:bg-red-500 hover:text-white"
-                        : "hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                    )}
                   >
-                    <Icon className="h-4 w-4" />
-                  </motion.button>
-                );
-              })}
-
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={closeMenu}
-                className="absolute flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md"
-              >
-                <MoreVertical className="h-4 w-4" />
-              </motion.button>
-            </motion.div>
-          </>
+                    <Trash2 />
+                    Delete
+                  </ContextMenuItem>
+                </ContextMenuContent>
+              </ContextMenu>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
+        <p aria-live="polite">{message}</p>
+        {rows.length < initialRows.length && (
+          <button
+            type="button"
+            onClick={() => setRows(initialRows)}
+            className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            Reset table
+          </button>
         )}
-      </AnimatePresence>
+      </div>
     </div>
   );
 };
 
-// -- Demo --
-
-const demoItems: ContextMenuBubbleItem[] = [
-  {
-    icon: Edit,
-    label: "Edit",
-    iconBg: "bg-orange-400/10",
-    iconColor: "text-orange-400",
-  },
-  {
-    icon: Copy,
-    label: "Copy",
-    iconBg: "bg-blue-500/10",
-    iconColor: "text-blue-500",
-  },
-  {
-    icon: Share2,
-    label: "Share",
-    iconBg: "bg-teal-400/10",
-    iconColor: "text-teal-400",
-  },
-  {
-    icon: Trash2,
-    label: "Delete",
-    iconBg: "bg-red-500/10",
-    iconColor: "text-red-500",
-    danger: true,
-  },
-];
-
-const ContextMenuBubbleDemo = () => <ContextMenuBubble items={demoItems} />;
-
-export default ContextMenuBubbleDemo;
+export default ContextMenuDemo;

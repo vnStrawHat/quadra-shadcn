@@ -1,41 +1,47 @@
-import { ChevronLeft, ChevronRight, CircleUserRound, DotIcon, HomeIcon, Settings } from 'lucide-react'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
+'use client'
 
-const BreadcrumbOutlineDemo = () => {
-    return (
-        <Breadcrumb>
-            <BreadcrumbList className='h-8 gap-2 rounded-lg border px-3 text-sm'>
-                <div className='bg-muted flex items-center rounded-full px-1.5 py-0.5 mr-1'>
-                    <a href='#'><ChevronLeft size={16} className='text-foreground cursor-pointer'/></a>
-                    <a href='#'><ChevronRight size={16} className='text-foreground/60'/></a>
-                </div>
-                <BreadcrumbItem>
-                    <BreadcrumbLink href='#'>
-                        <img src={"/assets/logo/theme-logo.svg"} width={20} height={20} />
-                        <span className='sr-only'>Home</span>
-                    </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator>
-                    <DotIcon className='size-4' />
-                </BreadcrumbSeparator>
-                <BreadcrumbItem>
-                    <BreadcrumbLink href='#' className='flex items-center gap-2'>
-                        <Settings className='size-4' />
-                        Settings
-                    </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator>
-                    <DotIcon className='size-4' />
-                </BreadcrumbSeparator>
-                <BreadcrumbItem>
-                    <BreadcrumbPage className='flex items-center gap-2'>
-                        <CircleUserRound className='inline size-4' />
-                        Account
-                    </BreadcrumbPage>
-                </BreadcrumbItem>
-            </BreadcrumbList>
-        </Breadcrumb>
-    )
+import { useState } from 'react'
+import { ChevronsRightIcon, FolderIcon, FolderOpenIcon, HomeIcon } from 'lucide-react'
+import { Breadcrumb,BreadcrumbItem,BreadcrumbLink,BreadcrumbList,BreadcrumbPage,BreadcrumbSeparator } from '@/components/ui/breadcrumb'
+import { DropdownMenu,DropdownMenuContent,DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+
+const BreadcrumbWithIconDemo = () => {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href='#'>
+            <HomeIcon className='size-4' />
+            <span className='sr-only'>Home</span>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <ChevronsRightIcon />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem className='flex items-center gap-2'>
+          <DropdownMenu open={open} onOpenChange={setOpen}>
+            <DropdownMenuTrigger className='flex cursor-pointer items-center gap-1'>
+              {open ? <FolderOpenIcon className='size-4 text-amber-300' /> : <FolderIcon className='size-4' />}
+              <span className='sr-only'>{open ? 'Open' : 'Close'}</span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='start'>
+              <DropdownMenuItem>Investor</DropdownMenuItem>
+              <DropdownMenuItem>Developer</DropdownMenuItem>
+              <DropdownMenuItem>Marketers</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <ChevronsRightIcon />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Account</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
 }
 
-export default BreadcrumbOutlineDemo
+export default BreadcrumbWithIconDemo

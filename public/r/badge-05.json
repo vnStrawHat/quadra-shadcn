@@ -1,18 +1,20 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "badge-05",
-  "title": "Badge-05 - Link",
-  "description": "Badge example: Link. Built from badge.",
+  "title": "Badge 05 - Count Pop",
+  "description": "Badge example: Count Pop. Built from badge, button.",
   "dependencies": [
-    "lucide-react@0.562.0"
+    "lucide-react@0.562.0",
+    "motion@11.18.2"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json"
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json",
+    "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json"
   ],
   "files": [
     {
       "path": "src/components/quadra-shadcn/badge/badge-05.tsx",
-      "content": "'use client'\nimport { ArrowRightIcon } from 'lucide-react'\nimport { Badge } from '@/components/ui/badge'\n\nconst BadgeLinkDemo = () => {\n  return (\n    <Badge >\n      <a href='#' className='focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:outline-0 flex items-center gap-1'>\n        Link <ArrowRightIcon className='size-3' />\n      </a>\n    </Badge>\n  )\n}\n\nexport default BadgeLinkDemo\n",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { motion, AnimatePresence } from \"motion/react\";\nimport { ShoppingCart } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { cn } from \"@/lib/utils\";\n\ntype CountBadgeProps = {\n  count: number;\n  max?: number;\n  className?: string;\n};\n\nfunction CountBadge({ count, max = 99, className }: CountBadgeProps) {\n  return (\n    <AnimatePresence>\n      {count > 0 && (\n        <motion.span\n          key={count}\n          initial={{ scale: 0.4, opacity: 0 }}\n          animate={{ scale: [1.35, 1], opacity: 1 }}\n          exit={{ scale: 0.4, opacity: 0 }}\n          transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}\n          className=\"absolute -top-1.5 -right-1.5\"\n        >\n          <Badge\n            className={cn(\n              \"flex size-5.5 items-center justify-center rounded-full border-2 border-background bg-red-500 p-0.5 text-[10px] text-white\",\n              className,\n            )}\n          >\n            {count > max ? `${max}+` : count}\n          </Badge>\n        </motion.span>\n      )}\n    </AnimatePresence>\n  );\n}\n\nconst CountPopBadgeDemo = () => {\n  const [count, setCount] = useState(3);\n\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"relative inline-flex\">\n        <Button\n          variant=\"outline\"\n          size=\"icon\"\n          onClick={() => setCount((c) => c + 1)}\n          className=\"cursor-pointer\"\n        >\n          <ShoppingCart className=\"size-4\" />\n        </Button>\n        <CountBadge count={count} />\n      </div>\n      <span className=\"text-muted-foreground text-sm\">\n        Click the cart to add items\n      </span>\n    </div>\n  );\n};\n\nexport default CountPopBadgeDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/badge/badge-05.tsx"
     }

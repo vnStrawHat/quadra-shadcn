@@ -1,176 +1,180 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Collapsible, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Separator } from "@/components/ui/separator";
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { Badge } from "@/components/ui/badge";
-import {
-  BarChart3,
-  Bell,
-  ChevronRight,
-  CreditCard,
-  FileText,
-  Inbox,
-  LayoutDashboard,
-  MessageSquare,
-  Settings,
-  Shield,
-  Users,
+  ArrowRight,
+  ChevronRightIcon,
+  ClockIcon,
+  LucideIcon,
+  MapPinIcon,
+  MessageSquareIcon,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
-export const title = "Dashboard Sidebar";
-
-type NavChild = {
-  id: string;
+export type StatRow = {
+  icon: LucideIcon;
   label: string;
-  icon: React.ElementType;
-  badge?: string;
+  value: string;
 };
 
-type NavSection = {
-  id: string;
-  label: string;
-  icon: React.ElementType;
-  children: NavChild[];
+export type Collapsible04Props = {
+  name?: string;
+  username?: string;
+  avatar?: string;
+  status?: string;
+  stats?: StatRow[];
+  profileHref?: string;
 };
 
-const navSections: NavSection[] = [
-  {
-    id: "overview",
-    label: "Overview",
-    icon: LayoutDashboard,
-    children: [
-      { id: "home", label: "Home", icon: LayoutDashboard },
-      { id: "analytics", label: "Analytics", icon: BarChart3 },
-      { id: "reports", label: "Reports", icon: FileText },
-    ],
+const containerVariants = {
+  hidden: { height: 0, opacity: 0 },
+  visible: {
+    height: "auto",
+    opacity: 1,
+    transition: {
+      duration: 0.3,
+      ease: [0.04, 0.62, 0.23, 0.98],
+      staggerChildren: 0.07,
+      delayChildren: 0.1,
+    },
   },
-  {
-    id: "inbox",
-    label: "Inbox",
-    icon: Inbox,
-    children: [
-      { id: "messages", label: "Messages", icon: MessageSquare, badge: "4" },
-      { id: "notifications", label: "Notifications", icon: Bell, badge: "12" },
-    ],
+  exit: {
+    height: 0,
+    opacity: 0,
+    transition: { duration: 0.25, ease: "easeInOut" },
   },
-  {
-    id: "workspace",
-    label: "Workspace",
-    icon: Users,
-    children: [
-      { id: "members", label: "Members", icon: Users },
-      { id: "roles", label: "Roles & Access", icon: Shield },
-      { id: "billing", label: "Billing", icon: CreditCard },
-    ],
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: -6 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.22, ease: "easeOut" },
   },
-  {
-    id: "settings",
-    label: "Settings",
-    icon: Settings,
-    children: [
-      { id: "general", label: "General", icon: Settings },
-      { id: "security", label: "Security", icon: Shield },
-    ],
-  },
+  exit: { opacity: 0, y: -4, transition: { duration: 0.15 } },
+};
+
+const defaultStats: StatRow[] = [
+  { icon: MessageSquareIcon, label: "Last activity", value: "2 hours ago" },
+  { icon: ClockIcon, label: "Member since", value: "Mar 2022" },
+  { icon: MapPinIcon, label: "Location", value: "New York, US" },
 ];
 
-export default function CollapsibleDashboardSidebar() {
-  const [openSections, setOpenSections] = useState<Set<string>>(
-    new Set(["overview"]),
-  );
-  const [activeId, setActiveId] = useState("analytics");
+const UserProfileDemo = ({
+  name = "Jessica Thompson",
+  avatar = "/assets/profiles/jessica.webp",
+  status = "Online",
+  stats = defaultStats,
+  profileHref = "#",
+}: Collapsible04Props) => {
+  const [open, setOpen] = useState(false);
 
-  const toggle = (id: string) => {
-    setOpenSections((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-  };
+  const initials = name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase();
 
   return (
-    <div className="flex h-full w-64 flex-col rounded-xl border bg-background overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center gap-3 border-b px-4 py-3.5">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-sm font-bold">
-          S
-        </div>
-        <div className="flex flex-col">
-          <span className="text-sm font-semibold leading-none text-foreground">
-            Quadra shadcn
-          </span>
-          <span className="text-xs text-muted-foreground mt-0.5">Pro plan</span>
-        </div>
-      </div>
-
-      {/* Nav */}
-      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2">
-        {navSections.map((section) => {
-          const isOpen = openSections.has(section.id);
-          const SectionIcon = section.icon;
-
-          return (
-            <Collapsible
-              key={section.id}
-              open={isOpen}
-              onOpenChange={() => toggle(section.id)}
-            >
-              <CollapsibleTrigger
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+    <div className="w-full max-w-xs">
+      <div className="w-full rounded-xl border bg-card shadow-sm">
+        <Collapsible open={open} onOpenChange={setOpen}>
+          <CollapsibleTrigger className="flex w-full px-4 py-3">
+            <div className="flex grow flex-row items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="relative">
+                  <Avatar className="size-7">
+                    <AvatarImage src={avatar} alt={name} />
+                    <AvatarFallback>{initials}</AvatarFallback>
+                  </Avatar>
+                  <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-card bg-teal-400" />
+                </div>
+                <div className="flex flex-col items-start">
+                  <span className="text-foreground text-sm font-semibold leading-tight">
+                    {name}
+                  </span>
+                  <span className="text-muted-foreground text-xs leading-tight">
+                    {status}
+                  </span>
+                </div>
+              </div>
+              <motion.span
+                animate={{ rotate: open ? 90 : 0 }}
+                transition={{ duration: 0.25, ease: "easeInOut" }}
+                className="inline-flex"
               >
-                <SectionIcon className="size-4 shrink-0" />
-                <span className="flex-1 text-left">{section.label}</span>
-                <ChevronRight
-                  className={cn(
-                    "size-3.5 shrink-0 transition-transform duration-200",
-                    isOpen && "rotate-90",
-                  )}
+                <ChevronRightIcon
+                  aria-hidden="true"
+                  className="text-muted-foreground size-4"
                 />
-              </CollapsibleTrigger>
+              </motion.span>
+            </div>
+          </CollapsibleTrigger>
 
-              <CollapsibleContent className="overflow-hidden h-(--collapsible-panel-height) transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0">
-                <ul className="ml-2 mt-0.5 flex flex-col gap-0.5 border-l border-border pl-3 pb-1">
-                  {section.children.map((child) => {
-                    const ChildIcon = child.icon;
-                    const isActive = activeId === child.id;
-                    return (
-                      <li key={child.id}>
-                        <button
-                          onClick={() => setActiveId(child.id)}
-                          className={cn(
-                            "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors cursor-pointer",
-                            isActive
-                              ? "bg-primary/10 text-primary font-medium"
-                              : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                          )}
-                        >
-                          <ChildIcon className="size-3.5 shrink-0" />
-                          <span className="flex-1 text-left">
-                            {child.label}
-                          </span>
-                          {child.badge && (
-                            <Badge
-                              variant="secondary"
-                              className="h-4 min-w-4 px-1 text-[10px] font-semibold"
-                            >
-                              {child.badge}
-                            </Badge>
-                          )}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </CollapsibleContent>
-            </Collapsible>
-          );
-        })}
-      </nav>
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.div
+                key="collapsible-content"
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                style={{ overflow: "hidden" }}
+              >
+                <motion.div variants={itemVariants}>
+                  <Separator />
+                </motion.div>
+
+                <div className="px-4 py-3 space-y-2">
+                  {stats.map(({ icon: Icon, label, value }) => (
+                    <motion.div
+                      key={label}
+                      variants={itemVariants}
+                      className="flex items-center justify-between rounded-lg bg-muted dark:bg-muted/50 px-3 py-2"
+                    >
+                      <div className="flex items-center gap-2">
+                        <Icon
+                          aria-hidden="true"
+                          className="text-muted-foreground size-3.5 shrink-0"
+                        />
+                        <span className="text-muted-foreground text-xs">
+                          {label}
+                        </span>
+                      </div>
+                      <span className="text-foreground text-xs font-medium">
+                        {value}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <motion.div variants={itemVariants}>
+                  <Separator />
+                </motion.div>
+
+                <motion.div variants={itemVariants} className="px-4 py-2.5">
+                  <a
+                    href={profileHref}
+                    className="group flex gap-1 items-center text-muted-foreground hover:text-primary text-xs font-medium transition-colors"
+                  >
+                    View full profile{" "}
+                    <ArrowRight
+                      size={14}
+                      className="group-hover:translate-x-1 duration-300"
+                    />
+                  </a>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Collapsible>
+      </div>
     </div>
   );
-}
+};
+
+export default UserProfileDemo;

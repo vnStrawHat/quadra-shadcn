@@ -31,9 +31,9 @@ const RULES = `## Rules for code that uses these components
   from \`data-state="selected"\`, which you set.
 - Checkbox: \`checked\` and \`onCheckedChange\`, plus a separate \`indeterminate\` boolean for
   a partly selected group.
-- Data tables are \`table\` driven by @tanstack/react-table: the data-table examples
-  (data-table-01 … 05) bring it, and data-table-05 has sorting, filter, paging, row
-  selection, column visibility and row actions. TableFrame gives the bordered frame.
+- Data tables are \`table\` driven by @tanstack/react-table: data-table-01 brings it,
+  with sorting, filter, paging, row selection, column visibility and row actions.
+  TableFrame gives the bordered frame.
 - Status badges: \`<Badge variant="outline">\` with a coloured dot
   (\`<span className="size-1.5 rounded-full bg-emerald-500" />\`) and the label; Badge has
   no success or warning variant.
