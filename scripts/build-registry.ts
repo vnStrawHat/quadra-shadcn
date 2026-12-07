@@ -211,17 +211,30 @@ if (build.exitCode !== 0) process.exit(build.exitCode ?? 1)
 
 // The code names its images as /assets/…, which in another app is that app's own
 // folder: point them at this repository's. Only quoted paths, so `@/assets/…` imports stay.
+// On Windows a running dev server reads each file as it lands and may hold it a moment.
+async function retry<T>(run: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await run()
+    } catch (error) {
+      const code = (error as { code?: string }).code
+      if (attempt === 10 || !["EUNKNOWN", "EBUSY", "EPERM"].includes(code ?? "")) throw error
+      await Bun.sleep(50 * attempt)
+    }
+  }
+}
+
 let rewritten = 0
 for (const name of new Glob("*.json").scanSync("public/r")) {
   const path = `public/r/${name}`
-  const built = await Bun.file(path).json()
+  const built = await retry(() => Bun.file(path).json())
   if (!Array.isArray(built.files)) continue
   let changed = false
   for (const f of built.files) {
     const next = f.content?.replace(/(["'`(])(\/assets\/)/g, `$1${REGISTRY_URL}$2`)
     if (next !== f.content) { f.content = next; changed = true }
   }
-  if (changed) { await Bun.write(path, JSON.stringify(built, null, 2)); rewritten++ }
+  if (changed) { await retry(() => Bun.write(path, JSON.stringify(built, null, 2))); rewritten++ }
 }
 await writeLlms(items, categories, blockCategories)
 console.log(`${items.length} items in public/r, ${rewritten} with their /assets paths pointed at ${REGISTRY_URL}`)
