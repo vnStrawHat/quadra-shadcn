@@ -115,7 +115,7 @@ const rail = {
   group: "group-data-[collapsible=icon]:px-1.5 group-data-[collapsible=icon]:py-1.5",
   // Between the groups only on the rail, where their labels are hidden.
   separator: "hidden group-data-[collapsible=icon]:block",
-  menu: "group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-0.5",
+  menu: "gap-0.5 group-data-[collapsible=icon]:items-center",
   button: "group-data-[collapsible=icon]:size-7! group-data-[collapsible=icon]:p-1.5!",
 }
 
@@ -128,7 +128,8 @@ function NavItem({ item, active, onSelect }: { item: Item; active: string; onSel
       <SidebarMenuButton
         isActive={active === item.title}
         tooltip={item.title}
-        className={rail.button}
+        size="sm"
+        className={`text-sm ${rail.button}`}
         onClick={() => onSelect(item.title)}
         render={<a href="#" />}
       >
@@ -274,7 +275,7 @@ const Page = () => {
   const [active, setActive] = useState("Leads")
 
   return (
-    <SidebarProvider style={{ "--sidebar-width-icon": "3rem" } as CSSProperties}>
+    <SidebarProvider style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" } as CSSProperties}>
       {/* The default variant: a border on its right, collapsing to a rail of icons */}
       <Sidebar collapsible="icon" className="dark:[--sidebar:#0f0f10]">
         <SidebarHeader className={rail.pad}>
@@ -307,7 +308,8 @@ const Page = () => {
                 <SidebarMenuButton
                   isActive={active === "Agents"}
                   tooltip="Agents"
-                  className={rail.button}
+                  size="sm"
+                  className={`text-sm ${rail.button}`}
                   onClick={() => setActive("Agents")}
                   render={<a href="#" />}
                 >
