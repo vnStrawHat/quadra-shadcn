@@ -195,6 +195,7 @@ const SortableGridDemo = () => {
     return (
         <div className="w-full max-w-3xl">
             <DndContext
+                id="sortable-02-dnd"
                 sensors={sensors}
                 collisionDetection={closestCenter}
                 onDragStart={handleDragStart}

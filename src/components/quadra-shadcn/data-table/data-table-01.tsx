@@ -311,7 +311,7 @@ const DataTableFullDemo = () => {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={moveColumn}>
+      <DndContext id="data-table-01-columns" sensors={sensors} collisionDetection={closestCenter} onDragEnd={moveColumn}>
         <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0 [&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r">
           <TableHeader className="bg-muted/50">
             {table.getHeaderGroups().map((group) => (

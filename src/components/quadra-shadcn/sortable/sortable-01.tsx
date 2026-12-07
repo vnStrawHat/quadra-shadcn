@@ -167,6 +167,7 @@ const SortableListDemo = () => {
     return (
         <div className="w-full max-w-lg">
             <DndContext
+                id="sortable-01-dnd"
                 sensors={sensors}
                 collisionDetection={closestCenter}
                 onDragStart={handleDragStart}
