@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, createFileRoute, notFound } from "@tanstack/react-router"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
-import { ArrowLeft, ChevronDown, GitBranch, History, Layers, RotateCw, ScrollText } from "lucide-react"
+import { ChevronDown, GitBranch, History, Layers, RotateCw, ScrollText, ShieldCheck, Timer, TriangleAlert } from "lucide-react"
 import { toast as sonner } from "sonner"
 
 import type { ChartConfig } from "@/components/ui/chart"
@@ -15,6 +15,7 @@ import {
   services,
   sonnerId,
 } from "@/examples/devops/data"
+import { Stat, cell, foot, head, joined, panel } from "@/examples/devops/panel"
 import { cn } from "@/lib/utils"
 import {
   AlertDialog,
@@ -30,7 +31,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { CodeBlock } from "@/components/ui/code-block"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
@@ -47,7 +48,7 @@ export const Route = createFileRoute("/examples/devops/services/$id")({
     return service
   },
   notFoundComponent: () => (
-    <div className="text-sm text-muted-foreground">
+    <div className="p-4 text-sm text-muted-foreground">
       No such service.{" "}
       <Link to="/examples/devops/services" className="underline">
         Back to services
@@ -92,12 +93,8 @@ function ServicePage() {
 
   return (
     <>
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col gap-4 p-4 md:flex-row md:items-start md:justify-between">
         <div>
-          <Button variant="ghost" size="xs" className="-ml-2 mb-2" nativeButton={false} render={<Link to="/examples/devops/services" />}>
-            <ArrowLeft />
-            Services
-          </Button>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-semibold tracking-tight">{service.name}</h1>
             <Badge variant="outline">
@@ -179,98 +176,98 @@ function ServicePage() {
         </ButtonGroup>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {[
-          { label: "Availability (30d)", value: `${service.availability.toFixed(3)}%`, hint: `SLO ${service.sloTarget}%` },
-          { label: "p95 latency", value: `${service.latencyP95} ms`, hint: "target 300 ms" },
-          { label: "Error rate", value: `${service.errorRate.toFixed(2)}%`, hint: "5xx / all" },
-          { label: "Replicas", value: `${replicas}`, hint: `max ${service.maxReplicas}` },
-        ].map((m) => (
-          <Card key={m.label} size="sm">
-            <CardHeader>
-              <CardDescription>{m.label}</CardDescription>
-              <CardTitle className="text-xl tabular-nums">{m.value}</CardTitle>
-              <p className="text-xs text-muted-foreground">{m.hint}</p>
-            </CardHeader>
-          </Card>
-        ))}
-      </div>
+      <Card className={cn(panel, joined)}>
+        <div className={cn("grid sm:grid-cols-2 lg:grid-cols-4", joined)}>
+          {[
+            { label: "Availability (30d)", value: `${service.availability.toFixed(3)}%`, hint: `SLO ${service.sloTarget}%`, icon: ShieldCheck },
+            { label: "p95 latency", value: `${service.latencyP95} ms`, hint: "target 300 ms", icon: Timer },
+            { label: "Error rate", value: `${service.errorRate.toFixed(2)}%`, hint: "5xx / all", icon: TriangleAlert },
+            { label: "Replicas", value: `${replicas}`, hint: `max ${service.maxReplicas}`, icon: Layers },
+          ].map((m) => (
+            <Stat key={m.label} label={m.label} value={m.value} icon={m.icon}>
+              <span className="text-xs text-muted-foreground">{m.hint}</span>
+            </Stat>
+          ))}
+        </div>
 
-      <Tabs defaultValue="overview">
-        <TabsList variant="line">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="config">Configuration</TabsTrigger>
-          <TabsTrigger value="history">Deployments</TabsTrigger>
-        </TabsList>
+        {/* The tabs on a 32px bar like the cells' headers, their panels below */}
+        <Tabs defaultValue="overview" className="flex-1 gap-0 bg-sidebar">
+          <TabsList variant="line" className="w-full justify-start rounded-none border-b bg-card px-2">
+            <TabsTrigger value="overview" className="flex-none">Overview</TabsTrigger>
+            <TabsTrigger value="config" className="flex-none">Configuration</TabsTrigger>
+            <TabsTrigger value="history" className="flex-none">Deployments</TabsTrigger>
+          </TabsList>
 
-        <TabsContent value="overview" className="flex flex-col gap-4 pt-2">
-          <Card className="min-w-0">
-            <CardHeader>
-              <CardTitle>Resource usage</CardTitle>
-              <CardDescription>Average across replicas, last 24 hours</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ChartContainer config={usageConfig} className="aspect-auto h-56 w-full">
-                <LineChart data={serviceSeries(service)} margin={{ left: 0, right: 8, top: 8 }}>
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="t" tickLine={false} axisLine={false} tickMargin={8} />
-                  <YAxis domain={[0, 100]} tickLine={false} axisLine={false} width={32} />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <ChartLegend content={<ChartLegendContent />} />
-                  <Line dataKey="cpu" type="monotone" stroke="var(--color-cpu)" strokeWidth={2} dot={false} />
-                  <Line dataKey="memory" type="monotone" stroke="var(--color-memory)" strokeWidth={2} dot={false} />
-                </LineChart>
-              </ChartContainer>
-            </CardContent>
-          </Card>
+          <TabsContent value="overview" className={cn("grid min-w-0 lg:grid-cols-2", joined)}>
+            <div className={cell}>
+              <CardHeader className={head}>
+                <CardTitle>Resource usage</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ChartContainer config={usageConfig} className="aspect-auto h-56 w-full">
+                  <LineChart data={serviceSeries(service)} margin={{ left: 0, right: 8, top: 8 }}>
+                    <CartesianGrid vertical={false} />
+                    <XAxis dataKey="t" tickLine={false} axisLine={false} tickMargin={8} />
+                    <YAxis domain={[0, 100]} tickLine={false} axisLine={false} width={32} />
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <ChartLegend content={<ChartLegendContent />} />
+                    <Line dataKey="cpu" type="monotone" stroke="var(--color-cpu)" strokeWidth={2} dot={false} />
+                    <Line dataKey="memory" type="monotone" stroke="var(--color-memory)" strokeWidth={2} dot={false} />
+                  </LineChart>
+                </ChartContainer>
+              </CardContent>
+            </div>
 
-          <Collapsible defaultOpen className="rounded-xl border">
-            <CollapsibleTrigger className="group flex w-full items-center justify-between px-4 py-3 text-sm font-medium">
-              Endpoints ({endpoints.default.length})
-              <ChevronDown className="size-4 transition-transform group-data-panel-open:rotate-180" />
-            </CollapsibleTrigger>
-            <CollapsibleContent className="border-t">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="pl-4">Route</TableHead>
-                    <TableHead className="text-right">p95</TableHead>
-                    <TableHead className="pr-4 text-right">req/s</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {endpoints.default.map((e) => (
-                    <TableRow key={`${e.method} ${e.path}`}>
-                      <TableCell className="pl-4 font-mono text-xs">
-                        <span className={cn("mr-2 font-semibold", methodClass[e.method])}>{e.method}</span>
-                        {e.path}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">{e.p95} ms</TableCell>
-                      <TableCell className="pr-4 text-right tabular-nums">{e.rps}</TableCell>
+            {/* Its header folds the table away */}
+            <Collapsible defaultOpen className="flex min-w-0 flex-col bg-sidebar">
+              <CollapsibleTrigger
+                render={<CardHeader className={cn(head, "group grid-cols-[1fr_auto] text-left")} />}
+                nativeButton={false}
+              >
+                <CardTitle>Endpoints ({endpoints.default.length})</CardTitle>
+                <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-panel-open:rotate-180" />
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <Table className="[&_td]:h-8 [&_td]:py-0 [&_th]:h-8">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="pl-4">Route</TableHead>
+                      <TableHead className="text-right">p95</TableHead>
+                      <TableHead className="pr-4 text-right">req/s</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CollapsibleContent>
-          </Collapsible>
-        </TabsContent>
+                  </TableHeader>
+                  <TableBody>
+                    {endpoints.default.map((e) => (
+                      <TableRow key={`${e.method} ${e.path}`}>
+                        <TableCell className="pl-4 font-mono text-xs">
+                          <span className={cn("mr-2 font-semibold", methodClass[e.method])}>{e.method}</span>
+                          {e.path}
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums">{e.p95} ms</TableCell>
+                        <TableCell className="pr-4 text-right tabular-nums">{e.rps}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CollapsibleContent>
+            </Collapsible>
+          </TabsContent>
 
-        <TabsContent value="config" className="pt-2">
-          <CodeBlock
-            code={serviceConfig({ ...service, replicas })}
-            language="yaml"
-            filename={`k8s/${service.name}.yaml`}
-            showLineNumbers
-            scrollable
-            maxHeight={480}
-            highlightLines={highlightReplicas}
-            bodyClassName="bg-muted/30"
-          />
-        </TabsContent>
+          <TabsContent value="config" className="p-4">
+            <CodeBlock
+              code={serviceConfig({ ...service, replicas })}
+              language="yaml"
+              filename={`k8s/${service.name}.yaml`}
+              showLineNumbers
+              scrollable
+              maxHeight={480}
+              highlightLines={highlightReplicas}
+              bodyClassName="bg-muted/30"
+            />
+          </TabsContent>
 
-        <TabsContent value="history" className="pt-2">
-          <Card className="py-0">
-            <Table>
+          <TabsContent value="history" className={cn(cell, "flex-none")}>
+            <Table className="[&_td]:h-8 [&_td]:py-0 [&_th]:h-8">
               <TableHeader>
                 <TableRow>
                   <TableHead className="pl-4">Version</TableHead>
@@ -302,13 +299,15 @@ function ServicePage() {
                 ))}
               </TableBody>
             </Table>
-          </Card>
-          <Button variant="link" size="sm" className="mt-2 px-0" nativeButton={false} render={<Link to="/examples/devops/logs" />}>
-            <ScrollText />
-            Open logs
-          </Button>
-        </TabsContent>
-      </Tabs>
+            <CardFooter className={foot}>
+              <Button variant="link" size="sm" className="px-0" nativeButton={false} render={<Link to="/examples/devops/logs" />}>
+                <ScrollText />
+                Open logs
+              </Button>
+            </CardFooter>
+          </TabsContent>
+        </Tabs>
+      </Card>
     </>
   )
 }

@@ -1,14 +1,14 @@
 import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
-import { Cloud, Cpu, MemoryStick, Server } from "lucide-react"
+import { Cpu, MemoryStick, Server } from "lucide-react"
 
 import type { Cluster, NodePool } from "@/examples/devops/data"
 import { clusters as seed, healthDot, healthLabel } from "@/examples/devops/data"
+import { cell, head, joined, panel } from "@/examples/devops/panel"
 import { cn } from "@/lib/utils"
-import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardAction, CardHeader, CardTitle } from "@/components/ui/card"
 import { DotPattern } from "@/components/ui/dot-pattern"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
 import {
@@ -74,101 +74,107 @@ function InfrastructurePage() {
 
   return (
     <>
-      <div>
+      <div className="p-4">
         <h1 className="text-2xl font-semibold tracking-tight">Infrastructure</h1>
         <p className="text-sm text-muted-foreground">
           {items.length} Kubernetes clusters · {totalNodes} nodes · {items.reduce((n, c) => n + c.pods, 0)} pods
         </p>
       </div>
 
-      <Card className="overflow-hidden py-0">
-        <AspectRatio ratio={21 / 8} className="bg-muted/30">
-          <DotPattern width={12} height={12} className="fill-muted-foreground/25" />
-          {items.map((c) => (
-            <Tooltip key={c.id}>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    aria-label={c.name}
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={pins[c.id]}
-                  />
-                }
-              >
-                <span className={cn("absolute inset-0 animate-ping rounded-full opacity-60", healthDot[c.status])} />
-                <span className={cn("relative block size-3 rounded-full ring-2 ring-background", healthDot[c.status])} />
-              </TooltipTrigger>
-              <TooltipContent>
-                {c.name} · {c.region} · {healthLabel[c.status]}
-              </TooltipContent>
-            </Tooltip>
-          ))}
-          <div className="absolute bottom-3 left-3 flex gap-3 text-xs text-muted-foreground">
-            {(["healthy", "degraded", "down"] as const).map((h) => (
-              <span key={h} className="flex items-center gap-1.5">
-                <span className={cn("size-2 rounded-full", healthDot[h])} />
-                {healthLabel[h]}
-              </span>
+      <Card className={cn(panel, joined)}>
+        {/* A fixed 224px band: edge to edge, an aspect ratio would grow it taller than the clusters */}
+        <div className={cn(cell, "gap-0 pb-0")}>
+          <CardHeader className={head}>
+            <CardTitle>Regions</CardTitle>
+          </CardHeader>
+          <div className="relative h-56 bg-muted/30">
+            <DotPattern width={12} height={12} className="fill-muted-foreground/25" />
+            {items.map((c) => (
+              <Tooltip key={c.id}>
+                <TooltipTrigger
+                  render={
+                    <button
+                      type="button"
+                      aria-label={c.name}
+                      className="absolute -translate-x-1/2 -translate-y-1/2"
+                      style={pins[c.id]}
+                    />
+                  }
+                >
+                  <span className={cn("absolute inset-0 animate-ping rounded-full opacity-60", healthDot[c.status])} />
+                  <span className={cn("relative block size-3 rounded-full ring-2 ring-background", healthDot[c.status])} />
+                </TooltipTrigger>
+                <TooltipContent>
+                  {c.name} · {c.region} · {healthLabel[c.status]}
+                </TooltipContent>
+              </Tooltip>
             ))}
-          </div>
-        </AspectRatio>
-      </Card>
-
-      <div className="grid gap-4 xl:grid-cols-2">
-        {items.map((c) => (
-          <Card key={c.id}>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Server className="size-4 text-muted-foreground" />
-                {c.name}
-              </CardTitle>
-              <CardDescription className="flex flex-wrap items-center gap-2">
-                <Cloud className="size-3.5" />
-                {c.provider} · {c.region} · Kubernetes {c.version} · {c.pods} pods
-              </CardDescription>
-              <CardAction>
-                <Badge variant="outline">
-                  <span className={cn("size-1.5 rounded-full", healthDot[c.status])} />
-                  {healthLabel[c.status]}
-                </Badge>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="grid gap-3">
-              {c.pools.map((p) => (
-                <div key={p.name} className="grid gap-3 rounded-lg border p-3">
-                  <div className="flex items-center gap-2">
-                    <span className="font-medium">{p.name}</span>
-                    <code className="text-xs text-muted-foreground">{p.instance}</code>
-                    <span className="ml-auto text-sm tabular-nums">
-                      {p.nodes} <span className="text-muted-foreground">nodes</span>
-                    </span>
-                    <Button size="xs" variant="outline" onClick={() => openScale(c, p)}>
-                      Scale
-                    </Button>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <Progress value={p.cpu} className="gap-1.5">
-                      <ProgressLabel className="flex items-center gap-1 text-xs">
-                        <Cpu className="size-3" />
-                        CPU
-                      </ProgressLabel>
-                      <ProgressValue className="text-xs" />
-                    </Progress>
-                    <Progress value={p.memory} className="gap-1.5">
-                      <ProgressLabel className="flex items-center gap-1 text-xs">
-                        <MemoryStick className="size-3" />
-                        Memory
-                      </ProgressLabel>
-                      <ProgressValue className="text-xs" />
-                    </Progress>
-                  </div>
-                </div>
+            <div className="absolute bottom-3 left-3 flex gap-3 text-xs text-muted-foreground">
+              {(["healthy", "degraded", "down"] as const).map((h) => (
+                <span key={h} className="flex items-center gap-1.5">
+                  <span className={cn("size-2 rounded-full", healthDot[h])} />
+                  {healthLabel[h]}
+                </span>
               ))}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            </div>
+          </div>
+        </div>
+
+        <div className={cn("grid min-w-0 flex-1 xl:grid-cols-2", joined)}>
+          {items.map((c) => (
+            // The pools are rows ruled off from each other, flush with the cell
+            <div key={c.id} className={cn(cell, "gap-0 pb-0")}>
+              <CardHeader className={head}>
+                <CardTitle className="flex min-w-0 items-center gap-2">
+                  <Server className="size-4 shrink-0 text-muted-foreground" />
+                  {c.name}
+                  <span className="truncate text-xs font-normal text-muted-foreground">
+                    {c.provider} · {c.region} · Kubernetes {c.version} · {c.pods} pods
+                  </span>
+                </CardTitle>
+                <CardAction className="row-span-1 self-center">
+                  <Badge variant="outline">
+                    <span className={cn("size-1.5 rounded-full", healthDot[c.status])} />
+                    {healthLabel[c.status]}
+                  </Badge>
+                </CardAction>
+              </CardHeader>
+              <div className="divide-y">
+                {c.pools.map((p) => (
+                  <div key={p.name} className="grid gap-3 px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium">{p.name}</span>
+                      <code className="text-xs text-muted-foreground">{p.instance}</code>
+                      <span className="ml-auto text-sm tabular-nums">
+                        {p.nodes} <span className="text-muted-foreground">nodes</span>
+                      </span>
+                      <Button size="xs" variant="outline" onClick={() => openScale(c, p)}>
+                        Scale
+                      </Button>
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Progress value={p.cpu} className="gap-1.5">
+                        <ProgressLabel className="flex items-center gap-1 text-xs">
+                          <Cpu className="size-3" />
+                          CPU
+                        </ProgressLabel>
+                        <ProgressValue className="text-xs" />
+                      </Progress>
+                      <Progress value={p.memory} className="gap-1.5">
+                        <ProgressLabel className="flex items-center gap-1 text-xs">
+                          <MemoryStick className="size-3" />
+                          Memory
+                        </ProgressLabel>
+                        <ProgressValue className="text-xs" />
+                      </Progress>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Card>
 
       <Sheet open={!!target} onOpenChange={(o) => !o && setTarget(null)}>
         <SheetContent>

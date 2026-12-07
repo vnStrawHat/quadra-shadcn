@@ -6,10 +6,11 @@ import { toast as sonner } from "sonner"
 import type { ConfettiRef } from "@/components/ui/confetti"
 import type { Deployment, Stage, StageStatus } from "@/examples/devops/data"
 import { deployments as seed, pipelineLog, services, sonnerId } from "@/examples/devops/data"
+import { cell, head, joined, panel } from "@/examples/devops/panel"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { CodeBlock } from "@/components/ui/code-block"
 import { Confetti } from "@/components/ui/confetti"
 import {
@@ -208,10 +209,10 @@ function DeploymentsPage() {
         className="pointer-events-none fixed inset-0 z-100 size-full"
       />
 
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-col gap-4 p-4 md:flex-row md:items-start md:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Deployments</h1>
-          <p className="text-sm text-muted-foreground">Pipelines across all services. Click a row for its stages and build log.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Pipelines across all services. Click a row for its stages and build log.</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger render={<Button />}>
@@ -282,41 +283,41 @@ function DeploymentsPage() {
         </Dialog>
       </div>
 
-      <section className="grid gap-4">
-        <h2 className="text-sm font-medium text-muted-foreground">In progress ({active.length})</h2>
+      {/* One cell per rollout in progress, then the recent ones in a table */}
+      <Card className={cn(panel, joined)}>
         {active.map((d) => (
-          <Card key={d.id}>
-            <CardHeader>
-              <CardTitle className="flex flex-wrap items-center gap-2">
+          <div key={d.id} className={cell}>
+            <CardHeader className={head}>
+              <CardTitle className="flex min-w-0 items-center gap-2">
                 {d.status === "running" && <Spinner />}
                 {d.service}
                 <code className="text-xs font-normal text-muted-foreground">{d.version}</code>
                 <Badge className={statusBadge[d.status]}>{d.status}</Badge>
                 <Badge variant="outline">{d.strategy}</Badge>
               </CardTitle>
-              <CardDescription>
-                {d.message} · {d.author} · started {d.started}
-              </CardDescription>
-              <CardAction>
-                {d.status === "running" && (
+              {d.status === "running" && (
+                <CardAction className="row-span-1 self-center">
                   <Button size="sm" variant="destructive" onClick={() => abort(d)}>
                     Abort
                   </Button>
-                )}
-              </CardAction>
+                </CardAction>
+              )}
             </CardHeader>
             <CardContent className="grid gap-3">
+              <p className="text-xs text-muted-foreground">
+                {d.message} · {d.author} · started {d.started}
+              </p>
               <Stages stages={d.stages} />
               <Progress value={d.progress} />
             </CardContent>
-          </Card>
+          </div>
         ))}
-      </section>
 
-      <section className="grid gap-4">
-        <h2 className="text-sm font-medium text-muted-foreground">Recent</h2>
-        <Card className="py-0">
-          <Table>
+        <div className={cn(cell, "flex-1 gap-0")}>
+          <CardHeader className={head}>
+            <CardTitle>Recent</CardTitle>
+          </CardHeader>
+          <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0">
             <TableHeader>
               <TableRow>
                 <TableHead className="pl-4">Service</TableHead>
@@ -331,8 +332,8 @@ function DeploymentsPage() {
               {done.map((d) => (
                 <TableRow key={d.id} className="cursor-pointer" onClick={() => setSelectedId(d.id)}>
                   <TableCell className="pl-4">
-                    <div className="font-medium">{d.service}</div>
-                    <code className="text-xs text-muted-foreground">{d.version}</code>
+                    <span className="font-medium">{d.service}</span>
+                    <code className="ml-2 text-xs text-muted-foreground">{d.version}</code>
                   </TableCell>
                   <TableCell className="max-w-72 truncate">
                     <GitCommitHorizontal className="mr-1 inline size-3.5 text-muted-foreground" />
@@ -350,8 +351,8 @@ function DeploymentsPage() {
               ))}
             </TableBody>
           </Table>
-        </Card>
-      </section>
+        </div>
+      </Card>
 
       <Drawer open={!!selected} onOpenChange={(o) => !o && setSelectedId(null)}>
         <DrawerContent>

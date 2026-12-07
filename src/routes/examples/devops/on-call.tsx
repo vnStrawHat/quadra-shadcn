@@ -4,11 +4,12 @@ import { ArrowLeftRight, BellRing, Clock } from "lucide-react"
 import { toast } from "sonner"
 
 import { people, platformSchedule, rotations, sonnerId, week } from "@/examples/devops/data"
+import { cell, head, joined, panel } from "@/examples/devops/panel"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -31,74 +32,78 @@ function OnCallPage() {
 
   return (
     <>
-      <div>
+      <div className="p-4">
         <h1 className="text-2xl font-semibold tracking-tight">On-call</h1>
-        <p className="text-sm text-muted-foreground">Who gets paged, and who is next.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Who gets paged, and who is next.</p>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2">
-        {rotations.map((r) => {
-          const primary = people[r.primary]
-          const secondary = people[r.secondary]
-          return (
-            <Item key={r.team} variant="outline">
-              <ItemMedia>
-                <AvatarGroup>
-                  <Avatar>
-                    <AvatarFallback>{primary.initials}</AvatarFallback>
-                  </Avatar>
-                  <Avatar>
-                    <AvatarFallback>{secondary.initials}</AvatarFallback>
-                  </Avatar>
-                </AvatarGroup>
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>
-                  {r.team}
-                  <Badge variant="secondary" className="font-normal">
-                    until {r.until}
-                  </Badge>
-                </ItemTitle>
-                <ItemDescription>
-                  {primary.name} primary · {secondary.name} secondary · escalates after {r.escalation}
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    toast.warning(`Paged ${primary.name}`, {
-                      toasterId: sonnerId,
-                      description: `${r.team} on-call · escalates to ${secondary.name} in ${r.escalation}`,
-                      action: { label: "Cancel page", onClick: () => toast(`Page to ${primary.name} cancelled`, { toasterId: sonnerId }) },
-                    })
-                  }
-                >
-                  <BellRing />
-                  Page
-                </Button>
-              </ItemActions>
-            </Item>
-          )
-        })}
-      </div>
+      <Card className={cn(panel, joined)}>
+        {/* One row per rotation, ruled like the cells */}
+        <div className={cn("grid md:grid-cols-2", joined)}>
+          {rotations.map((r) => {
+            const primary = people[r.primary]
+            const secondary = people[r.secondary]
+            return (
+              <Item key={r.team} className="rounded-none bg-sidebar px-4">
+                <ItemMedia>
+                  <AvatarGroup>
+                    <Avatar>
+                      <AvatarFallback>{primary.initials}</AvatarFallback>
+                    </Avatar>
+                    <Avatar>
+                      <AvatarFallback>{secondary.initials}</AvatarFallback>
+                    </Avatar>
+                  </AvatarGroup>
+                </ItemMedia>
+                <ItemContent>
+                  <ItemTitle>
+                    {r.team}
+                    <Badge variant="secondary" className="font-normal">
+                      until {r.until}
+                    </Badge>
+                  </ItemTitle>
+                  <ItemDescription>
+                    {primary.name} primary · {secondary.name} secondary · escalates after {r.escalation}
+                  </ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      toast.warning(`Paged ${primary.name}`, {
+                        toasterId: sonnerId,
+                        description: `${r.team} on-call · escalates to ${secondary.name} in ${r.escalation}`,
+                        action: { label: "Cancel page", onClick: () => toast(`Page to ${primary.name} cancelled`, { toasterId: sonnerId }) },
+                      })
+                    }
+                  >
+                    <BellRing />
+                    Page
+                  </Button>
+                </ItemActions>
+              </Item>
+            )
+          })}
+        </div>
 
-      <Card className="min-w-0">
-        <CardHeader className="flex flex-wrap items-center justify-between gap-2">
-          <div className="grid gap-1">
+        <div className={cn(cell, "flex-1")}>
+          <CardHeader className={head}>
             <CardTitle>Platform schedule</CardTitle>
-            <CardDescription className="flex items-center gap-1">
+            <CardAction className="row-span-1 self-center">
+              <ToggleGroup variant="outline" size="sm" spacing={0} value={weekIndex} onValueChange={(v) => v.length && setWeekIndex(v)}>
+                <ToggleGroupItem value="0">This week</ToggleGroupItem>
+                <ToggleGroupItem value="1">Next week</ToggleGroupItem>
+              </ToggleGroup>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            <p className="flex items-center gap-1 text-muted-foreground">
               <Clock className="size-3.5" /> Handoff at 09:00 Europe/London. Click a day to take the shift, or hand yours to Leo.
-            </CardDescription>
-          </div>
-          <ToggleGroup variant="outline" size="sm" spacing={0} value={weekIndex} onValueChange={(v) => v.length && setWeekIndex(v)}>
-            <ToggleGroupItem value="0">This week</ToggleGroupItem>
-            <ToggleGroupItem value="1">Next week</ToggleGroupItem>
-          </ToggleGroup>
-        </CardHeader>
-        <CardContent>
-          <Table>
+            </p>
+          </CardContent>
+          {/* A 32px header; the day buttons keep their height. Outer columns at the cell's padding */}
+          <Table className="[&_th]:h-8 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4">
             <TableHeader>
               <TableRow>
                 {week.map((d) => (
@@ -131,7 +136,7 @@ function OnCallPage() {
               </TableRow>
             </TableBody>
           </Table>
-        </CardContent>
+        </div>
       </Card>
     </>
   )

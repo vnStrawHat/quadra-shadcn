@@ -186,9 +186,13 @@ function DevopsLayout() {
   const { resolvedTheme, setTheme } = useTheme()
   const [env, setEnv] = useState<Env>("production")
   const current = [...allItems].reverse().find((item) => isActive(pathname, item.to))
+  // A page below its menu item, such as a service: the rest of the path, after a slash
+  const detail = current && current.to !== overview.to ? pathname.replace(/\/$/, "").slice(current.to.length + 1) : ""
 
   return (
-    <SidebarProvider style={{ "--sidebar-width-icon": "3rem" } as CSSProperties}>
+    // Sidebar Bordered's dark sidebar colour, set here rather than on the Sidebar so the
+    // cell headers on the pages, which read --sidebar too, stay the same colour
+    <SidebarProvider className="dark:[--sidebar:#0f0f10]" style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" } as CSSProperties}>
       {/* Set off from the page by its border; collapses to a rail of icons */}
       <Sidebar collapsible="icon">
         {/* 48px open or on the rail, so its separator meets the page header's line */}
@@ -207,12 +211,12 @@ function DevopsLayout() {
         <SidebarContent>
           {/* Open: sections that fold away, their pages on a line from the section icon */}
           <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-            <SidebarMenu className="gap-1">
+            <SidebarMenu className="gap-0.5">
               <SidebarMenuItem>
                 <SidebarMenuButton
                   isActive={isActive(pathname, overview.to)}
                   render={<Link to={overview.to} />}
-                  className="h-9 gap-2.5 rounded-lg px-2.5 font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:text-primary"
+                  className="h-8 gap-2 rounded-lg px-2 font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:text-primary"
                 >
                   <overview.icon />
                   <span>{overview.title}</span>
@@ -222,7 +226,7 @@ function DevopsLayout() {
                 <Collapsible key={section.label} defaultOpen render={<SidebarMenuItem />}>
                   <CollapsibleTrigger
                     render={
-                      <SidebarMenuButton className="h-9 gap-2.5 rounded-lg px-2.5 font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-panel-open:text-foreground" />
+                      <SidebarMenuButton className="h-8 gap-2 rounded-lg px-2 font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-panel-open:text-foreground" />
                     }
                   >
                     <section.icon />
@@ -230,13 +234,13 @@ function DevopsLayout() {
                     <ChevronRight className="ml-auto size-3.5! transition-transform duration-200 group-data-panel-open/menu-button:rotate-90" />
                   </CollapsibleTrigger>
                   <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0">
-                    <SidebarMenuSub className="mx-0 ml-[16.5px] gap-0.5 border-border py-0 pr-0 pb-1 pl-2">
+                    <SidebarMenuSub className="mx-0 ml-[14.5px] gap-0 border-border py-0 pr-0 pb-0.5 pl-2">
                       {section.items.map((item) => (
                         <SidebarMenuSubItem key={item.to}>
                           <SidebarMenuSubButton
                             isActive={isActive(pathname, item.to)}
                             render={<Link to={item.to} />}
-                            className="h-8 gap-2.5 px-2.5 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:font-medium data-active:text-primary [&>svg]:size-3.5 [&>svg]:text-current"
+                            className="h-7 gap-2 px-2 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:font-medium data-active:text-primary [&>svg]:size-3.5 [&>svg]:text-current"
                           >
                             <item.icon />
                             <span className="flex-1">{item.title}</span>
@@ -296,7 +300,8 @@ function DevopsLayout() {
         </SidebarFooter>
       </Sidebar>
 
-      <SidebarInset className="min-w-0">
+      {/* Sidebar Bordered's dark page colour, as a variable so the sticky header follows */}
+      <SidebarInset className="min-w-0 dark:[--background:#0a0a0a]">
         {/* As tall as the sidebar's header */}
         <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur">
           <SidebarTrigger className="-ml-1 md:hidden" />
@@ -305,7 +310,10 @@ function DevopsLayout() {
           <Breadcrumb className="hidden sm:block">
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink render={<Link to="/examples/devops" />} className="flex items-center gap-2">
+                <BreadcrumbLink
+                  render={<Link to="/examples/devops" activeOptions={{ exact: true }} />}
+                  className="flex items-center gap-2"
+                >
                   <House className="size-4" />
                   Nimbus Ops
                 </BreadcrumbLink>
@@ -314,7 +322,19 @@ function DevopsLayout() {
                 <>
                   <BreadcrumbSeparator> / </BreadcrumbSeparator>
                   <BreadcrumbItem>
-                    <BreadcrumbPage>{current.title}</BreadcrumbPage>
+                    {detail ? (
+                      <BreadcrumbLink render={<Link to={current.to} activeOptions={{ exact: true }} />}>{current.title}</BreadcrumbLink>
+                    ) : (
+                      <BreadcrumbPage>{current.title}</BreadcrumbPage>
+                    )}
+                  </BreadcrumbItem>
+                </>
+              )}
+              {detail && (
+                <>
+                  <BreadcrumbSeparator> / </BreadcrumbSeparator>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{detail}</BreadcrumbPage>
                   </BreadcrumbItem>
                 </>
               )}
@@ -418,8 +438,8 @@ function DevopsLayout() {
           </Marquee>
         </div>
 
-        {/* Overview runs edge to edge; the other pages sit in a padded column */}
-        <div className={cn("flex min-w-0 flex-1 flex-col", !isActive(pathname, overview.to) && "gap-6 p-4 md:p-6")}>
+        {/* Every page runs edge to edge: a padded title, then one card split into cells */}
+        <div className="flex min-w-0 flex-1 flex-col">
           <Outlet />
         </div>
       </SidebarInset>

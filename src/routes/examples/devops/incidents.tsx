@@ -5,12 +5,12 @@ import { toast } from "sonner"
 
 import type { Incident, IncidentStatus, TimelineEntry } from "@/examples/devops/data"
 import { incidents as seed, people, severityClass, sonnerId } from "@/examples/devops/data"
+import { cell, head, joined, panel } from "@/examples/devops/panel"
 import { cn } from "@/lib/utils"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DotPattern } from "@/components/ui/dot-pattern"
 import {
   Drawer,
@@ -99,216 +99,229 @@ function IncidentsPage() {
 
   return (
     <>
-      <div>
+      <div className="p-4">
         <h1 className="text-2xl font-semibold tracking-tight">Incidents</h1>
-        <p className="text-sm text-muted-foreground">Declare, coordinate and review. Updates are mirrored to Slack.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Declare, coordinate and review. Updates are mirrored to Slack.</p>
       </div>
 
-      <div className="grid min-w-0 gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <div className="flex flex-col gap-3">
-          <Tabs
-            value={view}
-            onValueChange={(v) => {
-              setView(v as "active" | "resolved")
-              setSelectedId(null)
-            }}
-          >
-            <TabsList className="w-full">
-              <TabsTrigger value="active">Active</TabsTrigger>
-              <TabsTrigger value="resolved">Resolved</TabsTrigger>
-            </TabsList>
-          </Tabs>
-          {visible.map((i) => (
-            <button
-              key={i.id}
-              type="button"
-              onClick={() => setSelectedId(i.id)}
-              className={cn(
-                "flex flex-col gap-1.5 rounded-xl border p-3 text-left text-sm transition-colors hover:bg-muted/50",
-                i.id === selectedId && "border-primary/40 bg-muted/60",
-              )}
+      {/* Master/detail: the list and the selected incident as two cells filling the panel */}
+      <Card className={cn(panel, joined)}>
+        <div className={cn("grid min-w-0 flex-1 lg:grid-cols-[22rem_minmax(0,1fr)]", joined)}>
+          <div className="flex min-w-0 flex-col bg-sidebar">
+            <Tabs
+              value={view}
+              onValueChange={(v) => {
+                setView(v as "active" | "resolved")
+                setSelectedId(null)
+              }}
+              className="gap-0"
             >
-              <div className="flex items-center gap-2">
-                <Badge className={severityClass[i.severity]}>{i.severity}</Badge>
-                <span className="font-mono text-xs text-muted-foreground">{i.id}</span>
-                <span className="ml-auto text-xs text-muted-foreground">{i.duration}</span>
-              </div>
-              <span className="font-medium">{i.title}</span>
-              <span className="text-xs text-muted-foreground capitalize">
-                {i.status} · {i.service}
-              </span>
-            </button>
-          ))}
-        </div>
+              <TabsList variant="line" className="w-full justify-start rounded-none border-b bg-card px-2">
+                <TabsTrigger value="active" className="flex-none">Active</TabsTrigger>
+                <TabsTrigger value="resolved" className="flex-none">Resolved</TabsTrigger>
+              </TabsList>
+            </Tabs>
+            {visible.map((i) => (
+              <button
+                key={i.id}
+                type="button"
+                onClick={() => setSelectedId(i.id)}
+                className={cn(
+                  "flex flex-col gap-1.5 border-b px-4 py-3 text-left text-sm transition-colors hover:bg-muted/50",
+                  i.id === selectedId && "bg-muted/60",
+                )}
+              >
+                <div className="flex items-center gap-2">
+                  <Badge className={severityClass[i.severity]}>{i.severity}</Badge>
+                  <span className="font-mono text-xs text-muted-foreground">{i.id}</span>
+                  <span className="ml-auto text-xs text-muted-foreground">{i.duration}</span>
+                </div>
+                <span className="font-medium">{i.title}</span>
+                <span className="text-xs text-muted-foreground capitalize">
+                  {i.status} · {i.service}
+                </span>
+              </button>
+            ))}
+          </div>
 
-        {!selected ? (
-          <Card className="relative min-h-80 overflow-hidden">
-            <DotPattern className="[mask-image:radial-gradient(260px_circle_at_center,white,transparent)] fill-muted-foreground/30" />
-            <Empty className="relative">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <MousePointerClick />
-                </EmptyMedia>
-                <EmptyTitle>Select an incident</EmptyTitle>
-                <EmptyDescription>Its timeline, impact and postmortem appear here.</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          </Card>
-        ) : (
-          <Card className="min-w-0">
-            <CardHeader>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge className={severityClass[selected.severity]}>{selected.severity}</Badge>
-                <span className="font-mono text-xs text-muted-foreground">{selected.id}</span>
-                <span className="text-xs text-muted-foreground">started {selected.started}</span>
-              </div>
-              <CardTitle className="text-lg">{selected.title}</CardTitle>
-              <CardDescription className="flex flex-wrap items-center gap-2">
-                Commander
-                <HoverCard>
-                  <HoverCardTrigger
-                    render={<span className="inline-flex cursor-default items-center gap-1.5 font-medium text-foreground" />}
-                  >
-                    <Avatar className="size-5">
-                      <AvatarFallback className="text-[10px]">{commander?.initials}</AvatarFallback>
-                    </Avatar>
-                    {selected.commander}
-                  </HoverCardTrigger>
-                  <HoverCardContent className="w-64">
-                    <div className="flex gap-3">
-                      <Avatar>
-                        <AvatarFallback>{commander?.initials}</AvatarFallback>
+          {!selected ? (
+            <div className="relative flex min-h-80 flex-col overflow-hidden bg-sidebar">
+              <DotPattern className="[mask-image:radial-gradient(260px_circle_at_center,white,transparent)] fill-muted-foreground/30" />
+              <Empty className="relative">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <MousePointerClick />
+                  </EmptyMedia>
+                  <EmptyTitle>Select an incident</EmptyTitle>
+                  <EmptyDescription>Its timeline, impact and postmortem appear here.</EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+            </div>
+          ) : (
+            <div className={cn("flex min-w-0 flex-col", joined)}>
+              <div className={cell}>
+                <CardHeader className={head}>
+                  <CardTitle className="flex min-w-0 items-center gap-2">
+                    <Badge className={severityClass[selected.severity]}>{selected.severity}</Badge>
+                    <span className="truncate">{selected.title}</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  <span className="font-mono text-xs">{selected.id}</span>
+                  <span className="text-xs">started {selected.started}</span>
+                  <span>·</span>
+                  Commander
+                  <HoverCard>
+                    <HoverCardTrigger
+                      render={<span className="inline-flex cursor-default items-center gap-1.5 font-medium text-foreground" />}
+                    >
+                      <Avatar className="size-5">
+                        <AvatarFallback className="text-[10px]">{commander?.initials}</AvatarFallback>
                       </Avatar>
-                      <div className="grid gap-0.5 text-sm">
-                        <span className="font-medium">{selected.commander}</span>
-                        <span className="text-xs text-muted-foreground">
-                          {commander?.role} · {commander?.handle}
-                        </span>
-                        <span className="text-xs text-muted-foreground">{commander?.timezone}</span>
+                      {selected.commander}
+                    </HoverCardTrigger>
+                    <HoverCardContent className="w-64">
+                      <div className="flex gap-3">
+                        <Avatar>
+                          <AvatarFallback>{commander?.initials}</AvatarFallback>
+                        </Avatar>
+                        <div className="grid gap-0.5 text-sm">
+                          <span className="font-medium">{selected.commander}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {commander?.role} · {commander?.handle}
+                          </span>
+                          <span className="text-xs text-muted-foreground">{commander?.timezone}</span>
+                        </div>
                       </div>
-                    </div>
-                  </HoverCardContent>
-                </HoverCard>
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <Select items={statuses} value={selected.status} onValueChange={(v) => v && setStatus(selected, v)}>
-                  <SelectTrigger size="sm" className="w-40" aria-label="Status">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {statuses.map((s) => (
-                        <SelectItem key={s.value} value={s.value}>
-                          {s.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                    </HoverCardContent>
+                  </HoverCard>
+                  {/* Status and postmortem, kept out of the one-line header */}
+                  <div className="ml-auto flex items-center gap-2 text-foreground">
+                    <Select items={statuses} value={selected.status} onValueChange={(v) => v && setStatus(selected, v)}>
+                      <SelectTrigger size="sm" className="w-36" aria-label="Status">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {statuses.map((s) => (
+                            <SelectItem key={s.value} value={s.value}>
+                              {s.label}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
 
-                <Drawer open={postmortemOpen} onOpenChange={setPostmortemOpen}>
-                  <DrawerTrigger render={<Button size="sm" variant="outline" disabled={selected.status !== "resolved"} />}>
-                    <FileText />
-                    {postmortems.has(selected.id) ? "Edit postmortem" : "Write postmortem"}
-                  </DrawerTrigger>
-                  <DrawerContent>
-                    <div className="mx-auto flex w-full max-w-2xl flex-col overflow-y-auto pb-6">
-                      <DrawerHeader>
-                        <DrawerTitle>Postmortem · {selected.id}</DrawerTitle>
-                        <DrawerDescription>Blameless review. Five short questions; press a letter key to pick a choice.</DrawerDescription>
-                      </DrawerHeader>
-                      <div className="px-4">
-                        <Questionnaire
-                          defaultItem="detection"
-                          shortcuts="letters"
-                          onSubmit={(e) => {
-                            e.preventDefault()
-                            const data = new FormData(e.currentTarget)
-                            setPostmortems((prev) => new Set(prev).add(selected.id))
-                            setPostmortemOpen(false)
-                            toast.success(`Postmortem for ${selected.id} saved`, {
-                              toasterId: sonnerId,
-                              description: `Root cause: ${String(data.get("cause") ?? "unknown")}`,
-                            })
-                          }}
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-muted-foreground">{selected.service}</span>
-                            <QuestionnaireProgress />
+                    <Drawer open={postmortemOpen} onOpenChange={setPostmortemOpen}>
+                      <DrawerTrigger render={<Button size="sm" variant="outline" disabled={selected.status !== "resolved"} />}>
+                        <FileText />
+                        {postmortems.has(selected.id) ? "Edit postmortem" : "Write postmortem"}
+                      </DrawerTrigger>
+                      <DrawerContent>
+                        <div className="mx-auto flex w-full max-w-2xl flex-col overflow-y-auto pb-6">
+                          <DrawerHeader>
+                            <DrawerTitle>Postmortem · {selected.id}</DrawerTitle>
+                            <DrawerDescription>Blameless review. Five short questions; press a letter key to pick a choice.</DrawerDescription>
+                          </DrawerHeader>
+                          <div className="px-4">
+                            <Questionnaire
+                              defaultItem="detection"
+                              shortcuts="letters"
+                              onSubmit={(e) => {
+                                e.preventDefault()
+                                const data = new FormData(e.currentTarget)
+                                setPostmortems((prev) => new Set(prev).add(selected.id))
+                                setPostmortemOpen(false)
+                                toast.success(`Postmortem for ${selected.id} saved`, {
+                                  toasterId: sonnerId,
+                                  description: `Root cause: ${String(data.get("cause") ?? "unknown")}`,
+                                })
+                              }}
+                            >
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-medium text-muted-foreground">{selected.service}</span>
+                                <QuestionnaireProgress />
+                              </div>
+                              <Separator />
+                              <QuestionnaireItem name="detection" required>
+                                <QuestionnaireTitle>How was the incident detected?</QuestionnaireTitle>
+                                <QuestionnaireChoices className="sm:grid-cols-2">
+                                  <QuestionnaireChoice value="alert">Automated alert</QuestionnaireChoice>
+                                  <QuestionnaireChoice value="synthetic">Synthetic check</QuestionnaireChoice>
+                                  <QuestionnaireChoice value="customer">Customer report</QuestionnaireChoice>
+                                  <QuestionnaireChoice value="engineer">An engineer noticed</QuestionnaireChoice>
+                                </QuestionnaireChoices>
+                                <QuestionnaireError />
+                              </QuestionnaireItem>
+                              <QuestionnaireItem name="cause" required>
+                                <QuestionnaireTitle>What category was the root cause?</QuestionnaireTitle>
+                                <QuestionnaireChoices>
+                                  <QuestionnaireChoice value="change">
+                                    Deploy or config change
+                                    <QuestionnaireChoiceDescription>A release, flag flip or manifest edit.</QuestionnaireChoiceDescription>
+                                  </QuestionnaireChoice>
+                                  <QuestionnaireChoice value="capacity">
+                                    Capacity
+                                    <QuestionnaireChoiceDescription>Load beyond what we provisioned.</QuestionnaireChoiceDescription>
+                                  </QuestionnaireChoice>
+                                  <QuestionnaireChoice value="dependency">
+                                    Dependency failure
+                                    <QuestionnaireChoiceDescription>A vendor or another internal service.</QuestionnaireChoiceDescription>
+                                  </QuestionnaireChoice>
+                                  <QuestionnaireChoice value="unknown">Still unknown</QuestionnaireChoice>
+                                </QuestionnaireChoices>
+                                <QuestionnaireError />
+                              </QuestionnaireItem>
+                              <QuestionnaireItem name="mitigation" multiple>
+                                <QuestionnaireTitle>Which mitigations helped?</QuestionnaireTitle>
+                                <QuestionnaireDescription>Pick all that apply.</QuestionnaireDescription>
+                                <QuestionnaireChoices className="sm:grid-cols-2">
+                                  <QuestionnaireChoice value="rollback">Rollback</QuestionnaireChoice>
+                                  <QuestionnaireChoice value="scale">Scale out</QuestionnaireChoice>
+                                  <QuestionnaireChoice value="flag">Feature flag off</QuestionnaireChoice>
+                                  <QuestionnaireChoice value="failover">Region failover</QuestionnaireChoice>
+                                </QuestionnaireChoices>
+                              </QuestionnaireItem>
+                              <QuestionnaireItem name="minutes" required>
+                                <QuestionnaireTitle>For how many minutes were customers affected?</QuestionnaireTitle>
+                                <QuestionnaireInput type="number" min={0} placeholder="e.g. 12" />
+                                <QuestionnaireError />
+                              </QuestionnaireItem>
+                              <QuestionnaireItem name="owner">
+                                <QuestionnaireTitle>Who owns the follow-up actions?</QuestionnaireTitle>
+                                <QuestionnaireInput placeholder="@handle" defaultValue={people.priya.handle} />
+                              </QuestionnaireItem>
+                              <QuestionnaireActions>
+                                <QuestionnairePrevious size="sm" />
+                                <QuestionnaireSkip size="sm" variant="ghost" />
+                                <QuestionnaireNext size="sm" />
+                                <QuestionnaireSubmit size="sm">Save postmortem</QuestionnaireSubmit>
+                              </QuestionnaireActions>
+                            </Questionnaire>
                           </div>
-                          <Separator />
-                          <QuestionnaireItem name="detection" required>
-                            <QuestionnaireTitle>How was the incident detected?</QuestionnaireTitle>
-                            <QuestionnaireChoices className="sm:grid-cols-2">
-                              <QuestionnaireChoice value="alert">Automated alert</QuestionnaireChoice>
-                              <QuestionnaireChoice value="synthetic">Synthetic check</QuestionnaireChoice>
-                              <QuestionnaireChoice value="customer">Customer report</QuestionnaireChoice>
-                              <QuestionnaireChoice value="engineer">An engineer noticed</QuestionnaireChoice>
-                            </QuestionnaireChoices>
-                            <QuestionnaireError />
-                          </QuestionnaireItem>
-                          <QuestionnaireItem name="cause" required>
-                            <QuestionnaireTitle>What category was the root cause?</QuestionnaireTitle>
-                            <QuestionnaireChoices>
-                              <QuestionnaireChoice value="change">
-                                Deploy or config change
-                                <QuestionnaireChoiceDescription>A release, flag flip or manifest edit.</QuestionnaireChoiceDescription>
-                              </QuestionnaireChoice>
-                              <QuestionnaireChoice value="capacity">
-                                Capacity
-                                <QuestionnaireChoiceDescription>Load beyond what we provisioned.</QuestionnaireChoiceDescription>
-                              </QuestionnaireChoice>
-                              <QuestionnaireChoice value="dependency">
-                                Dependency failure
-                                <QuestionnaireChoiceDescription>A vendor or another internal service.</QuestionnaireChoiceDescription>
-                              </QuestionnaireChoice>
-                              <QuestionnaireChoice value="unknown">Still unknown</QuestionnaireChoice>
-                            </QuestionnaireChoices>
-                            <QuestionnaireError />
-                          </QuestionnaireItem>
-                          <QuestionnaireItem name="mitigation" multiple>
-                            <QuestionnaireTitle>Which mitigations helped?</QuestionnaireTitle>
-                            <QuestionnaireDescription>Pick all that apply.</QuestionnaireDescription>
-                            <QuestionnaireChoices className="sm:grid-cols-2">
-                              <QuestionnaireChoice value="rollback">Rollback</QuestionnaireChoice>
-                              <QuestionnaireChoice value="scale">Scale out</QuestionnaireChoice>
-                              <QuestionnaireChoice value="flag">Feature flag off</QuestionnaireChoice>
-                              <QuestionnaireChoice value="failover">Region failover</QuestionnaireChoice>
-                            </QuestionnaireChoices>
-                          </QuestionnaireItem>
-                          <QuestionnaireItem name="minutes" required>
-                            <QuestionnaireTitle>For how many minutes were customers affected?</QuestionnaireTitle>
-                            <QuestionnaireInput type="number" min={0} placeholder="e.g. 12" />
-                            <QuestionnaireError />
-                          </QuestionnaireItem>
-                          <QuestionnaireItem name="owner">
-                            <QuestionnaireTitle>Who owns the follow-up actions?</QuestionnaireTitle>
-                            <QuestionnaireInput placeholder="@handle" defaultValue={people.priya.handle} />
-                          </QuestionnaireItem>
-                          <QuestionnaireActions>
-                            <QuestionnairePrevious size="sm" />
-                            <QuestionnaireSkip size="sm" variant="ghost" />
-                            <QuestionnaireNext size="sm" />
-                            <QuestionnaireSubmit size="sm">Save postmortem</QuestionnaireSubmit>
-                          </QuestionnaireActions>
-                        </Questionnaire>
-                      </div>
-                    </div>
-                  </DrawerContent>
-                </Drawer>
+                        </div>
+                      </DrawerContent>
+                    </Drawer>
+                  </div>
+                </CardContent>
               </div>
 
-              <Alert>
-                <BellRing />
-                <AlertTitle>Customer impact</AlertTitle>
-                <AlertDescription>{selected.impact}</AlertDescription>
-              </Alert>
+              <div className={cell}>
+                <CardHeader className={head}>
+                  <CardTitle className="flex items-center gap-2">
+                    <BellRing className="size-4 text-muted-foreground" />
+                    Customer impact
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">{selected.impact}</CardContent>
+              </div>
 
-              <div className="grid gap-2">
-                <h3 className="text-sm font-medium">Timeline</h3>
-                <ScrollArea className="h-72 rounded-lg border">
+              {/* The timeline scrolls; the update box follows it, ruled off */}
+              <div className={cn(cell, "flex-1 gap-0 pb-0")}>
+                <CardHeader className={head}>
+                  <CardTitle>Timeline</CardTitle>
+                </CardHeader>
+                <ScrollArea className="h-72">
                   <ol className="relative grid gap-4 p-4">
                     {selected.timeline.map((t, idx) => {
                       const Icon = kindIcon[t.kind]
@@ -335,25 +348,24 @@ function IncidentsPage() {
                     })}
                   </ol>
                 </ScrollArea>
-              </div>
-
-              <div className="grid gap-2">
-                <Textarea
-                  placeholder="Post an update for responders and stakeholders…"
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  className="min-h-20"
-                />
-                <div className="flex justify-end">
-                  <Button size="sm" disabled={!note.trim()} onClick={() => postUpdate(selected)}>
-                    Post update
-                  </Button>
+                <div className="grid gap-2 border-t p-4">
+                  <Textarea
+                    placeholder="Post an update for responders and stakeholders…"
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    className="min-h-20"
+                  />
+                  <div className="flex justify-end">
+                    <Button size="sm" disabled={!note.trim()} onClick={() => postUpdate(selected)}>
+                      Post update
+                    </Button>
+                  </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        )}
-      </div>
+            </div>
+          )}
+        </div>
+      </Card>
     </>
   )
 }

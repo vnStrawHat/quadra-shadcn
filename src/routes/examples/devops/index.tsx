@@ -4,6 +4,7 @@ import { Activity, Megaphone, Rocket, Siren, Timer, TrendingDown, TrendingUp, Tr
 
 import type { ChartConfig } from "@/components/ui/chart"
 import { deployments, healthDot, healthLabel, incidents, releases, services, traffic } from "@/examples/devops/data"
+import { Stat, cell, foot, head, joined, panel } from "@/examples/devops/panel"
 import { cn } from "@/lib/utils"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Badge } from "@/components/ui/badge"
@@ -34,15 +35,6 @@ const kpis = [
   { label: "Deploys today", value: String(deployments.length), delta: "1 running", up: true, good: true, icon: Rocket },
 ]
 
-// One edge-to-edge card split into cells: 1px gaps over the border colour draw the lines between them.
-// Opaque, so the nested grids' lines are no darker than the card's own.
-const joined = "gap-px bg-border"
-const cell = "flex min-w-0 flex-col gap-(--card-spacing) bg-card pb-(--card-spacing) has-data-[slot=card-footer]:pb-0"
-// Each cell's header: one 32px line on the page and sidebar background, ruled off from its content;
-// a footer, where there is one, as tall.
-const head = "h-8 content-center items-center border-b bg-sidebar py-0 [.border-b]:pb-0"
-const foot = "mt-auto h-8 py-0"
-
 const critical = services.filter((s) => s.tier === "critical")
 
 function Overview() {
@@ -70,25 +62,16 @@ function Overview() {
         </div>
       </div>
 
-      <Card className={cn("flex-1 gap-0 rounded-none border-t py-0 ring-0", joined)}>
+      <Card className={cn(panel, joined)}>
         <div className={cn("grid sm:grid-cols-2 lg:grid-cols-4", joined)}>
           {kpis.map((k) => (
-            <div key={k.label} className="flex flex-col gap-1 bg-card p-4">
-              <div className="flex items-start justify-between">
-                <h2 className="text-sm font-medium">{k.label}</h2>
-                <div className="rounded-full p-3 text-primary outline outline-border">
-                  <k.icon className="size-4" />
-                </div>
-              </div>
-              <p className="text-xl font-semibold tabular-nums">{k.value}</p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">Last 24 hours</span>
-                <Badge className={cn("text-muted-foreground", k.good ? "bg-teal-400/10" : "bg-orange-400/10")}>
-                  {k.delta}
-                  {k.up ? <TrendingUp /> : <TrendingDown />}
-                </Badge>
-              </div>
-            </div>
+            <Stat key={k.label} label={k.label} value={k.value} icon={k.icon}>
+              <span className="text-xs text-muted-foreground">Last 24 hours</span>
+              <Badge className={cn("text-muted-foreground", k.good ? "bg-teal-400/10" : "bg-orange-400/10")}>
+                {k.delta}
+                {k.up ? <TrendingUp /> : <TrendingDown />}
+              </Badge>
+            </Stat>
           ))}
         </div>
 

@@ -371,12 +371,13 @@ function ServicesPage() {
 
   return (
     <>
-      <div>
+      <div className="p-4">
         <h1 className="text-2xl font-semibold tracking-tight">Services</h1>
         <p className="text-sm text-muted-foreground">Right-click a row for quick actions.</p>
       </div>
 
-      <TableFrame>
+      {/* Edge to edge: ruled above and below only */}
+      <TableFrame className="rounded-none border-x-0">
         {/* 40px bars above and below 32px rows, every control in them 28px (sm) */}
         <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-2 py-1">
           {selectedIds.length > 0 && (
