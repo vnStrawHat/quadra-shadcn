@@ -606,7 +606,17 @@ function Specimen() {
         </Button>
       </Sample>
       <Sample parts={["sidebar"]} wide>
-        <Frame block="sidebar-floating" />
+        {/* The panel ui/sidebar draws in its floating variant */}
+        <div className="flex h-40 w-56 flex-col gap-1 rounded-(--sidebar-radius,var(--radius-lg)) bg-sidebar p-2 text-sidebar-foreground shadow-sm ring-1 ring-sidebar-border">
+          {["Inbox", "Projects", "Settings"].map((item, i) => (
+            <span
+              key={item}
+              className={cn("rounded-(--sidebar-item-radius,var(--radius-md)) p-2", i === 0 && "bg-sidebar-accent text-sidebar-accent-foreground")}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
       </Sample>
       <Sample parts={["sidebar-inset"]} wide>
         <Frame block="sidebar-inset" />
