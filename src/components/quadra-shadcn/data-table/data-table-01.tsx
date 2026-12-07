@@ -1,4 +1,5 @@
 import { useState } from "react"
+import type { KeyboardEventHandler, PointerEventHandler } from "react"
 import {
   flexRender,
   getCoreRowModel,
@@ -15,21 +16,33 @@ import {
   ChevronRight,
   Columns3,
   Copy,
+  GripVertical,
   MoreHorizontal,
   Search,
-  SquareCheck,
   UserX,
-  X,
 } from "lucide-react"
 import type {
   Column,
   ColumnDef,
+  ColumnOrderState,
+  Header,
   RowSelectionState,
   SortingState,
   VisibilityState,
 } from "@tanstack/react-table"
+import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core"
+import type { DragEndEvent } from "@dnd-kit/core"
+import {
+  SortableContext,
+  arrayMove,
+  horizontalListSortingStrategy,
+  sortableKeyboardCoordinates,
+  useSortable,
+} from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
 
 import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -74,8 +87,27 @@ const members: Array<Member> = Array.from({ length: 28 }, (_, i) => {
   }
 })
 
-const dot = { Active: "bg-teal-400", Invited: "bg-sky-400", Suspended: "bg-orange-400" }
+const status = {
+  Active: { dot: "bg-teal-400", text: "text-teal-600 dark:text-teal-400" },
+  Invited: { dot: "bg-sky-400", text: "text-sky-600 dark:text-sky-400" },
+  Suspended: { dot: "bg-orange-400", text: "text-orange-600 dark:text-orange-400" },
+}
 
+// Badge 06: a status badge whose dot pings.
+function StatusBadge({ value }: { value: Member["status"] }) {
+  const s = status[value]
+  return (
+    <Badge variant="outline" className={cn("gap-1.5", s.text)}>
+      <span className="relative flex size-2">
+        <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60", s.dot)} />
+        <span className={cn("relative inline-flex size-2 rounded-full", s.dot)} />
+      </span>
+      {value}
+    </Badge>
+  )
+}
+
+// The title at the cell's padding, the sort icon at its right edge.
 function SortHeader({ column, title }: { column: Column<Member>; title: string }) {
   const sorted = column.getIsSorted()
   const Icon = sorted === "asc" ? ArrowUp : sorted === "desc" ? ArrowDown : ArrowUpDown
@@ -83,7 +115,7 @@ function SortHeader({ column, title }: { column: Column<Member>; title: string }
     <Button
       variant="ghost"
       size="sm"
-      className="-ml-2.5 text-muted-foreground"
+      className="-mx-2 w-[calc(100%+1rem)] justify-between px-2 text-muted-foreground"
       onClick={column.getToggleSortingHandler()}
     >
       {title}
@@ -115,24 +147,19 @@ const columns: Array<ColumnDef<Member>> = [
   {
     accessorKey: "name",
     header: ({ column }) => <SortHeader column={column} title="Name" />,
-    cell: ({ row }) => (
-      <div className="flex flex-col">
-        <span className="font-medium">{row.original.name}</span>
-        <span className="text-xs text-muted-foreground">{row.original.email}</span>
-      </div>
-    ),
+    cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
     enableHiding: false,
+  },
+  {
+    accessorKey: "email",
+    header: "Email",
+    cell: ({ row }) => <span className="text-muted-foreground">{row.original.email}</span>,
   },
   { accessorKey: "role", header: ({ column }) => <SortHeader column={column} title="Role" /> },
   {
     accessorKey: "status",
     header: "Status",
-    cell: ({ row }) => (
-      <Badge variant="outline">
-        <span className={`size-1.5 rounded-full ${dot[row.original.status]}`} />
-        {row.original.status}
-      </Badge>
-    ),
+    cell: ({ row }) => <StatusBadge value={row.original.status} />,
   },
   {
     accessorKey: "seen",
@@ -149,7 +176,7 @@ const columns: Array<ColumnDef<Member>> = [
     cell: ({ row }) => (
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.original.name}`} />}
+          render={<Button variant="ghost" size="icon-xs" aria-label={`Actions for ${row.original.name}`} />}
         >
           <MoreHorizontal />
         </DropdownMenuTrigger>
@@ -170,27 +197,72 @@ const columns: Array<ColumnDef<Member>> = [
   },
 ]
 
-const label: Record<string, string> = { role: "Role", status: "Status", seen: "Last seen" }
+const label: Record<string, string> = { name: "Name", email: "Email", role: "Role", status: "Status", seen: "Last seen" }
 
-// Everything together: filter, sort, hide columns, select, act on a row, page.
-// The controls sit in a bar above the header, the pages in one below; columns
-// are ruled apart.
+// The ticks centred in their ruled column (ui/table drops only their right padding).
+const checkboxColumn = "w-10 px-0 [&_[role=checkbox]]:mx-auto"
+
+// The ticks and the row menu stay put. Every other column moves: drag its header
+// (a click still sorts), or Tab to its hidden grip and use Space, the arrows, Space.
+const pinned = new Set(["select", "actions"])
+const initialOrder: ColumnOrderState = ["select", "name", "email", "role", "status", "seen", "actions"]
+
+function MovableHead({ header }: { header: Header<Member, unknown> }) {
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
+    id: header.column.id,
+  })
+  return (
+    <TableHead
+      ref={setNodeRef}
+      style={{ transform: CSS.Translate.toString(transform), transition }}
+      className={cn("relative cursor-grab active:cursor-grabbing", isDragging && "z-10 bg-muted")}
+      onPointerDown={listeners?.onPointerDown as PointerEventHandler | undefined}
+    >
+      {flexRender(header.column.columnDef.header, header.getContext())}
+      <button
+        ref={setActivatorNodeRef}
+        type="button"
+        aria-label={`Move the ${label[header.column.id]} column`}
+        className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-1/2 focus-visible:left-0.5 focus-visible:flex focus-visible:size-5 focus-visible:-translate-y-1/2 focus-visible:items-center focus-visible:justify-center focus-visible:rounded-sm focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        {...attributes}
+        onKeyDown={listeners?.onKeyDown as KeyboardEventHandler | undefined}
+      >
+        <GripVertical className="size-3.5" />
+      </button>
+    </TableHead>
+  )
+}
+
+// Everything together: filter, sort, hide and move columns, select, act on a
+// row, page. One-line 32px rows and header between 40px bars whose controls
+// are all sm; the columns are ruled apart.
 const DataTableFullDemo = () => {
   const [sorting, setSorting] = useState<SortingState>([])
   const [query, setQuery] = useState("")
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
+  const [columnOrder, setColumnOrder] = useState<ColumnOrderState>(initialOrder)
+  // A few pixels before a drag starts, so a click on a title still sorts.
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  )
+  const moveColumn = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return
+    setColumnOrder((order) => arrayMove(order, order.indexOf(String(active.id)), order.indexOf(String(over.id))))
+  }
 
   // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns non-memoizable functions; this component is not compiled.
   const table = useReactTable({
     data: members,
     columns,
     getRowId: (member) => member.id,
-    state: { sorting, globalFilter: query, columnVisibility, rowSelection },
+    state: { sorting, globalFilter: query, columnVisibility, columnOrder, rowSelection },
     onSortingChange: setSorting,
     sortDescFirst: false,
     onGlobalFilterChange: setQuery,
     onColumnVisibilityChange: setColumnVisibility,
+    onColumnOrderChange: setColumnOrder,
     onRowSelectionChange: setRowSelection,
     initialState: { pagination: { pageSize: 8 } },
     getCoreRowModel: getCoreRowModel(),
@@ -205,15 +277,8 @@ const DataTableFullDemo = () => {
 
   return (
     <TableFrame className="mx-auto w-full max-w-3xl">
-      <div className="flex flex-wrap items-center gap-2 border-b bg-muted/30 p-2">
-        {selected > 0 && (
-          <Button variant="outline" size="sm" aria-label={`Clear selection of ${selected}`} onClick={() => table.resetRowSelection()}>
-            <SquareCheck data-icon="inline-start" className="text-primary" />
-            {selected} selected
-            <X data-icon="inline-end" />
-          </Button>
-        )}
-        <InputGroup className="max-w-56">
+      <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-2 py-1">
+        <InputGroup className="h-7 max-w-56">
           <InputGroupAddon>
             <Search />
           </InputGroupAddon>
@@ -246,39 +311,50 @@ const DataTableFullDemo = () => {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <Table className="[&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r">
-        <TableHeader className="bg-muted/50">
-          {table.getHeaderGroups().map((group) => (
-            <TableRow key={group.id}>
-              {group.headers.map((header) => (
-                <TableHead key={header.id} className={header.id === "select" || header.id === "actions" ? "w-10" : undefined}>
-                  {flexRender(header.column.columnDef.header, header.getContext())}
-                </TableHead>
-              ))}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {rows.length ? (
-            rows.map((row) => (
-              <TableRow key={row.id} data-state={row.getIsSelected() ? "selected" : undefined}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={moveColumn}>
+        <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0 [&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r">
+          <TableHeader className="bg-muted/50">
+            {table.getHeaderGroups().map((group) => (
+              <TableRow key={group.id}>
+                <SortableContext items={columnOrder.filter((id) => !pinned.has(id))} strategy={horizontalListSortingStrategy}>
+                  {group.headers.map((header) =>
+                    pinned.has(header.id) ? (
+                      <TableHead key={header.id} className={header.id === "select" ? checkboxColumn : "w-10"}>
+                        {flexRender(header.column.columnDef.header, header.getContext())}
+                      </TableHead>
+                    ) : (
+                      <MovableHead key={header.id} header={header} />
+                    ),
+                  )}
+                </SortableContext>
               </TableRow>
-            ))
-          ) : (
-            <TableRow>
-              <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center text-muted-foreground">
-                No members match “{query}”.
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-      <div className="flex items-center justify-end gap-2 border-t bg-muted/30 p-2 text-sm text-muted-foreground">
+            ))}
+          </TableHeader>
+          <TableBody>
+            {rows.length ? (
+              rows.map((row) => (
+                <TableRow key={row.id} data-state={row.getIsSelected() ? "selected" : undefined}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id} className={cell.column.id === "select" ? checkboxColumn : undefined}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center text-muted-foreground">
+                  No members match “{query}”.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </DndContext>
+      <div className="flex h-10 items-center gap-2 border-t bg-muted/30 px-2 text-sm text-muted-foreground">
+        <span className="mr-auto pl-1">
+          {selected} of {table.getFilteredRowModel().rows.length} selected
+        </span>
         <span>
           Page {Math.min(table.getState().pagination.pageIndex + 1, pageCount)} of {pageCount}
         </span>

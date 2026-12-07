@@ -193,14 +193,17 @@ colour in dark (you picked B of three).
 ## Table and Data Table
 
 Added under Components (at the end of `src/docs/registry.ts`), built only from
-`ui/*`, lucide and, for Data Table, `@tanstack/react-table`.
+`ui/*`, lucide and, for Data Table, `@tanstack/react-table` and `@dnd-kit`.
 - **Table** (6): basic with a caption, a totals footer, status badges, a row
   actions menu, selectable rows, a table flush in a card.
-- **Data Table** (5): columns from data, sorting, a filter with paging, row
-  selection with a bulk action, and all of it with column visibility and row
-  actions. They sit in `TableFrame`, a bordered frame whose corners are
-  `--table-radius`: a filled bar above the header, a header fill, a pager bar
-  below; Data Table 05 also rules its columns apart.
+- **Data Table** (1): columns from data, sorting (the icon at the column's right
+  edge), a filter with paging, row selection counted in the pager bar, column
+  visibility, columns moved by dragging their header (or from the keyboard by a grip
+  shown on focus, with `@dnd-kit`), row actions and status badges whose dot pings.
+  It sits in `TableFrame`, a bordered frame whose corners are `--table-radius`: a
+  40px filled bar above the header, a 32px header and one-line 32px rows, a 40px
+  pager bar below, every control in the bars `sm`; its columns are ruled apart and
+  the tick column is centred.
 
 ## Sidebars
 

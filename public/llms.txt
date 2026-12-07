@@ -43,7 +43,8 @@ An example or block brings the ui files it uses with it.
 - Checkbox: `checked` and `onCheckedChange`, plus a separate `indeterminate` boolean for
   a partly selected group.
 - Data tables are `table` driven by @tanstack/react-table: data-table-01 brings it,
-  with sorting, filter, paging, row selection, column visibility and row actions.
+  with sorting, filter, paging, row selection, column visibility, column reordering
+  (@dnd-kit) and row actions.
   TableFrame gives the bordered frame.
 - Status badges: `<Badge variant="outline">` with a coloured dot
   (`<span className="size-1.5 rounded-full bg-emerald-500" />`) and the label; Badge has
@@ -240,4 +241,4 @@ components/quadra-shadcn/<category>/. Each line is a category, then its examples
 - Animated Beam (4): animated-beam-01 Hub and Spoke; animated-beam-02 Pipeline; animated-beam-03 Radial Hub; animated-beam-04 App Flow
 - Time Picker (5): time-picker-01 Ring Track; time-picker-02 Time Range; time-picker-03 Stepper; time-picker-04 Analog Clock Popover; time-picker-05 Analog Clock Dialog
 - Table (6): table-01 Basic; table-02 With Footer; table-03 Status Badges; table-04 Actions Column; table-05 Selectable Rows; table-06 In a Card
-- Data Table (1): data-table-01 Filter, Sort, Select & Hide Columns
+- Data Table (1): data-table-01 Filter, Sort, Select, Hide & Move Columns

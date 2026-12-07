@@ -478,7 +478,7 @@ export const categories: Array<Category> = [
     "name": "data-table",
     "title": "Data Table",
     "headingTitle": "Shadcn Data Table",
-    "description": "Data tables on TanStack Table drawn with ui/table: columns from data, sorting, filtering and paging, row selection, and all of it together with column visibility and row actions.",
+    "description": "Data tables on TanStack Table drawn with ui/table: columns from data, sorting, filtering and paging, row selection, and all of it together with column visibility, column reordering and row actions.",
     "columns": 1
   }
 ]
@@ -3715,7 +3715,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "data-table-01",
-    "title": "Data Table 01 - Filter, Sort, Select & Hide Columns",
+    "title": "Data Table 01 - Filter, Sort, Select, Hide & Move Columns",
     "category": "data-table",
     "isNew": true,
     "files": [
