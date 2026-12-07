@@ -1,0 +1,18 @@
+<svg width="480" height="96" viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quadra shadcn">
+<svg x="0" y="0" width="48" height="48" viewBox="8 8 104 104">
+<path d="M12 60H108M60 12V108" stroke="#74ade8" stroke-width="1.25" stroke-dasharray="4 3"/>
+<circle cx="60" cy="60" r="34" stroke="#74ade8" stroke-width="1.25" stroke-dasharray="4 3"/>
+<path d="M60 26A34 34 0 1 1 26 60M71 71L92 92" stroke="#dce0e5" stroke-width="10" stroke-linecap="round"/>
+<path d="M40 26H80" stroke="#74ade8" stroke-width="1.25"/>
+<circle cx="40" cy="26" r="2.5" fill="#74ade8"/><circle cx="80" cy="26" r="2.5" fill="#74ade8"/>
+<rect x="22.5" y="56.5" width="7" height="7" fill="#0f1114" stroke="#74ade8" stroke-width="1.25"/><rect x="90.5" y="56.5" width="7" height="7" fill="#0f1114" stroke="#74ade8" stroke-width="1.25"/><rect x="56.5" y="90.5" width="7" height="7" fill="#0f1114" stroke="#74ade8" stroke-width="1.25"/><rect x="56.5" y="22.5" width="7" height="7" fill="#74ade8"/>
+</svg>
+<path d="M56 16.5H240M56 22.5H240M56 34.5H240" stroke="#74ade8" stroke-width=".6" stroke-dasharray="3 2"/>
+<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="24">
+<text x="58" y="34" textLength="84" lengthAdjust="spacingAndGlyphs" font-weight="700" fill="#dce0e5">Quadra</text>
+<text x="152" y="34" textLength="76" lengthAdjust="spacingAndGlyphs" font-weight="400" fill="#dce0e5">shadcn</text>
+<text x="143" y="34" font-weight="300" fill="#74ade8">/</text>
+</g>
+<path d="M152 40H228M234 12V40" stroke="#74ade8" stroke-width=".75"/>
+<rect x="150.5" y="38.5" width="3" height="3" fill="#0f1114" stroke="#74ade8" stroke-width=".75"/><rect x="226.5" y="38.5" width="3" height="3" fill="#74ade8"/>
+</svg>

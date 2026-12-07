@@ -170,7 +170,8 @@ the mark is a Q inked three quarters round its dashed construction circle, with
 crosshairs, anchors and a handle; the lockup sets "Quadra/shadcn" on cap,
 x-height and baseline guides with a selection and a text cursor. Guides are blue
 (`#2563eb`, `#74ade8` in dark). Files: `public/assets/logo/logo-icon-black.svg`
-and `-white.svg`, `theme-logo.svg` (on a yellow disc), the lockup in
+and `-white.svg`, the lockup as `logo-black.svg` and `logo-white.svg` (README),
+`theme-logo.svg` (on a yellow disc), the lockup in
 `src/assets/logo/logo.tsx`, animated-beam-01/03's `QuadraIcon`, and
 `public/favicon.svg` (a heavier Q that follows the tab's light or dark).
 

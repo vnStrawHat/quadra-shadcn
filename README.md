@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/assets/logo/logo-white.svg">
+    <img src="public/assets/logo/logo-black.svg" alt="Quadra shadcn" width="360">
+  </picture>
+</p>
+
 # Quadra shadcn
 
 shadcn/ui components and blocks for React and Tailwind CSS, on Base UI, with
