@@ -24,7 +24,6 @@
     "@dnd-kit/utilities": "3.2.2",
     "@faker-js/faker": "10.4.0",
     "@number-flow/react": "0.6.0",
-    "@paper-design/shaders-react": "0.0.81",
     "@shadcn/react": "0.3.1",
     "@tailwindcss/vite": "4.3.0",
     "@tanstack/react-router": "latest",
