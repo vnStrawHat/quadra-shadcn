@@ -237,7 +237,7 @@ optional `theme`); `bun run build` runs it first.
   So `public/r` is committed: run `bun run registry` and commit it with any
   change to a component. `VITE_REGISTRY_URL` points it
   elsewhere, e.g. `http://localhost:3100` to try it before pushing.
-- Install with `npx shadcn@latest add <url>`; the code sheet prints the command.
+- Install with `bunx --bun shadcn@latest add <url>`; the code sheet prints the command.
 - **Dependencies come from the imports**: an imported ui file or hook is a
   dependency on this registry's item, by URL; other imported files join the
   item; packages are pinned at `package.json`'s versions. An import that does not

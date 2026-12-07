@@ -365,18 +365,18 @@ export function LanguageTabsCodeBlock({
 // -- InstallCommand --
 
 const PM_LIST = [
+  { label: "bun",  icon: BunIcon  },
   { label: "pnpm", icon: PnpmIcon },
   { label: "npm",  icon: NpmIcon  },
   { label: "yarn", icon: YarnIcon },
-  { label: "bun",  icon: BunIcon  },
 ] as const;
 
 function buildCommand(pm: string, url: string) {
   switch (pm) {
     case "npm":  return `npx shadcn@latest add ${url}`;
     case "yarn": return `yarn dlx shadcn@latest add ${url}`;
-    case "bun":  return `bunx --bun shadcn@latest add ${url}`;
-    default:     return `pnpm dlx shadcn@latest add ${url}`;
+    case "pnpm": return `pnpm dlx shadcn@latest add ${url}`;
+    default:     return `bunx --bun shadcn@latest add ${url}`;
   }
 }
 
@@ -386,7 +386,7 @@ interface InstallCommandProps {
 }
 
 export function InstallCommand({ registryUrl, className }: InstallCommandProps) {
-  const [pm, setPm] = useState<string>("pnpm");
+  const [pm, setPm] = useState<string>("bun");
   const [copied, setCopied] = useState(false);
 
   const command = buildCommand(pm, registryUrl);

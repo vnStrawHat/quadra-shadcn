@@ -20,8 +20,8 @@ Any component, block or ui file installs into another app with the shadcn CLI,
 straight from this repository:
 
 ```sh
-npx shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/command-01.json
-npx shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/theme.json   # optional: the same colours and radius
+bunx --bun shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/command-01.json
+bunx --bun shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/theme.json   # optional: the same colours and radius
 ```
 
 `public/r` is committed, so run `bun run registry` and commit it with any change
@@ -36,16 +36,16 @@ know it by name:
 ```json
 {
   "registries": {
-    "@quadra": "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/{name}.json"
+    "@quadra-shadcn": "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/{name}.json"
   }
 }
 ```
 
 ```sh
-npx shadcn@latest add @quadra/button @quadra/sidebar-floating
-npx shadcn@latest search @quadra -q table
-npx shadcn@latest view @quadra/data-table-05
-npx shadcn@latest mcp init --client claude   # or cursor, vscode, codex, opencode
+bunx --bun shadcn@latest add @quadra-shadcn/button @quadra-shadcn/sidebar-floating
+bunx --bun shadcn@latest search @quadra-shadcn -q table
+bunx --bun shadcn@latest view @quadra-shadcn/data-table-05
+bunx --bun shadcn@latest mcp init --client claude   # or cursor, vscode, codex, opencode
 ```
 
 Point the agent at [`public/llms.txt`](https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/llms.txt):

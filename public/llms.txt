@@ -10,20 +10,20 @@ The app needs shadcn's components.json and `cn` in `@/lib/utils`. Add the regist
 components.json:
 
 ```json
-{ "registries": { "@quadra": "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/{name}.json" } }
+{ "registries": { "@quadra-shadcn": "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/{name}.json" } }
 ```
 
 Then:
 
 ```sh
-npx shadcn@latest add @quadra/theme               # optional: colours and radius
-npx shadcn@latest add @quadra/button @quadra/dialog
-npx shadcn@latest search @quadra -q sidebar       # find items
-npx shadcn@latest view @quadra/command-01         # read an item's code
-npx shadcn@latest mcp init --client claude        # shadcn's MCP server, which reads components.json
+bunx --bun shadcn@latest add @quadra-shadcn/theme          # optional: colours and radius
+bunx --bun shadcn@latest add @quadra-shadcn/button @quadra-shadcn/dialog
+bunx --bun shadcn@latest search @quadra-shadcn -q sidebar  # find items
+bunx --bun shadcn@latest view @quadra-shadcn/command-01    # read an item's code
+bunx --bun shadcn@latest mcp init --client claude          # shadcn's MCP server, which reads components.json
 ```
 
-Without the namespace, add by URL: `npx shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json`.
+Without the namespace, add by URL: `bunx --bun shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json`.
 Every item, with its title and description: https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/registry.json.
 An example or block brings the ui files it uses with it.
 
@@ -70,7 +70,7 @@ An example or block brings the ui files it uses with it.
   around Recharts, with ChartTooltip and ChartTooltipContent.
 - Sizes follow shadcn base-nova: controls h-8 (sm h-7), text-sm. Radius tokens: rounded-sm
   4px, md 6px, lg 8px (buttons, fields), xl 10px (cards, dialogs), 2xl 12px, 3xl 14px,
-  4xl 16px. Install `@quadra/theme` for the same colours (light and dark) and radius.
+  4xl 16px. Install `@quadra-shadcn/theme` for the same colours (light and dark) and radius.
 - Images in installed examples load from this repository on GitHub; replace them with
   the app's own.
 - Tailwind CSS 4 with the shadcn tokens (bg-background, text-muted-foreground, border,

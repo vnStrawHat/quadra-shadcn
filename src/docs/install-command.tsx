@@ -2,10 +2,10 @@ import { REGISTRY_URL } from "@/docs/registry-url"
 
 // The install commands, one per package manager: an item is its URL under /r.
 const packageManagers = {
+  bun: { run: "bunx --bun shadcn@latest add" },
   pnpm: { run: "pnpm dlx shadcn@latest add" },
   npm: { run: "npx shadcn@latest add" },
   yarn: { run: "yarn dlx shadcn@latest add" },
-  bun: { run: "bunx --bun shadcn@latest add" },
 }
 type PackageManager = keyof typeof packageManagers
 

@@ -119,6 +119,12 @@ type PackageManager = {
 
 const packageManagers: PackageManager[] = [
   {
+    name: "bun",
+    value: "bun",
+    icon: BunLogo,
+    command: "bunx --bun shadcn@latest add button",
+  },
+  {
     name: "npm",
     value: "npm",
     icon: NPMLogo,
@@ -135,12 +141,6 @@ const packageManagers: PackageManager[] = [
     value: "yarn",
     icon: YarnLogo,
     command: "yarn dlx shadcn@latest add button",
-  },
-  {
-    name: "bun",
-    value: "bun",
-    icon: BunLogo,
-    command: "bunx --bun shadcn@latest add button",
   },
 ];
 
