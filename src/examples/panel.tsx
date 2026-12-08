@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 
-// The edge-to-edge pages (Overview, a service): one card split into cells, 1px gaps
-// over the border colour drawing the lines between them. Opaque, so nested grids'
-// lines are no darker than the card's own.
+// The edge-to-edge pages of the DevOps and Kubernetes examples: one card split into
+// cells, 1px gaps over the border colour drawing the lines between them. Opaque, so
+// nested grids' lines are no darker than the card's own.
 export const panel = "flex-1 gap-0 rounded-none border-t bg-sidebar py-0 ring-0"
 export const joined = "gap-px bg-border"
 export const cell = "flex min-w-0 flex-col gap-(--card-spacing) bg-sidebar pb-(--card-spacing) has-data-[slot=card-footer]:pb-0"
@@ -13,7 +13,7 @@ export const head = "h-8 content-center items-center border-b bg-card py-0 *:dat
 export const foot = "mt-auto h-8 py-0"
 
 // A statistic is a number: its label, the figure, and one line of context below.
-export function Stat({ label, value, children }: { label: string; value: string; children: ReactNode }) {
+export function Stat({ label, value, children }: { label: string; value: ReactNode; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2 bg-sidebar p-4">
       <h2 className="text-sm text-muted-foreground">{label}</h2>

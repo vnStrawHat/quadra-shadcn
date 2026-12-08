@@ -15,7 +15,7 @@ import {
   services,
   sonnerId,
 } from "@/examples/devops/data"
-import { Stat, cell, foot, head, joined, panel } from "@/examples/devops/panel"
+import { Stat, cell, foot, head, joined, panel } from "@/examples/panel"
 import { cn } from "@/lib/utils"
 import {
   AlertDialog,

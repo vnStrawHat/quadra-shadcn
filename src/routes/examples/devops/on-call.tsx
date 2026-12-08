@@ -4,7 +4,7 @@ import { ArrowLeftRight, BellRing, Clock } from "lucide-react"
 import { toast } from "sonner"
 
 import { people, platformSchedule, rotations, sonnerId, week } from "@/examples/devops/data"
-import { cell, head, joined, panel } from "@/examples/devops/panel"
+import { cell, head, joined, panel } from "@/examples/panel"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

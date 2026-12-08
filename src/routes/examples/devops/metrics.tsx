@@ -3,7 +3,7 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, X
 
 import type { ChartConfig } from "@/components/ui/chart"
 import { deploysPerDay, services, statusCodes, traffic } from "@/examples/devops/data"
-import { barTone, cell, head, joined, panel } from "@/examples/devops/panel"
+import { barTone, cell, head, joined, panel } from "@/examples/panel"
 import { cn } from "@/lib/utils"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"

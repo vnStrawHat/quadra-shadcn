@@ -4,7 +4,7 @@ import { Plus, ShieldAlert, Trash2, Webhook } from "lucide-react"
 import { toast } from "sonner"
 
 import { envVars, sonnerId } from "@/examples/devops/data"
-import { cell, foot, head, joined, panel } from "@/examples/devops/panel"
+import { cell, foot, head, joined, panel } from "@/examples/panel"
 import { cn } from "@/lib/utils"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"

@@ -5,7 +5,7 @@ import { toast } from "sonner"
 
 import type { LogLevel, LogLine } from "@/examples/devops/data"
 import { initialLogs, logLevelClass, makeLog, services, sonnerId } from "@/examples/devops/data"
-import { panel } from "@/examples/devops/panel"
+import { panel } from "@/examples/panel"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"

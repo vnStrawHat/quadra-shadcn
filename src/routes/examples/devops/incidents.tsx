@@ -5,7 +5,7 @@ import { toast } from "sonner"
 
 import type { Incident, IncidentStatus, TimelineEntry } from "@/examples/devops/data"
 import { incidents as seed, people, severityClass, sonnerId } from "@/examples/devops/data"
-import { cell, head, joined, panel } from "@/examples/devops/panel"
+import { cell, head, joined, panel } from "@/examples/panel"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
