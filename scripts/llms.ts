@@ -29,11 +29,12 @@ this layout in code:
 bunx --bun shadcn@latest add @quadra-shadcn/dashboard-01
 \`\`\`
 
-It installs to components/quadra-shadcn/blocks/dashboard-01/: \`page.tsx\` (the frame and
-two pages: an overview of cells and a table), \`panel.tsx\` (the page parts named below),
-\`resource-table.tsx\` (the table) and \`data.ts\` (sample data). Keep the frame, move it to
-the app's layout route, give every navigation item the router's link in \`render\`, and
-build each page from the parts. Sign-in pages use the auth blocks instead.
+It installs to components/quadra-shadcn/blocks/dashboard-01/: \`frame.tsx\` (the sidebar
+and the header, as \`<Frame>\` around a page), \`page.tsx\` (two pages in it: an overview
+of cells and a table), \`panel.tsx\` (the page parts named below), \`resource-table.tsx\`
+(the table) and \`data.ts\` (sample data). Keep the frame, put it in the app's layout
+route, give every navigation item the router's link in \`render\`, and build each page
+from the parts. Sign-in pages use the auth blocks instead.
 
 ### Frame
 
@@ -76,13 +77,44 @@ build each page from the parts. Sign-in pages use the auth blocks instead.
   is a ranked list with thin bars or a table, not a second chart.
 - A statistic is \`<Stat label value>\`: the label, a text-2xl figure and one mono text-xs
   line of context ("of allocatable · peak 78% in 24h"). No icon, sparkline or bar in it.
+  Outside the frame the same parts stand alone as the card examples: card-03 is the row
+  of statistics, card-01 a card with the 32px header and a footer, card-02 a ranked list
+  with thin bars.
 - A list in a cell is rows of h-8 px-4, flush to the cell's edges (\`gap-0 pb-0\` on the
   cell). A table in a cell has 32px rows (\`[&_td]:h-8 [&_td]:py-0 [&_th]:h-8\`).
+- Every table is the data table: \`<Table>\` itself draws a 32px muted header, one-line
+  32px rows and ruled columns on the page colour. A table that needs no toolbar, sorting
+  or pager bar is the same \`<Table>\` in a \`<TableFrame>\` and differs in nothing else;
+  do not restyle its rows, header or rules with class names.
 - A list page is \`<ResourceTable>\` straight under the PageTitle: ruled above and below
   only, a 40px bar with the search and \`sm\` filters, a 32px header, one-line 32px rows
   with ruled columns, a 40px pager bar. Sortable headers are \`<SortHeader column>\`. One
   line per row: what would be a second line is its own column. A row opens its detail in
   a right Sheet (\`data-[side=right]:w-full data-[side=right]:sm:max-w-2xl\`) with line Tabs.
+- A settings page is the one page that does not run edge to edge: the settings-01 block
+  (\`bunx --bun shadcn@latest add @quadra-shadcn/settings-01\`), groups as tabs, or
+  settings-02, the same \`<Settings layout="sidebar" />\` with the groups down the left.
+  The PageTitle still runs the width of the page and holds the one Save, beside a mono
+  "Unsaved changes" or "All changes saved"; it is disabled until a value differs from
+  what was last saved. Under it, one group of settings to a page, never every group on
+  one long scroll: a row of line Tabs with a search (\`<InputGroup className="h-7">\`,
+  placeholder "Search settings") at its right, or a 192px list of ghost Buttons (the
+  open one \`secondary\`) under the search. The group sits in a centred column on the panel
+  colour (\`bg-(--panel,var(--sidebar))\`): its title first (an h2 at \`text-base
+  font-medium\`, one muted line about it, its one action as an outline \`size="sm"\`
+  button at the right), then its Cards 16px below. The group's own Card has no header,
+  only ruled rows (\`px-4 py-3\`); a second Card in the group keeps a 32px \`head\`: label and one-line description at
+  the left, the control in a 288px column at the right, below the label in a Card under
+  576px. Size the column from the row, not the screen: a row reads well up to 864px, so
+  the column is \`w-[min(100%_-_2rem,54rem)]\`, and only from a page of 1536px, where two
+  rows fit side by side, \`w-[min(88cqw,108rem)]\` with the Card's rows in two columns
+  (\`@7xl:grid-cols-2\`). Never widen a single row past 864px: the label and its control
+  drift apart. The search lists the matches from every group, each under its group, and
+  shows an Empty with "Clear search" when nothing matches; opening a group leaves the
+  search. Members, keys and other lists are groups whose table is a plain \`<Table>\`
+  in a \`<TableFrame>\`, not in a Card. Their
+  action on the group's title line; what cannot be undone is the last Card of its group
+  and asks for the name. While searching, each group with a match keeps its title.
 - An empty page keeps the panel: \`<Card className={cn(panel, "justify-center")}>\` around
   an Empty.
 

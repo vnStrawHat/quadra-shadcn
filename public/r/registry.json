@@ -1257,7 +1257,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "table",
-      "description": "A table with header, body, footer, caption, and TableFrame for a bordered frame with bars.",
+      "description": "A table in the data table's style (32px rows, a muted header, ruled columns, on the page colour) with header, body, footer, caption, and TableFrame for a bordered frame with bars.",
       "categories": [
         "ui"
       ],
@@ -5195,15 +5195,12 @@
     {
       "name": "card-01",
       "type": "registry:component",
-      "title": "Card-01 - Welcome Card",
+      "title": "Card-01 - Service Health Card",
       "categories": [
         "card"
       ],
-      "dependencies": [
-        "lucide-react@0.562.0",
-        "motion@11.18.2"
-      ],
       "registryDependencies": [
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
         "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json"
       ],
       "files": [
@@ -5213,19 +5210,18 @@
           "target": "components/quadra-shadcn/card/card-01.tsx"
         }
       ],
-      "description": "Card example: Welcome Card. Built from card."
+      "description": "Card example: Service Health Card. Built from button, card."
     },
     {
       "name": "card-02",
       "type": "registry:component",
-      "title": "Card-02 - Analytics Card",
+      "title": "Card-02 - Error Budget Card",
       "categories": [
         "card"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json",
         "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",
-        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/separator.json"
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/progress.json"
       ],
       "files": [
         {
@@ -5234,7 +5230,7 @@
           "target": "components/quadra-shadcn/card/card-02.tsx"
         }
       ],
-      "description": "Card example: Analytics Card. Built from badge, card, separator."
+      "description": "Card example: Error Budget Card. Built from card, progress."
     },
     {
       "name": "card-03",
@@ -5243,11 +5239,7 @@
       "categories": [
         "card"
       ],
-      "dependencies": [
-        "lucide-react@0.562.0"
-      ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json",
         "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json"
       ],
       "files": [
@@ -5257,7 +5249,7 @@
           "target": "components/quadra-shadcn/card/card-03.tsx"
         }
       ],
-      "description": "Card example: Statistics Card. Built from badge, card."
+      "description": "Card example: Statistics Card. Built from card."
     },
     {
       "name": "card-04",
@@ -10109,6 +10101,11 @@
           "target": "components/quadra-shadcn/blocks/dashboard-01/page.tsx"
         },
         {
+          "path": "src/components/quadra-shadcn/blocks/dashboard-01/frame.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/dashboard-01/frame.tsx"
+        },
+        {
           "path": "src/components/quadra-shadcn/blocks/dashboard-01/panel.tsx",
           "type": "registry:component",
           "target": "components/quadra-shadcn/blocks/dashboard-01/panel.tsx"
@@ -10122,6 +10119,116 @@
           "path": "src/components/quadra-shadcn/blocks/dashboard-01/data.ts",
           "type": "registry:component",
           "target": "components/quadra-shadcn/blocks/dashboard-01/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "settings-01",
+      "type": "registry:block",
+      "title": "Settings 01 - Workspace Settings In Tabs With Search",
+      "description": "A settings page in the default layout, shown in the dashboard-01 frame, its groups as tabs under the title. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.",
+      "categories": [
+        "settings"
+      ],
+      "dependencies": [
+        "lucide-react@0.562.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/breadcrumb.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/collapsible.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/dropdown-menu.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/empty.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/input-group.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/input.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/kbd.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/progress.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/select.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/separator.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/sidebar.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/table.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/tabs.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/quadra-shadcn/blocks/settings-01/page.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/settings-01/page.tsx"
+        },
+        {
+          "path": "src/components/quadra-shadcn/blocks/settings-01/settings.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/settings-01/settings.tsx"
+        },
+        {
+          "path": "src/components/quadra-shadcn/blocks/dashboard-01/frame.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/dashboard-01/frame.tsx"
+        },
+        {
+          "path": "src/components/quadra-shadcn/blocks/dashboard-01/panel.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/dashboard-01/panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-02",
+      "type": "registry:block",
+      "title": "Settings 02 - Workspace Settings With A Side List And Search",
+      "description": "The settings page of settings-01 with its groups listed down the left, as the app's sidebar lists its pages, and the search above the list; on a narrow page the list is a row that scrolls. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.",
+      "categories": [
+        "settings"
+      ],
+      "dependencies": [
+        "lucide-react@0.562.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/breadcrumb.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/collapsible.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/dropdown-menu.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/empty.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/input-group.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/input.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/kbd.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/progress.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/select.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/separator.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/sidebar.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/table.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/tabs.json",
+        "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/quadra-shadcn/blocks/settings-02/page.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/settings-02/page.tsx"
+        },
+        {
+          "path": "src/components/quadra-shadcn/blocks/settings-01/settings.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/settings-01/settings.tsx"
+        },
+        {
+          "path": "src/components/quadra-shadcn/blocks/dashboard-01/frame.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/dashboard-01/frame.tsx"
+        },
+        {
+          "path": "src/components/quadra-shadcn/blocks/dashboard-01/panel.tsx",
+          "type": "registry:component",
+          "target": "components/quadra-shadcn/blocks/dashboard-01/panel.tsx"
         }
       ]
     },

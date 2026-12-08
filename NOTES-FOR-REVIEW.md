@@ -225,17 +225,57 @@ The layout and style of the DevOps and Kubernetes examples, as a block an app
 installs and an agent starts from (`public/llms.txt`, "Default layout and style",
 written in `scripts/llms.ts`).
 
-- `page.tsx`: the frame (the sidebar with folding sections and a rail, the 48px
-  header with the breadcrumb) and three pages switched by state: an overview of
-  cells, a services table, and an empty page.
+- `frame.tsx`: `<Frame>`, the sidebar with folding sections and a rail and the 48px
+  header with the breadcrumb, around a page; a block that is one page (`settings-01`, `settings-02`)
+  previews inside it.
+- `page.tsx`: three pages in the frame, switched by state: an overview of cells, a
+  services table, and an empty page.
 - `panel.tsx`: `panel`, `joined`, `cell`, `head`, `foot` (class strings), `PageTitle`,
   `Stat`, `StatusBadge` with its tones, `UsageBar`, `barTone`, `Ratio`, `figure`.
+- Tables. Your rule: a table differs from the data table only in having no toolbar, no
+  sorting and no footer bar. So the data table's look moved into `ui/table.tsx` itself:
+  a 32px muted header that ignores the row hover, one-line 32px rows, columns ruled
+  apart, and the page colour under the table and its frame (the header is translucent,
+  so a Card under it had tinted it). The copies of that style went from
+  `ResourceTable`, `data-table-01`, the DevOps services table, `/radius` and IAM, and
+  the six Table examples sit in a `TableFrame`. This changes `public/r/table.json`, so
+  every table in an app that updates it. Kept on purpose: 16px at the two edges of a
+  table inside a panel cell (DevOps on-call, Kubernetes overview), to line up with the
+  cell's head, and the row padding of IAM's two-line rows.
 - `resource-table.tsx`: `ResourceTable` (search, filters, sort, paging; `onOpen` is
   optional) and `SortHeader`.
 - The examples' frames (`src/routes/examples/devops.tsx`, `k8s.tsx`) repeat the
   block's sidebar and header with router links; a change to one goes to all three.
 - Not in the block: the detail sheet with tabs (`ResourceSheet` in
   `src/examples/k8s/ui.tsx`) and the ⌘K palette. IAM is still on its older frame.
+- `settings-01` and `settings-02` are one settings page for this layout, previewed
+  inside `<Frame>`: `settings-01/settings.tsx`, which `settings-02` imports with
+  `layout="sidebar"` (each registry item brings it, `panel.tsx` and `frame.tsx` along).
+  It is the one page that does not run edge to edge, and that was your call, in steps:
+  you picked "setting rows" of five layouts and asked for a search; full-width rows put
+  a label about 1100px from its control at 1920, and anchoring them left emptied the
+  right of the page; so you asked for the content centred with padding, the title still
+  full width, the groups as tabs and as a list at the left, and kept both, one group to
+  a page because real settings are too many to scroll. The side margins are accepted but
+  sized from the row: a row reads well up to 864px (512 for the text, 32, 288 for the
+  control), so the cards are 864px wide, and from a page of 1536px (1664px with the
+  list) the column takes 88% of the page (92%) up to two rows, and each card rules its
+  settings into two columns. Measured with tabs: 176px at each side on a 1440 screen,
+  102px at 1920, 304px at 2560 (it was 736px with one fixed column). The search lists
+  matches from every group and opening a group leaves it. Each group has its title over
+  its cards (name, one line about it, its action at the right), which you proposed to
+  tie the page to its title; the head on the group's own card went with it. Deleting the workspace sits
+  under Workspace: alone it was a page of one row.
+- The first three Card examples were still the kit's old cards (a blue welcome card with
+  3D art, tinted badges, icons in circles) when the layout moved to `dashboard-01`; you
+  noticed. They now show the layout's own parts, standalone and in one file each:
+  `card-01` a card with the 32px header and a footer (service health), `card-02` a
+  ranked list with thin bars (error budget), `card-03` the row of statistics. `card-04`
+  and `card-05` were already neutral and stay. `ui/card.tsx` is unchanged: the look
+  comes from class names, as in `panel.tsx`. Left as they are: 23 other examples that
+  use the same tinted badge or icon circle, the two images the old cards used
+  (`backgrounds/welcome-bg-1.png`, `stats-01.webp`), and the DevOps example, which
+  still paints healthy dots and good changes green against the rule in `panel.tsx`.
 
 ## Sidebars
 
@@ -260,7 +300,7 @@ Each is one `page.tsx` on `ui/sidebar`, lucide and local avatars.
 ## The registry
 
 `bun run registry` writes `registry.json` from the code and runs `shadcn build`
-into `public/r` (474 items: ui files, a hook, the components, the blocks and an
+into `public/r` (476 items: ui files, a hook, the components, the blocks and an
 optional `theme`); `bun run build` runs it first. `public/r/registry.json`, the index
 `shadcn search` and `llms.txt` point at, is committed with the items (`.gitignore`
 names only the root `registry.json`; before, its pattern left the index out too).

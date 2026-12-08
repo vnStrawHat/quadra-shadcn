@@ -36,7 +36,7 @@ index `shadcn search` reads, is committed too; only the root `registry.json` is 
 | `src/components/ui/*.tsx` | The primitives. One line each in `scripts/ui-descriptions.ts` (the build fails without it) |
 | `src/components/quadra-shadcn/<category>/<category>-NN.tsx` | The examples, listed in `src/docs/registry.ts` |
 | `src/components/quadra-shadcn/blocks/<block>/` | The blocks, listed in `src/docs/blocks.ts` |
-| `src/components/quadra-shadcn/blocks/dashboard-01/` | The default layout: the frame (`page.tsx`), the page parts (`panel.tsx`) and the table (`resource-table.tsx`) |
+| `src/components/quadra-shadcn/blocks/dashboard-01/` | The default layout: the frame (`frame.tsx`), two pages in it (`page.tsx`), the page parts (`panel.tsx`) and the table (`resource-table.tsx`) |
 | `src/examples/<app>`, `src/routes/examples/<app>` | The example apps: mock data, then pages. DevOps and Kubernetes are on the default layout; IAM is not yet |
 | `src/docs`, `src/routes/docs*` | The docs site |
 | `src/styles/globals.css` | Theme tokens, light and `.dark`, the radius ladder |
@@ -55,7 +55,10 @@ index `shadcn search` reads, is committed too; only the root `registry.json` is 
   `dashboard-01` frame: a bordered 224px sidebar that collapses to a 48px rail, a 48px
   header, and pages that run edge to edge as a `PageTitle` over one `panel` of ruled
   `cell`s or a `ResourceTable` of 32px rows. Import the parts from the block's folder;
-  never copy them into an example. No padded pages of separate rounded cards.
+  never copy them into an example. No padded pages of separate rounded cards. The one
+  exception is a settings page (`settings-01` with tabs, `settings-02` with a list at
+  the left): its title runs the width, then one group of settings to a page in a
+  centred column of cards sized from the row (864px, two columns of rows from 1536px).
 - **Colour marks only what is not healthy.** Healthy dots and bars are neutral
   (`StatusBadge`, `UsageBar`, `Ratio`), faults are `text-destructive` or `bg-destructive`,
   warnings amber-500; names, versions and figures are `font-mono text-xs`. A chart leads

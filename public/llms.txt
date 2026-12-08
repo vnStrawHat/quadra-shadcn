@@ -39,11 +39,12 @@ this layout in code:
 bunx --bun shadcn@latest add @quadra-shadcn/dashboard-01
 ```
 
-It installs to components/quadra-shadcn/blocks/dashboard-01/: `page.tsx` (the frame and
-two pages: an overview of cells and a table), `panel.tsx` (the page parts named below),
-`resource-table.tsx` (the table) and `data.ts` (sample data). Keep the frame, move it to
-the app's layout route, give every navigation item the router's link in `render`, and
-build each page from the parts. Sign-in pages use the auth blocks instead.
+It installs to components/quadra-shadcn/blocks/dashboard-01/: `frame.tsx` (the sidebar
+and the header, as `<Frame>` around a page), `page.tsx` (two pages in it: an overview
+of cells and a table), `panel.tsx` (the page parts named below), `resource-table.tsx`
+(the table) and `data.ts` (sample data). Keep the frame, put it in the app's layout
+route, give every navigation item the router's link in `render`, and build each page
+from the parts. Sign-in pages use the auth blocks instead.
 
 ### Frame
 
@@ -86,13 +87,44 @@ build each page from the parts. Sign-in pages use the auth blocks instead.
   is a ranked list with thin bars or a table, not a second chart.
 - A statistic is `<Stat label value>`: the label, a text-2xl figure and one mono text-xs
   line of context ("of allocatable · peak 78% in 24h"). No icon, sparkline or bar in it.
+  Outside the frame the same parts stand alone as the card examples: card-03 is the row
+  of statistics, card-01 a card with the 32px header and a footer, card-02 a ranked list
+  with thin bars.
 - A list in a cell is rows of h-8 px-4, flush to the cell's edges (`gap-0 pb-0` on the
   cell). A table in a cell has 32px rows (`[&_td]:h-8 [&_td]:py-0 [&_th]:h-8`).
+- Every table is the data table: `<Table>` itself draws a 32px muted header, one-line
+  32px rows and ruled columns on the page colour. A table that needs no toolbar, sorting
+  or pager bar is the same `<Table>` in a `<TableFrame>` and differs in nothing else;
+  do not restyle its rows, header or rules with class names.
 - A list page is `<ResourceTable>` straight under the PageTitle: ruled above and below
   only, a 40px bar with the search and `sm` filters, a 32px header, one-line 32px rows
   with ruled columns, a 40px pager bar. Sortable headers are `<SortHeader column>`. One
   line per row: what would be a second line is its own column. A row opens its detail in
   a right Sheet (`data-[side=right]:w-full data-[side=right]:sm:max-w-2xl`) with line Tabs.
+- A settings page is the one page that does not run edge to edge: the settings-01 block
+  (`bunx --bun shadcn@latest add @quadra-shadcn/settings-01`), groups as tabs, or
+  settings-02, the same `<Settings layout="sidebar" />` with the groups down the left.
+  The PageTitle still runs the width of the page and holds the one Save, beside a mono
+  "Unsaved changes" or "All changes saved"; it is disabled until a value differs from
+  what was last saved. Under it, one group of settings to a page, never every group on
+  one long scroll: a row of line Tabs with a search (`<InputGroup className="h-7">`,
+  placeholder "Search settings") at its right, or a 192px list of ghost Buttons (the
+  open one `secondary`) under the search. The group sits in a centred column on the panel
+  colour (`bg-(--panel,var(--sidebar))`): its title first (an h2 at `text-base
+  font-medium`, one muted line about it, its one action as an outline `size="sm"`
+  button at the right), then its Cards 16px below. The group's own Card has no header,
+  only ruled rows (`px-4 py-3`); a second Card in the group keeps a 32px `head`: label and one-line description at
+  the left, the control in a 288px column at the right, below the label in a Card under
+  576px. Size the column from the row, not the screen: a row reads well up to 864px, so
+  the column is `w-[min(100%_-_2rem,54rem)]`, and only from a page of 1536px, where two
+  rows fit side by side, `w-[min(88cqw,108rem)]` with the Card's rows in two columns
+  (`@7xl:grid-cols-2`). Never widen a single row past 864px: the label and its control
+  drift apart. The search lists the matches from every group, each under its group, and
+  shows an Empty with "Clear search" when nothing matches; opening a group leaves the
+  search. Members, keys and other lists are groups whose table is a plain `<Table>`
+  in a `<TableFrame>`, not in a Card. Their
+  action on the group's title line; what cannot be undone is the last Card of its group
+  and asks for the name. While searching, each group with a match keeps its title.
 - An empty page keeps the panel: `<Card className={cn(panel, "justify-center")}>` around
   an Empty.
 
@@ -238,7 +270,7 @@ Installed to components/ui/<name>.tsx; the parts are what the file exports.
 - sonner: The sonner Toaster, themed to match. Parts: Toaster.
 - spinner: A loading spinner. Parts: Spinner.
 - switch: An on and off toggle switch. Parts: Switch.
-- table: A table with header, body, footer, caption, and TableFrame for a bordered frame with bars. Parts: Table, TableBody, TableCaption, TableCell, TableFooter, TableFrame, TableHead, TableHeader, TableRow.
+- table: A table in the data table's style (32px rows, a muted header, ruled columns, on the page colour) with header, body, footer, caption, and TableFrame for a bordered frame with bars. Parts: Table, TableBody, TableCaption, TableCell, TableFooter, TableFrame, TableHead, TableHeader, TableRow.
 - tabs: Tabs with a list of triggers and their panels; line and default list styles. Parts: Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants.
 - textarea: A multi-line text input. Parts: Textarea.
 - toast: Toasts from a toast() call and a Toaster, with actions and promise states. Parts: Toaster, configure, toast.
@@ -255,6 +287,8 @@ Installed to components/ui/<name>.tsx; the parts are what the file exports.
 Whole pages or sections, installed to components/quadra-shadcn/blocks/<name>/.
 
 - dashboard-01 (Dashboard): The default layout for an app or a dashboard: a bordered 224px sidebar of sections that fold away and collapse to a rail of icons, a 48px header with the breadcrumb, and pages that run edge to edge. An overview page is one card split into ruled cells (statistics, a usage chart with thresholds, ranked lists); a list page is a table of one-line 32px rows with search, a filter, sorting and paging. Colour marks only what is not healthy.
+- settings-01 (Settings): A settings page in the default layout, shown in the dashboard-01 frame, its groups as tabs under the title. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.
+- settings-02 (Settings): The settings page of settings-01 with its groups listed down the left, as the app's sidebar lists its pages, and the search above the list; on a narrow page the list is a row that scrolls. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.
 - sidebar-inset (Sidebars): An inset sidebar with the page as a rounded card beside it: a workspace switcher, search, counts, sections that fold away and the user's menu, beside a skeleton page. It collapses to a rail of icons.
 - sidebar-bordered (Sidebars): A sidebar set off from the page by a border: the Quadra shadcn logo with the toggle at the top above a full-width separator, counts, sections that fold away and the user's menu at the foot, opening beside the sidebar, next to a skeleton page. It collapses to a rail of icons.
 - sidebar-sections (Sidebars): A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour.
@@ -292,7 +326,7 @@ components/quadra-shadcn/<category>/. Each line is a category, then its examples
 - Select (12): select-01 Required select; select-02 Select with icon; select-03 Select with status; select-04 Select with timezone; select-05 Select with overlapping label; select-06 Select with multiple options; select-07 Select with avatars; select-08 Select with leading text; select-09 Select with separator; select-10 Flip Clock Daypart Picker; select-11 Alert Channels Multi-Select; select-12 Workspace Role Select
 - Checkbox (7): checkbox-01 Checkbox with sizes; checkbox-02 Checkbox with vertical group; checkbox-03 Checkbox with colors; checkbox-04 Checkbox with custom icons; checkbox-05 Checkbox with dashed border; checkbox-06 Terms Consent; checkbox-07 Filter Chips
 - Radio Group (8): radio-group-01 Radio Group with tree; radio-group-02 Radio Group with tree; radio-group-03 Radio Group with tree; radio-group-04 Radio Group with tree; radio-group-05 Radio Group with tree; radio-group-06 Radio Group with tree; radio-group-07 Ripple Effect; radio-group-08 Hop Effect
-- Card (5): card-01 Welcome Card; card-02 Analytics Card; card-03 Statistics Card; card-04 Invite Card; card-05 Invite Member Card
+- Card (5): card-01 Service Health Card; card-02 Error Budget Card; card-03 Statistics Card; card-04 Invite Card; card-05 Invite Member Card
 - Shine Border (7): shine-border-01 Basic; shine-border-02 Security Card; shine-border-03 Feature Card; shine-border-04 Stats Card; shine-border-05 Aurora Glow; shine-border-06 Focus Frame; shine-border-07 Marching Dashes
 - Number Ticker (8): number-ticker-01 Basic; number-ticker-02 Currency Counter; number-ticker-03 Countdown Counter; number-ticker-04 Growth Metrics Counter; number-ticker-05 Real-Time Metrics Counter; number-ticker-06 Social Proof; number-ticker-07 Trading; number-ticker-08 Segmented LCD
 - Spinning Text (2): spinning-text-01 Basic; spinning-text-02 With Icon
