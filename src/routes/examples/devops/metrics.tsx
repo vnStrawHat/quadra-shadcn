@@ -17,13 +17,13 @@ export const Route = createFileRoute("/examples/devops/metrics")({
 // Colour is kept for what needs a look: 5xx, failed deploys, a hot service. The rest is
 // the theme's primary for the line being tracked and neutral greys around it.
 const trafficConfig = {
-  requests: { label: "Requests", color: "var(--primary)" },
+  requests: { label: "Requests", color: "var(--primary-ink, var(--primary))" },
   errors: { label: "5xx", color: "var(--destructive)" },
 } satisfies ChartConfig
 
 const latencyConfig = {
   p50: { label: "p50", color: "var(--muted-foreground)" },
-  p95: { label: "p95", color: "var(--primary)" },
+  p95: { label: "p95", color: "var(--primary-ink, var(--primary))" },
   p99: { label: "p99", color: "var(--muted-foreground)" },
 } satisfies ChartConfig
 

@@ -325,7 +325,7 @@ function Sample({ parts, label, wide, children }: { parts: Array<string>; label?
       <span className="flex flex-wrap gap-x-3 font-mono text-xs text-muted-foreground">
         {label}
         {parts.map((v) => (
-          <span key={v} className={cn(active.includes(v) && "text-primary")}>
+          <span key={v} className={cn(active.includes(v) && "text-(--primary-ink,var(--primary))")}>
             {allParts.find((p) => p.variable === v)?.name ?? v} · --{v}-radius
           </span>
         ))}

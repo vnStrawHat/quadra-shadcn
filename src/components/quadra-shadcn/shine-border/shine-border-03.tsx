@@ -111,7 +111,7 @@ const FeatureCard = () => {
         </Badge>
         <h3 className="text-base font-semibold text-foreground leading-snug">
           Everything you need to{" "}
-          <span className="text-primary">ship faster</span>
+          <span className="text-(--primary-ink,var(--primary))">ship faster</span>
         </h3>
         <p className="text-sm text-muted-foreground mt-1">
           Hover to explore what makes our platform stand out.

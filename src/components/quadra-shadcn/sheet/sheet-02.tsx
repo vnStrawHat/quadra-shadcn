@@ -85,7 +85,7 @@ const SheetWithScrollableContentDemo = () => {
               <h3 className='text-sm font-semibold text-foreground'>7. Privacy &amp; Data Protection</h3>
               <p>
                 Your privacy matters to us. Please review our{' '}
-                <a href='#' className='text-primary underline-offset-4 hover:underline'>
+                <a href='#' className='text-(--primary-ink,var(--primary)) underline-offset-4 hover:underline'>
                   Privacy Policy
                 </a>{' '}
                 to understand how we collect, use, and safeguard your personal data in compliance with applicable
@@ -143,7 +143,7 @@ const SheetWithScrollableContentDemo = () => {
               <p>If you have questions or concerns about these Terms, please reach out to us:</p>
               <p>
                 Email:{' '}
-                <a href='mailto:support@example.com' className='text-primary underline-offset-4 hover:underline'>
+                <a href='mailto:support@example.com' className='text-(--primary-ink,var(--primary)) underline-offset-4 hover:underline'>
                   support@example.com
                 </a>
               </p>

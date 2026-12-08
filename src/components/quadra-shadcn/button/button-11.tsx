@@ -69,7 +69,7 @@ const MultiStateSendButton = React.forwardRef<
         className={cn(
           "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl h-8 px-4 font-medium text-sm transition-all duration-300 select-none outline-none min-w-44 border",
           status === "idle"
-            ? "bg-background text-foreground border-border hover:text-primary hover:bg-muted dark:hover:bg-input/50 cursor-pointer"
+            ? "bg-background text-foreground border-border hover:text-(--primary-ink,var(--primary)) hover:bg-muted dark:hover:bg-input/50 cursor-pointer"
             : status === "success"
               ? "bg-primary text-primary-foreground border-primary cursor-not-allowed!"
               : "bg-background text-foreground border-border cursor-not-allowed!",
@@ -102,7 +102,7 @@ const MultiStateSendButton = React.forwardRef<
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="relative z-10 flex items-center gap-2 font-medium text-primary"
+              className="relative z-10 flex items-center gap-2 font-medium text-(--primary-ink,var(--primary))"
             >
               <Loader2 className="size-4 animate-spin" />
               <span>{loadingLabel}</span>

@@ -51,7 +51,7 @@ const SignInFormDemo = () => {
             <FieldLabel htmlFor="signin-password">Password</FieldLabel>
             <a
               href="#"
-              className="text-muted-foreground text-sm underline-offset-4 hover:text-primary hover:underline"
+              className="text-muted-foreground text-sm underline-offset-4 hover:text-(--primary-ink,var(--primary)) hover:underline"
             >
               Forgot password?
             </a>

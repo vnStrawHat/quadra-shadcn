@@ -195,7 +195,7 @@ const Page = () => {
                               href="#"
                               isActive={active === item.label}
                               onClick={() => setActive(item.label)}
-                              className="h-8 gap-2.5 px-2.5 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:font-medium data-active:text-primary [&>svg]:size-3.5 [&>svg]:text-current"
+                              className="h-8 gap-2.5 px-2.5 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-(--primary-ink,var(--primary))/10 data-active:font-medium data-active:text-(--primary-ink,var(--primary)) [&>svg]:size-3.5 [&>svg]:text-current"
                             >
                               <item.icon />
                               <span className="flex-1">{item.label}</span>

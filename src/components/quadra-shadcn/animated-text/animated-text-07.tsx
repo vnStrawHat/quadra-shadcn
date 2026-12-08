@@ -69,7 +69,7 @@ const TextMorphMotion = () => {
   return (
     <TextMorph
       words={["blocks", "components", "templates"]}
-      className="text-xl sm:text-2xl text-primary"
+      className="text-xl sm:text-2xl text-(--primary-ink,var(--primary))"
     />
   );
 };

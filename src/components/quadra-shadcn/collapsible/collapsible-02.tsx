@@ -159,7 +159,7 @@ const UserProfileDemo = ({
                 <motion.div variants={itemVariants} className="px-4 py-2.5">
                   <a
                     href={profileHref}
-                    className="group flex gap-1 items-center text-muted-foreground hover:text-primary text-xs font-medium transition-colors"
+                    className="group flex gap-1 items-center text-muted-foreground hover:text-(--primary-ink,var(--primary)) text-xs font-medium transition-colors"
                   >
                     View full profile{" "}
                     <ArrowRight

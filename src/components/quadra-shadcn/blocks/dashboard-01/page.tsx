@@ -39,7 +39,7 @@ const failing = services.filter((s) => s.status === "Degraded" || s.status === "
 // The series that leads is in the primary; the other is a neutral line. The only other
 // colours on the chart are the two thresholds a usage bar turns at.
 const usageConfig = {
-  cpu: { label: "CPU", color: "var(--primary)" },
+  cpu: { label: "CPU", color: "var(--primary-ink, var(--primary))" },
   memory: { label: "Memory", color: "var(--muted-foreground)" },
 } satisfies ChartConfig
 

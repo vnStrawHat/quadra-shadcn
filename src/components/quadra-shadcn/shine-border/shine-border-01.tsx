@@ -91,7 +91,7 @@ const PricingCard = ({
       <CardHeader className="p-0">
         <div className="flex flex-col gap-3 self-stretch">
           <div className="flex items-center justify-between">
-            <CardTitle className="font-medium text-primary">
+            <CardTitle className="font-medium text-(--primary-ink,var(--primary))">
               {plan_name}
             </CardTitle>
             <Badge className="font-medium w-fit flex items-center gap-1.5">
@@ -122,7 +122,7 @@ const PricingCard = ({
               key={idx}
               className="flex items-center gap-3 text-sm font-normal text-muted-foreground"
             >
-              <Check className="size-4 text-primary shrink-0" />
+              <Check className="size-4 text-(--primary-ink,var(--primary)) shrink-0" />
               {feature}
             </li>
           ))}

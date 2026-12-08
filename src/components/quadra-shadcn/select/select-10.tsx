@@ -211,7 +211,7 @@ const SelectTimePickerDemo = () => {
             className={cn(
               "rounded-full text-xs",
               activePreset === preset.label
-                ? "border-primary/40 bg-primary/10 text-primary hover:bg-primary/15"
+                ? "border-(--primary-ink,var(--primary))/40 bg-(--primary-ink,var(--primary))/10 text-(--primary-ink,var(--primary)) hover:bg-(--primary-ink,var(--primary))/15"
                 : "text-muted-foreground",
             )}
           >

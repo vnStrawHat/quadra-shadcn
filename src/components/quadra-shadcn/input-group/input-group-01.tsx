@@ -55,7 +55,7 @@ const InputGroupDemo = () => {
                 transition={{ duration: 0.15 }}
                 className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium"
               >
-                <Loader2 className="size-3.5 animate-spin text-primary" />
+                <Loader2 className="size-3.5 animate-spin text-(--primary-ink,var(--primary))" />
                 <span>Saving</span>
               </motion.div>
             )}

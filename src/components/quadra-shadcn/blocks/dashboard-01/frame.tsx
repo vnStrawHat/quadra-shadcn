@@ -96,7 +96,7 @@ const rail = {
 }
 // A row of the open sidebar: 32px for a section or a page on its own, 28px for a page
 // in a section. Quiet until hovered; the active page in the primary colour.
-const row = "gap-2 px-2 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:text-primary"
+const row = "gap-2 px-2 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-(--primary-ink,var(--primary))/10 data-active:text-(--primary-ink,var(--primary))"
 
 // The page's own theme: the .dark class on <html>. Use your theme provider instead.
 const toggleDark = () => document.documentElement.classList.toggle("dark")

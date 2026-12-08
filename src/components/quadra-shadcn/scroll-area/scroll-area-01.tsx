@@ -44,7 +44,7 @@ const files: FileEntry[] = [
 
 const iconConfig: Record<FileType, { icon: React.ElementType; className: string }> = {
   folder:  { icon: Folder,      className: "text-amber-300" },
-  code:    { icon: FileCode,    className: "text-primary" },
+  code:    { icon: FileCode,    className: "text-(--primary-ink,var(--primary))" },
   image:   { icon: FileImage,   className: "text-teal-400" },
   text:    { icon: FileText,    className: "text-muted-foreground" },
   archive: { icon: FileArchive, className: "text-orange-400" },
@@ -95,7 +95,7 @@ export default function CustomFileExplorer() {
                       {file.name}
                     </span>
                     {file.author === "you" && (
-                      <Badge variant="outline" className="text-primary border-primary/30 hidden shrink-0 text-[10px] group-hover:inline-flex">
+                      <Badge variant="outline" className="text-(--primary-ink,var(--primary)) border-(--primary-ink,var(--primary))/30 hidden shrink-0 text-[10px] group-hover:inline-flex">
                         you
                       </Badge>
                     )}

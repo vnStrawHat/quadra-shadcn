@@ -152,14 +152,14 @@ export default function PremiumRibbon() {
 
       <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-muted-foreground uppercase opacity-70">
         <span
-          className={activePage === 1 ? "text-primary transition-colors" : ""}
+          className={activePage === 1 ? "text-(--primary-ink,var(--primary)) transition-colors" : ""}
         >
           First
         </span>
         <div className="w-1 h-1 rounded-full bg-border" />
         <span
           className={
-            activePage === totalPages ? "text-primary transition-colors" : ""
+            activePage === totalPages ? "text-(--primary-ink,var(--primary)) transition-colors" : ""
           }
         >
           Last

@@ -58,7 +58,7 @@ export const SelectableAvatar = React.forwardRef<
       <AvatarFallback
         className={cn(
           isSelected
-            ? "bg-primary/10 text-primary"
+            ? "bg-(--primary-ink,var(--primary))/10 text-(--primary-ink,var(--primary))"
             : "bg-muted text-muted-foreground"
         )}
       >

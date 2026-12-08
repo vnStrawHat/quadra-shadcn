@@ -57,7 +57,7 @@ export default function Dialog01() {
             showCloseButton={false}
           >
             <div className="flex flex-col items-center text-center gap-4">
-              <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary">
+              <div className="flex items-center justify-center size-10 rounded-full bg-(--primary-ink,var(--primary))/10 text-(--primary-ink,var(--primary))">
                 <SparklesIcon size={20} />
               </div>
               <DialogHeader className="items-center">

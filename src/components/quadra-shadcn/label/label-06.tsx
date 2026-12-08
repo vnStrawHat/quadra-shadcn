@@ -19,7 +19,7 @@ const FloatingLabel = () => {
         <UserRound
           className={cn(
             'size-4 shrink-0 transition-colors duration-300 mb-1',
-            focused ? 'text-primary' : 'text-muted-foreground',
+            focused ? 'text-(--primary-ink,var(--primary))' : 'text-muted-foreground',
           )}
         />
         <div className='relative flex-1'>
@@ -37,7 +37,7 @@ const FloatingLabel = () => {
             className={cn(
               'pointer-events-none absolute left-0 cursor-text transition-all duration-300 ease-in-out',
               isFloated
-                ? 'top-0.5 text-xs text-primary'
+                ? 'top-0.5 text-xs text-(--primary-ink,var(--primary))'
                 : 'top-5 text-sm text-muted-foreground',
             )}
           >

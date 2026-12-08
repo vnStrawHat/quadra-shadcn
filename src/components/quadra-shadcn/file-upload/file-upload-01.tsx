@@ -159,7 +159,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({ isDragActive }) => (
           className="text-muted-foreground flex flex-col items-center"
         >
           Drop it
-          <Upload size={24} className="h-6 w-6 text-primary shrink-0" />
+          <Upload size={24} className="h-6 w-6 text-(--primary-ink,var(--primary)) shrink-0" />
         </motion.p>
       ) : (
         <Upload size={24} className="h-6 w-6 text-muted-foreground shrink-0" />

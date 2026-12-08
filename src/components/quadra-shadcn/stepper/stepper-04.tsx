@@ -75,7 +75,7 @@ export default function Stepper04() {
                     isActive
                       ? "text-foreground"
                       : isCompleted
-                        ? "text-primary"
+                        ? "text-(--primary-ink,var(--primary))"
                         : "text-muted-foreground hover:text-foreground",
                   )}
                 >

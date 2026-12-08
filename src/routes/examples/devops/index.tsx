@@ -19,7 +19,7 @@ export const Route = createFileRoute("/examples/devops/")({
 // Requests in the theme's primary, 5xx in red: the one colour on the page that means
 // something is wrong.
 const trafficConfig = {
-  requests: { label: "Requests", color: "var(--primary)" },
+  requests: { label: "Requests", color: "var(--primary-ink, var(--primary))" },
   errors: { label: "5xx", color: "var(--destructive)" },
 } satisfies ChartConfig
 

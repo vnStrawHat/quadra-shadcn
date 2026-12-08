@@ -99,8 +99,8 @@ export function TextDecoder({
     return () => window.clearInterval(id);
   }, [text, glyphs, speed, reducedMotion]);
 
-  const scramble = scrambleColor ?? "var(--primary)";
-  const accent = accentColor ?? "var(--primary)";
+  const scramble = scrambleColor ?? "var(--primary-ink, var(--primary))";
+  const accent = accentColor ?? "var(--primary-ink, var(--primary))";
   const ink = inkColor ?? "currentColor";
 
   const style = {

@@ -48,7 +48,8 @@ from the parts. Sign-in pages use the auth blocks instead.
 - The menu: one page on its own first, then sections that fold (Collapsible) with their
   pages in a SidebarMenuSub. Section rows are h-8 rounded-lg font-medium, page rows h-7,
   \`gap-0.5\` between rows. Rows are text-muted-foreground, \`hover:bg-muted\`, and the
-  active page is \`bg-primary/10 text-primary\`. A count is mono text-xs text at the row's
+  active page is the primary as ink, \`text-(--primary-ink,var(--primary))\` on the same at
+  \`/10\`. A count is mono text-xs text at the row's
   right, red only when it counts faults; no pills. On the rail every page is a size-7
   icon button with a tooltip, the sections set apart by separators.
 - The page header: sticky, \`h-12 border-b px-4\`, as tall as the sidebar's header so the
@@ -57,9 +58,14 @@ from the parts. Sign-in pages use the auth blocks instead.
 - Colours come from the theme, so the frame sets none of its own. Install
   \`@quadra-shadcn/theme\` for them: in light the page and cards are white, the sidebar
   and the cells of a panel \`#f9fafb\`, primary \`#0f66ac\`; in dark the page is \`#0a0a0a\`, the
-  sidebar, cards and menus \`#15181b\`, the cells of a panel \`#0f0f10\`, primary \`#74ade8\`. The
+  sidebar, cards and menus \`#15181b\`, the cells of a panel \`#0f0f10\`, primary \`#2076c9\`. The
   cells read \`--panel\` as \`bg-(--panel,var(--sidebar))\`, so in an app that keeps its own
   theme they take its sidebar colour.
+- Primary is a fill under white text (a button, a checked box, the mark). Where it is
+  drawn on the page's own ground instead (a link, the active page and its tint, a
+  chart's leading line) read \`--primary-ink\`, the same blue in light and a lighter
+  \`#74ade8\` in dark, always with primary as the fallback:
+  \`text-(--primary-ink,var(--primary))\`, \`var(--primary-ink, var(--primary))\`.
 
 ### Pages
 
@@ -134,7 +140,8 @@ from the parts. Sign-in pages use the auth blocks instead.
   - A percentage is \`<UsageBar value>\`: a thin neutral bar, amber from 75%, red from 90%.
   - Ready over desired is \`<Ratio ready of>\`: mono \`2/3\`, the count red while short.
   - Faults in text are \`text-destructive\`, never \`text-red-600\`.
-  - A chart's leading series is \`var(--primary)\` (a line with a faint fill), the other a
+  - A chart's leading series is \`var(--primary-ink, var(--primary))\` (a line with a faint
+    fill), the other a
     \`var(--muted-foreground)\` line; thresholds are dashed ReferenceLines in amber-500 and
     destructive; axis labels are mono.
 - Copy: a description is facts joined by " · " ("14 in view · 3 not healthy · busiest
@@ -186,9 +193,10 @@ const RULES = `## Rules for code that uses these components
   and browser; give it a fixed width under SSR.
 - Imports: \`@/components/ui/<name>\`, \`@/hooks/use-mobile\`, and \`cn\` from \`@/lib/utils\`
   (clsx + tailwind-merge), which the app provides. Icons are lucide-react.
-- Charts: \`<ChartContainer config={{ cpu: { label: "CPU", color: "var(--primary)" } }}>\`
+- Charts: \`<ChartContainer config={{ cpu: { label: "CPU", color: "var(--primary-ink, var(--primary))" } }}>\`
   around Recharts, with ChartTooltip and ChartTooltipContent. The leading series takes
-  \`var(--primary)\` and a second one \`var(--muted-foreground)\`; \`var(--chart-1)\` to
+  \`var(--primary-ink, var(--primary))\` and a second one \`var(--muted-foreground)\`;
+  \`var(--chart-1)\` to
   \`var(--chart-5)\` are for a chart that has to tell more series apart.
 - Sizes follow shadcn base-nova: controls h-8 (sm h-7), text-sm. Radius tokens: rounded-sm
   4px, md 6px, lg 8px (buttons, fields), xl 10px (cards, dialogs), 2xl 12px, 3xl 14px,

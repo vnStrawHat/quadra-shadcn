@@ -123,8 +123,8 @@ const StatsCard = () => {
             className="flex items-center justify-between rounded-xl bg-muted/50 px-4 py-3"
           >
             <div className="flex items-center gap-3">
-              <div className="size-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                <stat.icon className="size-4 text-primary" />
+              <div className="size-8 rounded-lg bg-(--primary-ink,var(--primary))/10 flex items-center justify-center">
+                <stat.icon className="size-4 text-(--primary-ink,var(--primary))" />
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">{stat.label}</p>

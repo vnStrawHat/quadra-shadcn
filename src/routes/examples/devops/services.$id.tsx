@@ -59,7 +59,7 @@ export const Route = createFileRoute("/examples/devops/services/$id")({
 })
 
 const usageConfig = {
-  cpu: { label: "CPU %", color: "var(--primary)" },
+  cpu: { label: "CPU %", color: "var(--primary-ink, var(--primary))" },
   memory: { label: "Memory %", color: "var(--muted-foreground)" },
 } satisfies ChartConfig
 

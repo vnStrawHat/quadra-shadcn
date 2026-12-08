@@ -23,7 +23,7 @@ export const Route = createFileRoute("/examples/k8s/")({
 // CPU leads in the theme's primary; memory is a neutral line beside it. The only other
 // colours on the chart are the two thresholds the usage bars turn at.
 const usageConfig = {
-  cpu: { label: "CPU", color: "var(--primary)" },
+  cpu: { label: "CPU", color: "var(--primary-ink, var(--primary))" },
   memory: { label: "Memory", color: "var(--muted-foreground)" },
 } satisfies ChartConfig
 

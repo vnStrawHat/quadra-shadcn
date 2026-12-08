@@ -65,7 +65,7 @@ const SpinningText: React.FC<SpinningTextProps> = ({
       </motion.div>
       <div className="absolute flex items-center justify-center">
         {children || (
-          <Star className="text-primary fill-primary" size={radius / 2} />
+          <Star className="text-(--primary-ink,var(--primary)) fill-(--primary-ink,var(--primary))" size={radius / 2} />
         )}
       </div>
     </div>
@@ -81,10 +81,10 @@ const SpinningText02 = () => {
         fontSize={12}
         speed={20}
         direction="reverse"
-        className="text-primary font-medium"
+        className="text-(--primary-ink,var(--primary)) font-medium"
       >
-        <div className="size-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
-          <Star size={32} className="fill-primary text-primary animate-pulse" />
+        <div className="size-16 rounded-full bg-(--primary-ink,var(--primary))/10 border border-(--primary-ink,var(--primary))/20 flex items-center justify-center">
+          <Star size={32} className="fill-(--primary-ink,var(--primary)) text-(--primary-ink,var(--primary)) animate-pulse" />
         </div>
       </SpinningText>
     </div>

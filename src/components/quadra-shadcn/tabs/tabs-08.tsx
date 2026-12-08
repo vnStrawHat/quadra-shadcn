@@ -296,7 +296,7 @@ function NotificationsPanel() {
             <Circle
               className={cn(
                 "size-2 shrink-0 fill-current",
-                item.unread ? "text-primary" : "text-transparent",
+                item.unread ? "text-(--primary-ink,var(--primary))" : "text-transparent",
               )}
             />
             <div className="flex-1">

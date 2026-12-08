@@ -68,7 +68,7 @@ export default function InteractiveJump() {
                 <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
                   of {totalPages}
                 </span>
-                <Hash className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
+                <Hash className="w-3 h-3 text-muted-foreground group-hover:text-(--primary-ink,var(--primary)) transition-colors" />
               </motion.div>
             ) : (
               <motion.form

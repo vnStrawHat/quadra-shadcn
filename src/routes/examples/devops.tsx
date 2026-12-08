@@ -213,7 +213,7 @@ function DevopsLayout() {
                 <SidebarMenuButton
                   isActive={isActive(pathname, overview.to)}
                   render={<Link to={overview.to} />}
-                  className="h-8 gap-2 rounded-lg px-2 font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:text-primary"
+                  className="h-8 gap-2 rounded-lg px-2 font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-(--primary-ink,var(--primary))/10 data-active:text-(--primary-ink,var(--primary))"
                 >
                   <overview.icon />
                   <span>{overview.title}</span>
@@ -237,7 +237,7 @@ function DevopsLayout() {
                           <SidebarMenuSubButton
                             isActive={isActive(pathname, item.to)}
                             render={<Link to={item.to} />}
-                            className="h-7 gap-2 px-2 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-primary/10 data-active:font-medium data-active:text-primary [&>svg]:size-3.5 [&>svg]:text-current"
+                            className="h-7 gap-2 px-2 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-(--primary-ink,var(--primary))/10 data-active:font-medium data-active:text-(--primary-ink,var(--primary)) [&>svg]:size-3.5 [&>svg]:text-current"
                           >
                             <item.icon />
                             <span className="flex-1">{item.title}</span>

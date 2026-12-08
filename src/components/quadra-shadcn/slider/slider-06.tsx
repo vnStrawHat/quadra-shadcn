@@ -232,7 +232,7 @@ export function Slider07({
         <span
           className={cn(
             "font-medium tabular-nums transition-colors",
-            isDragging ? "text-primary" : "text-foreground",
+            isDragging ? "text-(--primary-ink,var(--primary))" : "text-foreground",
           )}
         >
           <NumberFlow value={displayValue} />
@@ -329,7 +329,7 @@ export function Slider07({
               className="pointer-events-none absolute top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
               style={{ left: `${targetPct}%` }}
             >
-              <span className="mb-1 -translate-y-3 text-xs tabular-nums text-primary">
+              <span className="mb-1 -translate-y-3 text-xs tabular-nums text-(--primary-ink,var(--primary))">
                 {displayValue}
                 {unit}
               </span>

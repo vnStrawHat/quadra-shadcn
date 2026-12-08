@@ -36,8 +36,8 @@ export default function TabsVertical() {
                 key={tab.id}
                 value={tab.id}
                 className={cn(
-                  "relative flex items-center cursor-pointer gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors outline-none w-full whitespace-nowrap bg-transparent data-active:bg-transparent data-active:text-primary dark:data-active:bg-transparent dark:data-active:border-transparent dark:data-active:text-primary border border-dashed data-active:border-transparent shadow-none data-active:shadow-none after:hidden justify-start text-muted-foreground hover:text-foreground hover:bg-muted/50",
-                  isActive ? "text-primary" : "text-muted-foreground"
+                  "relative flex items-center cursor-pointer gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors outline-none w-full whitespace-nowrap bg-transparent data-active:bg-transparent data-active:text-(--primary-ink,var(--primary)) dark:data-active:bg-transparent dark:data-active:border-transparent dark:data-active:text-(--primary-ink,var(--primary)) border border-dashed data-active:border-transparent shadow-none data-active:shadow-none after:hidden justify-start text-muted-foreground hover:text-foreground hover:bg-muted/50",
+                  isActive ? "text-(--primary-ink,var(--primary))" : "text-muted-foreground"
                 )}
               >
                 <Icon className="w-4 h-4 z-10" />
@@ -46,7 +46,7 @@ export default function TabsVertical() {
                 {isActive && (
                   <motion.div
                     layoutId="tabs-06-bg"
-                    className="absolute inset-0 bg-primary/10 rounded-lg"
+                    className="absolute inset-0 bg-(--primary-ink,var(--primary))/10 rounded-lg"
                     initial={false}
                     transition={{
                       type: "spring",
@@ -85,7 +85,7 @@ export default function TabsVertical() {
                 <div className="flex items-center gap-3 mb-4 text-foreground">
                   {(() => {
                     const ActiveIcon = tab.icon;
-                    return <ActiveIcon className="w-4 h-4 text-primary" />;
+                    return <ActiveIcon className="w-4 h-4 text-(--primary-ink,var(--primary))" />;
                   })()}
                   <h2 className="text-base font-bold">
                     {tab.label}

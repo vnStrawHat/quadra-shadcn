@@ -123,7 +123,7 @@ const LoginForm = () => {
                     <Checkbox id="terms" defaultChecked className="cursor-pointer"/>
                     <FieldLabel
                       htmlFor="terms"
-                      className="text-sm text-primary font-normal cursor-pointer"
+                      className="text-sm text-(--primary-ink,var(--primary)) font-normal cursor-pointer"
                     >
                       Remember this device
                     </FieldLabel>

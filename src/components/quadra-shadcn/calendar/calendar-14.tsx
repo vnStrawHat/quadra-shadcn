@@ -99,7 +99,7 @@ const RangeSelectionDemo = () => {
                         className={cn(
                           'h-7 justify-center text-xs font-normal cursor-pointer border border-border',
                           isActive(preset.range) &&
-                          'bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary'
+                          'bg-(--primary-ink,var(--primary))/10 text-(--primary-ink,var(--primary)) hover:bg-(--primary-ink,var(--primary))/15 hover:text-(--primary-ink,var(--primary))'
                         )}
                         onClick={() => {
                           setDate(preset.range)

@@ -39,7 +39,7 @@ export default function Questionnaire01() {
         >
           <AccordionTrigger className="hover:no-underline py-3 **:data-[slot=accordion-trigger-icon]:hidden">
             <div className="w-full flex items-center gap-3 text-left">
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-(--primary-ink,var(--primary))/10 text-(--primary-ink,var(--primary))">
                 <Atom className="size-4" />
               </div>
               <div className="flex-1 flex flex-col gap-0.5">

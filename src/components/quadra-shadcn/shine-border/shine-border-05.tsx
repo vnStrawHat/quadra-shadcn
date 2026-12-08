@@ -79,8 +79,8 @@ const AuroraCard = () => {
   return (
     <Card className="relative h-full rounded-[inherit] border-0 ring-0 bg-transparent p-0 gap-0!">
       <CardContent className="p-4 flex flex-col items-center text-center gap-3">
-        <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center">
-          <Sparkles className="size-5 text-primary" />
+        <div className="size-10 rounded-full bg-(--primary-ink,var(--primary))/10 flex items-center justify-center">
+          <Sparkles className="size-5 text-(--primary-ink,var(--primary))" />
         </div>
         <Badge variant="secondary">Aurora Glow</Badge>
         <h3 className="text-base font-semibold text-foreground">

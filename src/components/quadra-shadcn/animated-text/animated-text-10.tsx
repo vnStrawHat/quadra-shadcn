@@ -21,7 +21,7 @@ export function TextScanner({
   const reducedMotion = useReducedMotion();
 
   const ink = inkColor ?? "var(--foreground)";
-  const accent = accentColor ?? "var(--primary)";
+  const accent = accentColor ?? "var(--primary-ink, var(--primary))";
 
   const baseClass = cn(
     "relative inline-block font-semibold tracking-wide whitespace-pre",
