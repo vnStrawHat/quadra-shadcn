@@ -1,5 +1,5 @@
-// The blocks, in eight categories: dashboard, empty state, forgot password, login,
-// register, sidebars, two factor authentication and verify email.
+// The blocks, in nine categories: dashboard, empty state, forgot password, login,
+// register, settings, sidebars, two factor authentication and verify email.
 // `folder` is the block's folder under src/components/quadra-shadcn/blocks, which can
 // differ from its registry name; `entry` is the module the preview renders; `files`
 // are what the block installs. A file's `target` is where `shadcn add` writes it (its
@@ -54,6 +54,12 @@ export const blockCategories: Array<BlockCategory> = [
     "name": "dashboard",
     "title": "Dashboard",
     "description": "The frame for apps and dashboards: a bordered sidebar that collapses to a rail, a header with the breadcrumb, and pages that run edge to edge as ruled cells or dense tables.",
+    "masterCategory": "dashboard-ui"
+  },
+  {
+    "name": "settings",
+    "title": "Settings",
+    "description": "Settings pages in the default layout: one group of settings to a page, listed as tabs or down the left, in a centred column of cards with a search over every group.",
     "masterCategory": "dashboard-ui"
   },
   {
@@ -118,6 +124,10 @@ export const blocks: Array<Block> = [
         "target": "components/quadra-shadcn/blocks/dashboard-01/page.tsx"
       },
       {
+        "path": "src/components/quadra-shadcn/blocks/dashboard-01/frame.tsx",
+        "target": "components/quadra-shadcn/blocks/dashboard-01/frame.tsx"
+      },
+      {
         "path": "src/components/quadra-shadcn/blocks/dashboard-01/panel.tsx",
         "target": "components/quadra-shadcn/blocks/dashboard-01/panel.tsx"
       },
@@ -128,6 +138,48 @@ export const blocks: Array<Block> = [
       {
         "path": "src/components/quadra-shadcn/blocks/dashboard-01/data.ts",
         "target": "components/quadra-shadcn/blocks/dashboard-01/data.ts"
+      }
+    ]
+  },
+  {
+    "name": "settings-01",
+    "folder": "settings-01",
+    "entry": "src/components/quadra-shadcn/blocks/settings-01/page.tsx",
+    "title": "Settings 01 - Workspace Settings In Tabs With Search",
+    "description": "A settings page in the default layout, shown in the dashboard-01 frame, its groups as tabs under the title. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.",
+    "category": "settings",
+    "masterCategory": "dashboard-ui",
+    "iframeHeight": "780px",
+    "createdAt": "2026-12-08T00:00:00+07:00",
+    "files": [
+      {
+        "path": "src/components/quadra-shadcn/blocks/settings-01/page.tsx",
+        "target": "components/quadra-shadcn/blocks/settings-01/page.tsx"
+      },
+      {
+        "path": "src/components/quadra-shadcn/blocks/settings-01/settings.tsx",
+        "target": "components/quadra-shadcn/blocks/settings-01/settings.tsx"
+      }
+    ]
+  },
+  {
+    "name": "settings-02",
+    "folder": "settings-02",
+    "entry": "src/components/quadra-shadcn/blocks/settings-02/page.tsx",
+    "title": "Settings 02 - Workspace Settings With A Side List And Search",
+    "description": "The settings page of settings-01 with its groups listed down the left, as the app's sidebar lists its pages, and the search above the list; on a narrow page the list is a row that scrolls. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.",
+    "category": "settings",
+    "masterCategory": "dashboard-ui",
+    "iframeHeight": "780px",
+    "createdAt": "2026-12-08T00:00:00+07:00",
+    "files": [
+      {
+        "path": "src/components/quadra-shadcn/blocks/settings-02/page.tsx",
+        "target": "components/quadra-shadcn/blocks/settings-02/page.tsx"
+      },
+      {
+        "path": "src/components/quadra-shadcn/blocks/settings-01/settings.tsx",
+        "target": "components/quadra-shadcn/blocks/settings-01/settings.tsx"
       }
     ]
   },
