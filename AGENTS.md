@@ -84,6 +84,15 @@ index `shadcn search` reads, is committed too; only the root `registry.json` is 
   says. Never write CRLF: the registry embeds the sources, so it would leak into `public/r`.
 - **Brand.** The product is "Quadra shadcn"; don't describe it as derived from or
   compared with other kits. The one credit is in README.
+- **A decision comes with pictures.** Before asking the user to decide anything that
+  can be seen (a colour, a state, a layout, keeping or reverting a change), send
+  high-resolution images that set the cases side by side: before and after, or each
+  option, built or not. Label each case on the image, put any measured figure under it
+  (a contrast ratio, a size), crop close to the part that changes, then ask. The browser
+  tool's own screenshots are too small to read on a phone: capture the running site
+  with headless Chrome over the DevTools protocol at device scale 2 (4 for a single
+  control), and show an option that is not built yet by injecting its style over the
+  page. Keep the images out of the repository.
 - **Git.** Commit only when asked; never push or add a remote without being asked.
   Messages follow [Conventional Commits](https://www.conventionalcommits.org):
   `type(scope): summary`, with type one of `feat`, `fix`, `docs`, `style`, `refactor`,

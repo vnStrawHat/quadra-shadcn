@@ -150,8 +150,9 @@ red). The planes were measured and left: a panel is 1.04:1 off the page in light
 black. A hovered primary button (and a link badge) no longer fades to `primary/80`,
 which left white text at 3.96:1 in light: it mixes 15% of the foreground into the
 primary, as the secondary button does with 5%, so the fill moves away from its text in
-both themes (7.64:1 in light, 7.76:1 in dark). The 19 examples that write
-`hover:bg-primary/80` on their own elements are as they were. The registry's `theme`
+both themes (7.64:1 in light, 7.76:1 in dark). The 19 examples that set
+`hover:bg-primary/80` (one `/90`) on a default `Button` have lost that class, so they
+take the primitive's hover. The registry's `theme`
 item ships these. Examples that set `bg-background` inside a card show as a darker
 inset. The page and the cells are neutral greys under blue-tinted cards; before, the
 page and the sidebar were one plane, `#0f1114`.
