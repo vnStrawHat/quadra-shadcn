@@ -77,7 +77,7 @@ const InviteCard = () => {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button className="w-full cursor-pointer hover:bg-primary/80">Send Invites</Button>
+                    <Button className="w-full cursor-pointer">Send Invites</Button>
                 </CardFooter>
             </Card>
         </div>

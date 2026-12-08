@@ -73,7 +73,7 @@ export default function Dialog01() {
                 >
                   Close
                 </DialogClose>
-                <DialogClose render={<Button className="flex-1 cursor-pointer hover:bg-primary/80" />}>
+                <DialogClose render={<Button className="flex-1 cursor-pointer" />}>
                   Got it
                 </DialogClose>
               </div>

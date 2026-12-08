@@ -59,7 +59,7 @@ const SignInFormDemo = () => {
           <Input id="signin-password" type="password" placeholder="••••••••" />
         </Field>
         <Field>
-          <Button type="submit" className="hover:bg-primary/80 cursor-pointer">Sign in</Button>
+          <Button type="submit" className="cursor-pointer">Sign in</Button>
           <FieldDescription className="text-center">
             Don&apos;t have an account? <a href="#">Sign up</a>
           </FieldDescription>

@@ -39,7 +39,7 @@ export default function OnboardingStepper() {
         </Button>
         <Button
           size="sm"
-          className="cursor-pointer hover:bg-primary/80"
+          className="cursor-pointer"
           onClick={() => setCurrent((c) => Math.min(TOTAL_STEPS, c + 1))}
           disabled={current === TOTAL_STEPS}
         >

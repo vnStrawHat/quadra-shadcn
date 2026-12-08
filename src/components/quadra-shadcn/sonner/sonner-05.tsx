@@ -39,7 +39,7 @@ const ToastComponent = () => {
             Configure
           </Button>
           <Button 
-            className="flex-1 cursor-pointer text-xs gap-1.5 hover:bg-primary/80" 
+            className="flex-1 cursor-pointer text-xs gap-1.5" 
             onClick={() => toast.dismiss()}
           >
             <ExternalLink className="size-3.5" aria-hidden="true" />

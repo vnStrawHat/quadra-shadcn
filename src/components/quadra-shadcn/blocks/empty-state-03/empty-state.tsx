@@ -122,7 +122,7 @@ const EmptyState = ({
                       >
                         <Button
                           onClick={primaryAction.onClick}
-                          className="cursor-pointer gap-1.5 hover:bg-primary/80"
+                          className="cursor-pointer gap-1.5"
                         >
                           {primaryAction.icon}
                           {primaryAction.label}

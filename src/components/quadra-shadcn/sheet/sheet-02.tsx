@@ -151,7 +151,7 @@ const SheetWithScrollableContentDemo = () => {
             </div>
           </div>
           <SheetFooter>
-            <SheetClose render={<Button type='submit' className='cursor-pointer hover:bg-primary/80' />}>Accept</SheetClose>
+            <SheetClose render={<Button type='submit' className='cursor-pointer' />}>Accept</SheetClose>
             <SheetClose render={<Button variant='outline' className='cursor-pointer' />}>Decline</SheetClose>
           </SheetFooter>
         </ScrollArea>

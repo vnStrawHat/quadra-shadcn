@@ -21,7 +21,7 @@ const WithTodayButtonDemo = () => {
                 setMonth(new Date())
                 setDate(new Date())
               }}
-              className="hover:bg-primary/80 cursor-pointer"
+              className="cursor-pointer"
             >
               Today
             </Button>

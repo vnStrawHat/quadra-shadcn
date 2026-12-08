@@ -153,7 +153,7 @@ const Stepper02 = () => {
               ) : (
                 <Button
                   type="button"
-                  className="rounded-lg cursor-pointer ml-auto hover:bg-primary/80"
+                  className="rounded-lg cursor-pointer ml-auto"
                   onClick={handleNext}
                 >
                   Continue

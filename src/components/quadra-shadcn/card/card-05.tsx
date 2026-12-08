@@ -29,7 +29,7 @@ const InviteMemberCard = () => {
                             </EmptyDescription>
                         </EmptyHeader>
                         <EmptyContent>
-                            <Button size="sm" className="cursor-pointer hover:bg-primary/80">
+                            <Button size="sm" className="cursor-pointer">
                                 Invite Members
                             </Button>
                         </EmptyContent>

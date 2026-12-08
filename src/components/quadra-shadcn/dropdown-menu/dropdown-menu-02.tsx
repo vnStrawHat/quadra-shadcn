@@ -127,7 +127,7 @@ const Dropdown = ({ trigger, defaultOpen, align = "end" }: Props) => {
 
             {/* button */}
             <div className="mx-1.5 my-1 p-2">
-              <Button className="rounded-xl w-full cursor-pointer hover:bg-primary/80">
+              <Button className="rounded-xl w-full cursor-pointer">
                 See All Notifications
               </Button>
             </div>

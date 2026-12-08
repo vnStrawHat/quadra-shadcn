@@ -46,7 +46,7 @@ const SheetSideDemo = () => {
               </div>
             </div>
             <SheetFooter>
-              <Button type="submit" className="cursor-pointer hover:bg-primary/80">Save changes</Button>
+              <Button type="submit" className="cursor-pointer">Save changes</Button>
               <SheetClose render={<Button variant="outline" className="cursor-pointer">Close</Button>} />
             </SheetFooter>
           </SheetContent>

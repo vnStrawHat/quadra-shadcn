@@ -170,7 +170,7 @@ const AdvancedFiltersDemo = () => {
           >
             Clear All
           </Button>
-          <SheetClose render={<Button className="flex-1 cursor-pointer hover:bg-primary/80" />}>
+          <SheetClose render={<Button className="flex-1 cursor-pointer" />}>
             Apply Filters
           </SheetClose>
         </SheetFooter>

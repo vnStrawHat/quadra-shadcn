@@ -17,7 +17,7 @@ const PopoverAboutDemo = () => {
               Welcome to Quadra shadcn - your go-to library of beautifully crafted, registry-ready UI components built on shadcn/ui.
             </p>
           </div>
-          <Button size='sm' nativeButton={false} render={<a href='#' />} className="hover:bg-primary/80 cursor-pointer">
+          <Button size='sm' nativeButton={false} render={<a href='#' />} className="cursor-pointer">
             Learn More
           </Button>
         </div>

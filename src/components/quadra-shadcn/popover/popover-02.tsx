@@ -58,7 +58,7 @@ const PopoverProfileCardDemo = () => {
             </div>
           </div>
           <div className='mt-4 flex gap-2'>
-            <Button size='sm' className='flex-1 cursor-pointer hover:bg-primary/80'>
+            <Button size='sm' className='flex-1 cursor-pointer'>
               Follow
             </Button>
             <Button

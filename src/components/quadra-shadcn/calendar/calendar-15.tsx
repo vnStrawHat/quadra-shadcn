@@ -121,7 +121,7 @@ const WithPricingDemo = () => {
                 <span className='text-xl font-bold tracking-tight'>${selectedPrice}</span>
                 <span className='ml-1 text-sm text-muted-foreground'>/ seat</span>
               </div>
-              <Button size='sm' className='rounded-lg px-4 text-xs font-semibold hover:bg-primary/80 cursor-pointer'>
+              <Button size='sm' className='rounded-lg px-4 text-xs font-semibold cursor-pointer'>
                 Reserve
               </Button>
             </div>

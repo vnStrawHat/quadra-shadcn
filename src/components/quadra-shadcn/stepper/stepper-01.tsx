@@ -176,7 +176,7 @@ export default function StepperDemo() {
           ) : (
             <Button
               onClick={handleNext}
-              className=" hover:bg-primary/90 cursor-pointer"
+              className="cursor-pointer"
             >
               Next
             </Button>
