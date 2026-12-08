@@ -4,7 +4,7 @@ import { Plus, ShieldAlert, Trash2, Webhook } from "lucide-react"
 import { toast } from "sonner"
 
 import { envVars, sonnerId } from "@/examples/devops/data"
-import { cell, foot, head, joined, panel } from "@/examples/panel"
+import { cell, foot, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -51,7 +51,7 @@ function SettingsPage() {
           <AlertDescription>Changes are audited and take effect on the next deploy.</AlertDescription>
         </Alert>
 
-        <Tabs defaultValue="general" className="flex-1 gap-0 bg-sidebar">
+        <Tabs defaultValue="general" className="flex-1 gap-0 bg-(--panel,var(--sidebar))">
           <TabsList variant="line" className="w-full justify-start rounded-none border-b bg-card px-2">
             <TabsTrigger value="general" className="flex-none">General</TabsTrigger>
             <TabsTrigger value="variables" className="flex-none">Variables</TabsTrigger>

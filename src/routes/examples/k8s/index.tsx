@@ -6,7 +6,7 @@ import { ArrowRight, TriangleAlert } from "lucide-react"
 import type { ChartConfig } from "@/components/ui/chart"
 import { deploymentTone, deployments, events, namespaces, nodeTone, nodes, pods, usage } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
-import { Stat, cell, head, joined, panel } from "@/examples/panel"
+import { Stat, cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { PageTitle, Ratio, StatusBadge, UsageBar, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
 import { cn } from "@/lib/utils"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -70,7 +70,7 @@ function Overview() {
 
   return (
     <>
-      <PageTitle title="Cluster overview" description="Health of the nodes and workloads, and what needs attention." />
+      <PageTitle title="Cluster overview" description={`${nodes.length} nodes · ${ownPods.length} pods · ${problems} failing or pending`} />
 
       <Card className={cn(panel, joined)}>
         {attention.some((d) => d.status === "Degraded") && (

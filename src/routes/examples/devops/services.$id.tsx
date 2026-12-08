@@ -15,7 +15,7 @@ import {
   services,
   sonnerId,
 } from "@/examples/devops/data"
-import { Stat, cell, foot, head, joined, panel } from "@/examples/panel"
+import { Stat, cell, foot, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import {
   AlertDialog,
@@ -191,7 +191,7 @@ function ServicePage() {
         </div>
 
         {/* The tabs on a 32px bar like the cells' headers, their panels below */}
-        <Tabs defaultValue="overview" className="flex-1 gap-0 bg-sidebar">
+        <Tabs defaultValue="overview" className="flex-1 gap-0 bg-(--panel,var(--sidebar))">
           <TabsList variant="line" className="w-full justify-start rounded-none border-b bg-card px-2">
             <TabsTrigger value="overview" className="flex-none">Overview</TabsTrigger>
             <TabsTrigger value="config" className="flex-none">Configuration</TabsTrigger>
@@ -219,7 +219,7 @@ function ServicePage() {
             </div>
 
             {/* Its header folds the table away */}
-            <Collapsible defaultOpen className="flex min-w-0 flex-col bg-sidebar">
+            <Collapsible defaultOpen className="flex min-w-0 flex-col bg-(--panel,var(--sidebar))">
               <CollapsibleTrigger
                 render={<CardHeader className={cn(head, "group grid-cols-[1fr_auto] text-left")} />}
                 nativeButton={false}

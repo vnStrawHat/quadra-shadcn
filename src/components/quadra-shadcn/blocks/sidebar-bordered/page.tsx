@@ -241,7 +241,7 @@ function Content({ title }: { title: string }) {
   const { isMobile } = useSidebar()
 
   return (
-    <SidebarInset className="min-w-0 dark:bg-[#0a0a0a]">
+    <SidebarInset className="min-w-0">
       <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
         {isMobile && <SidebarTrigger />}
         <span className="text-sm font-medium">{title}</span>
@@ -277,7 +277,7 @@ const Page = () => {
   return (
     <SidebarProvider style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" } as CSSProperties}>
       {/* The default variant: a border on its right, collapsing to a rail of icons */}
-      <Sidebar collapsible="icon" className="dark:[--sidebar:#0f0f10]">
+      <Sidebar collapsible="icon">
         <SidebarHeader className={rail.pad}>
           {/* The wordmark open, the Q alone on the rail */}
           <div className="flex h-8 items-center justify-between gap-1 pl-1 group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-1 group-data-[collapsible=icon]:pl-0">

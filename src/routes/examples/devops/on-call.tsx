@@ -4,7 +4,7 @@ import { ArrowLeftRight, BellRing, Clock } from "lucide-react"
 import { toast } from "sonner"
 
 import { people, platformSchedule, rotations, sonnerId, week } from "@/examples/devops/data"
-import { cell, head, joined, panel } from "@/examples/panel"
+import { cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -44,7 +44,7 @@ function OnCallPage() {
             const primary = people[r.primary]
             const secondary = people[r.secondary]
             return (
-              <Item key={r.team} className="rounded-none bg-sidebar px-4">
+              <Item key={r.team} className="rounded-none bg-(--panel,var(--sidebar)) px-4">
                 <ItemMedia>
                   <AvatarGroup>
                     <Avatar>

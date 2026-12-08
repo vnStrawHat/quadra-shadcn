@@ -5,7 +5,7 @@ import { toast } from "sonner"
 
 import type { Incident, IncidentStatus, TimelineEntry } from "@/examples/devops/data"
 import { incidents as seed, people, severityClass, sonnerId } from "@/examples/devops/data"
-import { cell, head, joined, panel } from "@/examples/panel"
+import { cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -107,7 +107,7 @@ function IncidentsPage() {
       {/* Master/detail: the list and the selected incident as two cells filling the panel */}
       <Card className={cn(panel, joined)}>
         <div className={cn("grid min-w-0 flex-1 lg:grid-cols-[22rem_minmax(0,1fr)]", joined)}>
-          <div className="flex min-w-0 flex-col bg-sidebar">
+          <div className="flex min-w-0 flex-col bg-(--panel,var(--sidebar))">
             <Tabs
               value={view}
               onValueChange={(v) => {
@@ -145,7 +145,7 @@ function IncidentsPage() {
           </div>
 
           {!selected ? (
-            <div className="relative flex min-h-80 flex-col overflow-hidden bg-sidebar">
+            <div className="relative flex min-h-80 flex-col overflow-hidden bg-(--panel,var(--sidebar))">
               <DotPattern className="[mask-image:radial-gradient(260px_circle_at_center,white,transparent)] fill-muted-foreground/30" />
               <Empty className="relative">
                 <EmptyHeader>

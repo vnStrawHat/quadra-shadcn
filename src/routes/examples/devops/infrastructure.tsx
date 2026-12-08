@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router"
 
 import type { Cluster, NodePool } from "@/examples/devops/data"
 import { clusters as seed, healthDot, healthLabel } from "@/examples/devops/data"
-import { barTone, cell, head, joined, panel } from "@/examples/panel"
+import { barTone, cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

@@ -310,7 +310,7 @@ function Content({ title }: { title: string }) {
   const { isMobile } = useSidebar()
 
   return (
-    <SidebarInset className="min-w-0 dark:bg-[#0a0a0a]">
+    <SidebarInset className="min-w-0">
       <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
         {isMobile && <SidebarTrigger />}
         <span className="text-sm font-medium">{title}</span>
@@ -344,14 +344,11 @@ const Page = () => {
   const [active, setActive] = useState("Leads")
 
   return (
-    // Dark mode on near-black: the sidebar's variable on the provider (the page behind
-    // the inset card) and on the sidebar (its sheet on phones), and the card itself.
     <SidebarProvider
-      className="dark:[--sidebar:#0f0f10]"
       style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "2.5rem" } as CSSProperties}
     >
       {/* Collapsed, it keeps a rail of icons with tooltips */}
-      <Sidebar variant="inset" collapsible="icon" className={cn("dark:[--sidebar:#0f0f10]", rail.panel)}>
+      <Sidebar variant="inset" collapsible="icon" className={rail.panel}>
         <SidebarHeader className={`gap-2 group-data-[collapsible=icon]:gap-1 ${rail.pad}`}>
           <div className="flex items-center gap-1 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-0.5">
             <WorkspaceSwitcher />

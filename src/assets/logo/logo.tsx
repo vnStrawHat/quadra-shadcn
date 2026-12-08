@@ -7,7 +7,7 @@ const ink = "fill-[#030712] dark:fill-[#dce0e5]";
 const inkStroke = "stroke-[#030712] dark:stroke-[#dce0e5]";
 const guide = "fill-none stroke-[#2563eb] dark:stroke-[#74ade8]";
 const guideFill = "fill-[#2563eb] dark:fill-[#74ade8]";
-const anchor = "fill-white stroke-[#2563eb] dark:fill-[#0f1114] dark:stroke-[#74ade8]";
+const anchor = "fill-background stroke-[#2563eb] dark:stroke-[#74ade8]";
 
 const Logo = (props: SVGAttributes<SVGElement>) => {
   return (

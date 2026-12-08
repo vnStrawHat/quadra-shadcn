@@ -4,7 +4,7 @@ import { Rocket, Siren } from "lucide-react"
 
 import type { ChartConfig } from "@/components/ui/chart"
 import { deployments, healthDot, healthLabel, incidents, releases, services, traffic } from "@/examples/devops/data"
-import { Stat, barTone, cell, foot, head, joined, panel } from "@/examples/panel"
+import { Stat, barTone, cell, foot, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"

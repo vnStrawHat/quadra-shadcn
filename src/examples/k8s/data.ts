@@ -2,6 +2,8 @@
 // at module load, never Math.random or Date.now while rendering, so the server and
 // the browser draw the same cluster. Ages are minutes before a fixed "now".
 
+import type { Tone } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+
 function mulberry32(seed: number) {
   return () => {
     seed |= 0
@@ -35,16 +37,9 @@ export function formatAge(minutes: number) {
   return `${d}d${h % 24 ? ` ${h % 24}h` : ""}`
 }
 
-// The status dot of every kind, by its status text.
-export type Tone = "ok" | "warn" | "bad" | "info" | "idle"
-// A dot is coloured only when the state is not the healthy one: ok is as quiet as idle.
-export const toneDot: Record<Tone, string> = {
-  ok: "bg-muted-foreground/50",
-  warn: "bg-amber-500",
-  bad: "bg-destructive",
-  info: "bg-sky-500",
-  idle: "bg-muted-foreground/50",
-}
+// The status dot of every kind, by its status text: the dashboard-01 block's tones.
+export type { Tone }
+export { toneDot } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 
 // ---- Nodes -------------------------------------------------------------------
 

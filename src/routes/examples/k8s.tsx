@@ -240,9 +240,8 @@ function K8sLayout() {
 
   return (
     <NamespaceContext.Provider value={{ namespace, setNamespace }}>
-      {/* The DevOps console's frame: a near-black sidebar set to the variable here, so the
-          cell headers on the pages, which read --sidebar too, stay the same colour */}
-      <SidebarProvider className="dark:[--sidebar:#0f0f10]" style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" } as CSSProperties}>
+      {/* The frame of the dashboard-01 block, with router links */}
+      <SidebarProvider style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" } as CSSProperties}>
         {/* Set off from the page by its border; collapses to a rail of icons */}
         <Sidebar collapsible="icon">
           {/* 48px open or on the rail, so its separator meets the page header's line */}
@@ -350,8 +349,7 @@ function K8sLayout() {
           </SidebarFooter>
         </Sidebar>
 
-        {/* The near-black page, as a variable so the sticky header follows */}
-        <SidebarInset className="min-w-0 dark:[--background:#0a0a0a]">
+        <SidebarInset className="min-w-0">
           {/* As tall as the sidebar's header */}
           <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur">
             <SidebarTrigger className="-ml-1 md:hidden" />

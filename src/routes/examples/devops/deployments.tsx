@@ -5,7 +5,7 @@ import { toast as sonner } from "sonner"
 
 import type { Deployment, Stage, StageStatus } from "@/examples/devops/data"
 import { deployments as seed, pipelineLog, services, sonnerId } from "@/examples/devops/data"
-import { cell, head, joined, panel } from "@/examples/panel"
+import { cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

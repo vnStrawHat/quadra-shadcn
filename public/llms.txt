@@ -2,7 +2,8 @@
 
 > shadcn/ui components and blocks for React 19 and Tailwind CSS 4, on Base UI, with
 > lucide icons and Recharts. A shadcn registry served from GitHub: every item installs
-> with the shadcn CLI.
+> with the shadcn CLI. App screens follow one default layout and style, the
+> dashboard-01 block: read "Default layout and style" before building a page.
 
 ## Setup in an app
 
@@ -16,7 +17,7 @@ components.json:
 Then:
 
 ```sh
-bunx --bun shadcn@latest add @quadra-shadcn/theme          # optional: colours and radius
+bunx --bun shadcn@latest add @quadra-shadcn/theme          # the colours (light and dark) and radius of the default layout
 bunx --bun shadcn@latest add @quadra-shadcn/button @quadra-shadcn/dialog
 bunx --bun shadcn@latest search @quadra-shadcn -q sidebar  # find items
 bunx --bun shadcn@latest view @quadra-shadcn/command-01    # read an item's code
@@ -26,6 +27,98 @@ bunx --bun shadcn@latest mcp init --client claude          # shadcn's MCP server
 Without the namespace, add by URL: `bunx --bun shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json`.
 Every item, with its title and description: https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/registry.json.
 An example or block brings the ui files it uses with it.
+
+## Default layout and style
+
+Unless the user asks for another look, every app screen you build with these components
+(an admin, a dashboard, a console, a list or a detail page) uses this layout and style.
+Do not fall back to padded pages of separate rounded cards. Start from the block that is
+this layout in code:
+
+```sh
+bunx --bun shadcn@latest add @quadra-shadcn/dashboard-01
+```
+
+It installs to components/quadra-shadcn/blocks/dashboard-01/: `page.tsx` (the frame and
+two pages: an overview of cells and a table), `panel.tsx` (the page parts named below),
+`resource-table.tsx` (the table) and `data.ts` (sample data). Keep the frame, move it to
+the app's layout route, give every navigation item the router's link in `render`, and
+build each page from the parts. Sign-in pages use the auth blocks instead.
+
+### Frame
+
+- `<SidebarProvider style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" }}>`
+  with `<Sidebar collapsible="icon">` in its default variant: 224px wide, a border on
+  its right, collapsing to a 48px rail of icons.
+- The sidebar, top to bottom: a 48px header (a size-7 logo tile and the product name), a
+  separator that runs to the border (`<SidebarSeparator className="mx-0" />`), the menu,
+  the user's row (its menu opens to the right), a separator, and the SidebarTrigger at
+  the right.
+- The menu: one page on its own first, then sections that fold (Collapsible) with their
+  pages in a SidebarMenuSub. Section rows are h-8 rounded-lg font-medium, page rows h-7,
+  `gap-0.5` between rows. Rows are text-muted-foreground, `hover:bg-muted`, and the
+  active page is `bg-primary/10 text-primary`. A count is mono text-xs text at the row's
+  right, red only when it counts faults; no pills. On the rail every page is a size-7
+  icon button with a tooltip, the sections set apart by separators.
+- The page header: sticky, `h-12 border-b px-4`, as tall as the sidebar's header so the
+  two lines meet. Left, a breadcrumb (home with the House icon, " / " between); right,
+  the page-wide controls at `size="sm"`.
+- Colours come from the theme, so the frame sets none of its own. Install
+  `@quadra-shadcn/theme` for them: in dark the page is `#0a0a0a`, the sidebar, cards
+  and menus `#15181b`, and the cells of a panel `#0f0f10` (`--panel`, which the page
+  parts read as `bg-(--panel,var(--sidebar))`). In an app that keeps its own theme the
+  cells take its sidebar colour.
+
+### Pages
+
+- A page runs edge to edge: no padding around its content, no max-width, no gaps between
+  cards, no rounded outer corners, no shadows. It is `<PageTitle>` (padded p-4: an h1 at
+  text-2xl font-medium, one line of facts, actions at the right) and then a panel or a
+  table.
+- A panel is one `<Card className={cn(panel, joined)}>`. Inside it, each row is a grid
+  that takes `joined` (`<div className={cn("grid lg:grid-cols-3", joined)}>`) and each
+  grid child takes `cell`. The 1px gaps over the border colour are the lines; never add
+  borders or margins between cells. A cell's CardHeader takes `head`: one 32px line on
+  the card colour with a text-sm title, a muted note after it, and a ghost `size="xs"`
+  link as CardAction. Give the last row `flex-1` so the panel fills the page.
+- Vary the cells: a row of three or four statistics, then one wide chart beside a narrow
+  ranked list, then lists or a table. One chart per page; anything else that shows data
+  is a ranked list with thin bars or a table, not a second chart.
+- A statistic is `<Stat label value>`: the label, a text-2xl figure and one mono text-xs
+  line of context ("of allocatable · peak 78% in 24h"). No icon, sparkline or bar in it.
+- A list in a cell is rows of h-8 px-4, flush to the cell's edges (`gap-0 pb-0` on the
+  cell). A table in a cell has 32px rows (`[&_td]:h-8 [&_td]:py-0 [&_th]:h-8`).
+- A list page is `<ResourceTable>` straight under the PageTitle: ruled above and below
+  only, a 40px bar with the search and `sm` filters, a 32px header, one-line 32px rows
+  with ruled columns, a 40px pager bar. Sortable headers are `<SortHeader column>`. One
+  line per row: what would be a second line is its own column. A row opens its detail in
+  a right Sheet (`data-[side=right]:w-full data-[side=right]:sm:max-w-2xl`) with line Tabs.
+- An empty page keeps the panel: `<Card className={cn(panel, "justify-center")}>` around
+  an Empty.
+
+### Style
+
+- Density: controls h-8, and `sm` (h-7) in bars, headers and filters; rows 32px; body
+  text-sm; padding p-4 and px-4. Spacing on the 4px grid.
+- Type: two weights, 400 and 500. Sentence case, no uppercase labels. Resource names,
+  versions, ids, counts, ages and every figure in a table are
+  `font-mono text-xs tabular-nums` (the `figure` class string) so columns line up.
+- Colour marks only what is not healthy. Surfaces, borders, text and healthy states stay
+  neutral; the primary marks the active page, the main action and a chart's leading series.
+  - A status is `<StatusBadge tone>`: an outline Badge with a 6px dot. `ok` and `idle`
+    are a neutral dot (`bg-muted-foreground/50`), `warn` amber-500, `bad` destructive,
+    `info` (in progress) sky-500. Never a green dot for healthy.
+  - A percentage is `<UsageBar value>`: a thin neutral bar, amber from 75%, red from 90%.
+  - Ready over desired is `<Ratio ready of>`: mono `2/3`, the count red while short.
+  - Faults in text are `text-destructive`, never `text-red-600`.
+  - A chart's leading series is `var(--primary)` (a line with a faint fill), the other a
+    `var(--muted-foreground)` line; thresholds are dashed ReferenceLines in amber-500 and
+    destructive; axis labels are mono.
+- Copy: a description is facts joined by " · " ("14 in view · 3 not healthy · busiest
+  first"), with no trailing period. Placeholders are short ("Filter services"). No
+  exclamation marks, no greetings, no emoji.
+- Icons are lucide at 16px in their text's colour, one per navigation row; none in card
+  titles or statistics.
 
 ## Rules for code that uses these components
 
@@ -45,10 +138,12 @@ An example or block brings the ui files it uses with it.
 - Data tables are `table` driven by @tanstack/react-table: data-table-01 brings it,
   with sorting, filter, paging, row selection, column visibility, column reordering
   (@dnd-kit) and row actions.
-  TableFrame gives the bordered frame.
-- Status badges: `<Badge variant="outline">` with a coloured dot
-  (`<span className="size-1.5 rounded-full bg-emerald-500" />`) and the label; Badge has
-  no success or warning variant.
+  TableFrame gives the bordered frame. For a list page in the default layout use
+  dashboard-01's ResourceTable.
+- Status badges: `<Badge variant="outline">` with a 6px dot
+  (`<span className="size-1.5 rounded-full bg-muted-foreground/50" />`) and the label; Badge
+  has no success or warning variant. The dot is neutral for a healthy state, bg-amber-500
+  for a warning and bg-destructive for a fault (dashboard-01's StatusBadge).
 - DialogContent and SheetContent show a close (X) button unless `showCloseButton={false}`;
   DialogFooter adds a Close button with `showCloseButton`. For Cancel, use
   `<DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>`.
@@ -67,8 +162,10 @@ An example or block brings the ui files it uses with it.
   and browser; give it a fixed width under SSR.
 - Imports: `@/components/ui/<name>`, `@/hooks/use-mobile`, and `cn` from `@/lib/utils`
   (clsx + tailwind-merge), which the app provides. Icons are lucide-react.
-- Charts: `<ChartContainer config={{ cpu: { label: "CPU", color: "var(--chart-1)" } }}>`
-  around Recharts, with ChartTooltip and ChartTooltipContent.
+- Charts: `<ChartContainer config={{ cpu: { label: "CPU", color: "var(--primary)" } }}>`
+  around Recharts, with ChartTooltip and ChartTooltipContent. The leading series takes
+  `var(--primary)` and a second one `var(--muted-foreground)`; `var(--chart-1)` to
+  `var(--chart-5)` are for a chart that has to tell more series apart.
 - Sizes follow shadcn base-nova: controls h-8 (sm h-7), text-sm. Radius tokens: rounded-sm
   4px, md 6px, lg 8px (buttons, fields), xl 10px (cards, dialogs), 2xl 12px, 3xl 14px,
   4xl 16px. Install `@quadra-shadcn/theme` for the same colours (light and dark) and radius.
@@ -157,6 +254,7 @@ Installed to components/ui/<name>.tsx; the parts are what the file exports.
 
 Whole pages or sections, installed to components/quadra-shadcn/blocks/<name>/.
 
+- dashboard-01 (Dashboard): The default layout for an app or a dashboard: a bordered 224px sidebar of sections that fold away and collapse to a rail of icons, a 48px header with the breadcrumb, and pages that run edge to edge. An overview page is one card split into ruled cells (statistics, a usage chart with thresholds, ranked lists); a list page is a table of one-line 32px rows with search, a filter, sorting and paging. Colour marks only what is not healthy.
 - sidebar-inset (Sidebars): An inset sidebar with the page as a rounded card beside it: a workspace switcher, search, counts, sections that fold away and the user's menu, beside a skeleton page. It collapses to a rail of icons.
 - sidebar-bordered (Sidebars): A sidebar set off from the page by a border: the Quadra shadcn logo with the toggle at the top above a full-width separator, counts, sections that fold away and the user's menu at the foot, opening beside the sidebar, next to a skeleton page. It collapses to a rail of icons.
 - sidebar-sections (Sidebars): A dashboard sidebar of sections that open on their own, with an icon on every item, counts and the active item in the primary colour.

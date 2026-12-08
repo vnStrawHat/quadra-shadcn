@@ -1,5 +1,5 @@
-// The blocks, in seven categories: empty state, forgot password, login, register,
-// sidebars, two factor authentication and verify email.
+// The blocks, in eight categories: dashboard, empty state, forgot password, login,
+// register, sidebars, two factor authentication and verify email.
 // `folder` is the block's folder under src/components/quadra-shadcn/blocks, which can
 // differ from its registry name; `entry` is the module the preview renders; `files`
 // are what the block installs. A file's `target` is where `shadcn add` writes it (its
@@ -51,6 +51,12 @@ export const masterCategories: Array<MasterCategory> = [
 
 export const blockCategories: Array<BlockCategory> = [
   {
+    "name": "dashboard",
+    "title": "Dashboard",
+    "description": "The frame for apps and dashboards: a bordered sidebar that collapses to a rail, a header with the breadcrumb, and pages that run edge to edge as ruled cells or dense tables.",
+    "masterCategory": "dashboard-ui"
+  },
+  {
     "name": "sidebars",
     "title": "Sidebars",
     "description": "Shadcn UI sidebar component to add navigation to dashboards and applications. Build responsive sidebars with customizable layouts and controls.",
@@ -96,6 +102,35 @@ export const blockCategories: Array<BlockCategory> = [
 ]
 
 export const blocks: Array<Block> = [
+  {
+    "name": "dashboard-01",
+    "folder": "dashboard-01",
+    "entry": "src/components/quadra-shadcn/blocks/dashboard-01/page.tsx",
+    "title": "Dashboard 01 - App Frame With Ruled Panels",
+    "description": "The default layout for an app or a dashboard: a bordered 224px sidebar of sections that fold away and collapse to a rail of icons, a 48px header with the breadcrumb, and pages that run edge to edge. An overview page is one card split into ruled cells (statistics, a usage chart with thresholds, ranked lists); a list page is a table of one-line 32px rows with search, a filter, sorting and paging. Colour marks only what is not healthy.",
+    "category": "dashboard",
+    "masterCategory": "dashboard-ui",
+    "iframeHeight": "900px",
+    "createdAt": "2026-12-08T00:00:00+07:00",
+    "files": [
+      {
+        "path": "src/components/quadra-shadcn/blocks/dashboard-01/page.tsx",
+        "target": "components/quadra-shadcn/blocks/dashboard-01/page.tsx"
+      },
+      {
+        "path": "src/components/quadra-shadcn/blocks/dashboard-01/panel.tsx",
+        "target": "components/quadra-shadcn/blocks/dashboard-01/panel.tsx"
+      },
+      {
+        "path": "src/components/quadra-shadcn/blocks/dashboard-01/resource-table.tsx",
+        "target": "components/quadra-shadcn/blocks/dashboard-01/resource-table.tsx"
+      },
+      {
+        "path": "src/components/quadra-shadcn/blocks/dashboard-01/data.ts",
+        "target": "components/quadra-shadcn/blocks/dashboard-01/data.ts"
+      }
+    ]
+  },
   {
     "name": "sidebar-inset",
     "folder": "sidebar-inset",

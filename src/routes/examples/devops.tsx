@@ -188,9 +188,8 @@ function DevopsLayout() {
   const detail = current && current.to !== overview.to ? pathname.replace(/\/$/, "").slice(current.to.length + 1) : ""
 
   return (
-    // Sidebar Bordered's dark sidebar colour, set here rather than on the Sidebar so the
-    // cell headers on the pages, which read --sidebar too, stay the same colour
-    <SidebarProvider className="dark:[--sidebar:#0f0f10]" style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" } as CSSProperties}>
+    // The frame of the dashboard-01 block, with router links
+    <SidebarProvider style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "3rem" } as CSSProperties}>
       {/* Set off from the page by its border; collapses to a rail of icons */}
       <Sidebar collapsible="icon">
         {/* 48px open or on the rail, so its separator meets the page header's line */}
@@ -296,8 +295,7 @@ function DevopsLayout() {
         </SidebarFooter>
       </Sidebar>
 
-      {/* Sidebar Bordered's dark page colour, as a variable so the sticky header follows */}
-      <SidebarInset className="min-w-0 dark:[--background:#0a0a0a]">
+      <SidebarInset className="min-w-0">
         {/* As tall as the sidebar's header */}
         <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur">
           <SidebarTrigger className="-ml-1 md:hidden" />

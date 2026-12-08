@@ -3,7 +3,7 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, X
 
 import type { ChartConfig } from "@/components/ui/chart"
 import { deploysPerDay, services, statusCodes, traffic } from "@/examples/devops/data"
-import { barTone, cell, head, joined, panel } from "@/examples/panel"
+import { barTone, cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
@@ -60,7 +60,7 @@ function MetricsPage() {
 
       <Card className={cn(panel, joined)}>
         {/* The golden signals on a 32px tab bar */}
-        <Tabs defaultValue="traffic" className="min-w-0 gap-0 bg-sidebar">
+        <Tabs defaultValue="traffic" className="min-w-0 gap-0 bg-(--panel,var(--sidebar))">
           <TabsList variant="line" className="w-full justify-start rounded-none border-b bg-card px-2">
             <TabsTrigger value="traffic" className="flex-none">Traffic</TabsTrigger>
             <TabsTrigger value="latency" className="flex-none">Latency</TabsTrigger>

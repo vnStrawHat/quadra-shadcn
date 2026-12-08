@@ -5,7 +5,7 @@ import { toast } from "sonner"
 
 import type { LogLevel, LogLine } from "@/examples/devops/data"
 import { initialLogs, logLevelClass, makeLog, services, sonnerId } from "@/examples/devops/data"
-import { panel } from "@/examples/panel"
+import { panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
