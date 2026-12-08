@@ -7,12 +7,11 @@ import { toast } from "sonner"
 import type { Deployment } from "@/examples/k8s/data"
 import { deploymentTone, deployments, eventsFor, formatAge, podTone, pods, sonnerId, toYaml } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
-import { Fields, PageTitle, ResourceSheet, ResourceTable, SortHeader, StatusBadge, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { Fields, PageTitle, Ratio, ResourceSheet, ResourceTable, SortHeader, StatusBadge, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
 import { CodeBlock } from "@/components/ui/code-block"
-import { Progress } from "@/components/ui/progress"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
@@ -44,12 +43,12 @@ function DeploymentsPage() {
     {
       accessorKey: "name",
       header: ({ column }) => <SortHeader column={column}>Name</SortHeader>,
-      cell: ({ row }) => (
-        <div className="flex min-w-44 flex-col">
-          <span className="font-mono text-xs font-medium">{row.original.name}</span>
-          <span className="text-xs text-muted-foreground">{row.original.namespace}</span>
-        </div>
-      ),
+      cell: ({ getValue }) => <span className="font-mono text-xs font-medium whitespace-nowrap">{getValue<string>()}</span>,
+    },
+    {
+      accessorKey: "namespace",
+      header: ({ column }) => <SortHeader column={column}>Namespace</SortHeader>,
+      cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
     },
     {
       accessorKey: "status",
@@ -60,16 +59,9 @@ function DeploymentsPage() {
       id: "ready",
       accessorFn: (d) => d.ready / d.replicas,
       header: ({ column }) => <SortHeader column={column}>Ready</SortHeader>,
-      cell: ({ row }) => (
-        <div className="flex items-center gap-2">
-          <span className="w-10 tabular-nums">
-            {row.original.ready}/{row.original.replicas}
-          </span>
-          <Progress value={Math.round((row.original.ready / row.original.replicas) * 100)} aria-label="Ready replicas" className="w-16" />
-        </div>
-      ),
+      cell: ({ row }) => <Ratio ready={row.original.ready} of={row.original.replicas} className="text-xs" />,
     },
-    { accessorKey: "upToDate", header: "Up to date", cell: ({ getValue }) => <span className="tabular-nums">{getValue<number>()}</span> },
+    { accessorKey: "upToDate", header: "Up to date", cell: ({ getValue }) => <span className="font-mono text-xs tabular-nums">{getValue<number>()}</span> },
     {
       accessorKey: "image",
       header: "Image",
@@ -78,7 +70,7 @@ function DeploymentsPage() {
     {
       accessorKey: "age",
       header: ({ column }) => <SortHeader column={column}>Age</SortHeader>,
-      cell: ({ getValue }) => <span className="whitespace-nowrap tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
+      cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
     },
   ]
 
@@ -86,13 +78,13 @@ function DeploymentsPage() {
 
   return (
     <>
-      <PageTitle title="Deployments" description="Desired and ready replicas of every deployment. Scale or restart one from its sheet." />
+      <PageTitle title="Deployments" description={`${data.length} in view · ${data.filter((d) => d.ready < d.replicas).length} short of their desired replicas`} />
       <ResourceTable
         data={data}
         columns={columns}
         rowId={(d) => `${d.namespace}/${d.name}`}
         searchText={(d) => `${d.name} ${d.namespace} ${d.image}`}
-        placeholder="Filter by name or image…"
+        placeholder="Filter deployments"
         noun="deployment"
         initialSort={[{ id: "ready", desc: false }]}
         onOpen={(d) => setOpen(d.name)}
@@ -153,7 +145,7 @@ function DeploymentSheet({ deployment: d, onClose }: { deployment: Deployment; o
             <Button variant="outline" size="icon-sm" aria-label="One fewer replica" disabled={replicas === 0} onClick={() => setReplicas(replicas - 1)}>
               <Minus />
             </Button>
-            <ButtonGroupText className="w-10 justify-center text-xs tabular-nums">{replicas}</ButtonGroupText>
+            <ButtonGroupText className="w-10 justify-center font-mono text-xs tabular-nums">{replicas}</ButtonGroupText>
             <Button variant="outline" size="icon-sm" aria-label="One more replica" onClick={() => setReplicas(replicas + 1)}>
               <Plus />
             </Button>
@@ -222,7 +214,7 @@ function DeploymentSheet({ deployment: d, onClose }: { deployment: Deployment; o
                       <StatusBadge tone={podTone[p.status]}>{p.status}</StatusBadge>
                     </TableCell>
                     <TableCell className="font-mono text-xs">{p.node}</TableCell>
-                    <TableCell className="text-muted-foreground tabular-nums">{formatAge(p.age)}</TableCell>
+                    <TableCell className="text-muted-foreground font-mono text-xs tabular-nums">{formatAge(p.age)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

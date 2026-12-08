@@ -5,9 +5,10 @@ import { Copy } from "lucide-react"
 import { toast } from "sonner"
 
 import type { KService } from "@/examples/k8s/data"
-import { eventsFor, formatAge, podTone, pods, serviceTone, services, sonnerId, toYaml } from "@/examples/k8s/data"
+import { eventsFor, formatAge, podTone, pods, services, sonnerId, toYaml } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
-import { Fields, PageTitle, ResourceSheet, ResourceTable, SortHeader, StatusBadge, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { Fields, PageTitle, ResourceSheet, ResourceTable, SortHeader, StatusBadge, figure, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -21,17 +22,17 @@ const columns: Array<ColumnDef<KService>> = [
   {
     accessorKey: "name",
     header: ({ column }) => <SortHeader column={column}>Name</SortHeader>,
-    cell: ({ row }) => (
-      <div className="flex min-w-40 flex-col">
-        <span className="font-mono text-xs font-medium">{row.original.name}</span>
-        <span className="text-xs text-muted-foreground">{row.original.namespace}</span>
-      </div>
-    ),
+    cell: ({ getValue }) => <span className="font-mono text-xs font-medium whitespace-nowrap">{getValue<string>()}</span>,
+  },
+  {
+    accessorKey: "namespace",
+    header: ({ column }) => <SortHeader column={column}>Namespace</SortHeader>,
+    cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   {
     accessorKey: "type",
     header: ({ column }) => <SortHeader column={column}>Type</SortHeader>,
-    cell: ({ row }) => <StatusBadge tone={serviceTone[row.original.type]}>{row.original.type}</StatusBadge>,
+    cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap">{getValue<string>()}</span>,
   },
   { accessorKey: "clusterIp", header: "Cluster IP", cell: ({ getValue }) => <span className="font-mono text-xs">{getValue<string>()}</span> },
   {
@@ -45,13 +46,13 @@ const columns: Array<ColumnDef<KService>> = [
     header: ({ column }) => <SortHeader column={column}>Endpoints</SortHeader>,
     cell: ({ getValue }) => {
       const v = getValue<number>()
-      return <span className={v === 0 ? "font-medium text-red-600 tabular-nums dark:text-red-400" : "tabular-nums"}>{v}</span>
+      return <span className={cn(figure, v === 0 && "text-destructive")}>{v}</span>
     },
   },
   {
     accessorKey: "age",
     header: ({ column }) => <SortHeader column={column}>Age</SortHeader>,
-    cell: ({ getValue }) => <span className="whitespace-nowrap tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
+    cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
   },
 ]
 
@@ -65,13 +66,13 @@ function ServicesPage() {
 
   return (
     <>
-      <PageTitle title="Services" description="How workloads are reached: in the cluster, on every node, or through a load balancer." />
+      <PageTitle title="Services" description={`${data.length} in view · ${data.filter((x) => x.endpoints === 0).length} without endpoints`} />
       <ResourceTable
         data={data}
         columns={columns}
         rowId={(s) => `${s.namespace}/${s.name}`}
         searchText={(s) => `${s.name} ${s.namespace} ${s.clusterIp} ${s.type}`}
-        placeholder="Filter by name, IP, type…"
+        placeholder="Filter services"
         noun="service"
         onOpen={(s) => setOpen(s.name)}
       />
@@ -98,7 +99,7 @@ function ServiceSheet({ service: s, onClose }: { service: KService; onClose: () 
       kind="Service"
       name={s.name}
       namespace={s.namespace}
-      status={<StatusBadge tone={serviceTone[s.type]}>{s.type}</StatusBadge>}
+      status={<StatusBadge tone="idle">{s.type}</StatusBadge>}
       actions={
         <Button
           size="sm"

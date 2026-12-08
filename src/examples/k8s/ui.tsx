@@ -16,10 +16,10 @@ import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } fr
 
 import type { Namespace, Tone } from "@/examples/k8s/data"
 import { toneDot } from "@/examples/k8s/data"
+import { barTone } from "@/examples/panel"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Progress } from "@/components/ui/progress"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -48,40 +48,54 @@ export function StatusBadge({ tone, children }: { tone: Tone; children: ReactNod
   )
 }
 
-// A percentage as a thin bar with its number, amber from 75% and red from 90%.
+// A percentage as a thin bar with its number: neutral, amber from 75%, red from 90%.
 export function UsageBar({ value, className }: { value: number; className?: string }) {
   return (
     <div className={cn("flex min-w-28 items-center gap-2", className)}>
-      <Progress
-        value={value}
-        aria-label={`${value}%`}
-        className={cn(
-          "flex-1 [&_[data-slot=progress-track]]:h-1.5",
-          value >= 90 ? "[&_[data-slot=progress-indicator]]:bg-red-500" : value >= 75 && "[&_[data-slot=progress-indicator]]:bg-amber-500",
-        )}
-      />
-      <span className="w-9 text-right text-xs tabular-nums text-muted-foreground">{value}%</span>
+      <Progress value={value} aria-label={`${value}%`} className={cn("flex-1 [&_[data-slot=progress-track]]:h-1.5", barTone(value))} />
+      <span className="w-9 text-right font-mono text-xs tabular-nums text-muted-foreground">{value}%</span>
     </div>
   )
 }
 
+// Ready over desired, the way kubectl prints it. The count is red while it is short;
+// pass `short` where fewer than all is no fault (a completed job's 0/1).
+export function Ratio({ ready, of, short = ready < of, className }: { ready: number; of: number; short?: boolean; className?: string }) {
+  return (
+    <span className={cn("font-mono whitespace-nowrap tabular-nums", className)}>
+      <span className={cn(short && "text-destructive")}>{ready}</span>
+      <span className="text-muted-foreground">/{of}</span>
+    </span>
+  )
+}
+
+// A figure in a table cell: mono, so columns of them line up.
+export const figure = "font-mono text-xs whitespace-nowrap tabular-nums"
+
+// The title at the cell's padding, the sort icon at its right edge.
 export function SortHeader<T>({ column, children }: { column: Column<T>; children: ReactNode }) {
   const sorted = column.getIsSorted()
   const Icon = sorted === "asc" ? ArrowUp : sorted === "desc" ? ArrowDown : ArrowUpDown
   return (
-    <Button variant="ghost" size="xs" className="-ml-2" onClick={() => column.toggleSorting(sorted === "asc")}>
+    <Button
+      variant="ghost"
+      size="sm"
+      className="-mx-2 w-[calc(100%+1rem)] justify-between px-2 text-muted-foreground"
+      onClick={() => column.toggleSorting(sorted === "asc")}
+    >
       {children}
-      <Icon className={cn(!sorted && "text-muted-foreground/60")} />
+      <Icon data-icon="inline-end" className={cn(!sorted && "text-muted-foreground/60")} />
     </Button>
   )
 }
 
+// Padded, above the page's edge-to-edge content.
 export function PageTitle({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3">
+    <div className="flex flex-wrap items-end justify-between gap-3 p-4">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <h1 className="text-2xl font-medium">{title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       </div>
       {children}
     </div>
@@ -150,26 +164,28 @@ export function ResourceTable<T>({
   const shown = table.getFilteredRowModel().rows.length
 
   return (
-    <TableFrame className="rounded-(--table-radius,var(--radius-xl)) bg-card">
-      <div className="flex flex-wrap items-center gap-2 border-b bg-muted/30 p-2">
-        <InputGroup className="w-full sm:w-64">
+    // Edge to edge, ruled above and below only: 40px bars around 32px one-line rows,
+    // every control in the bars 28px (sm)
+    <TableFrame className="rounded-none border-x-0">
+      <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-2 py-1">
+        <InputGroup className="h-7 w-full sm:max-w-56">
           <InputGroupAddon>
             <Search />
           </InputGroupAddon>
-          <InputGroupInput placeholder={placeholder} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <InputGroupInput placeholder={placeholder} aria-label={placeholder} value={query} onChange={(e) => setQuery(e.target.value)} />
         </InputGroup>
         {filters}
-        <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+        <span className="ml-auto pr-1 font-mono text-xs text-muted-foreground tabular-nums">
           {shown} {noun}
           {shown === 1 ? "" : "s"}
         </span>
       </div>
-      <Table>
-        <TableHeader className="bg-muted/30">
+      <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0 [&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r">
+        <TableHeader className="bg-muted/50">
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id} className="hover:bg-transparent">
               {group.headers.map((header) => (
-                <TableHead key={header.id} className="h-9 text-xs">
+                <TableHead key={header.id} className="text-muted-foreground">
                   {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                 </TableHead>
               ))}
@@ -199,7 +215,7 @@ export function ResourceTable<T>({
               }}
             >
               {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id} className="py-1.5">
+                <TableCell key={cell.id}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </TableCell>
               ))}
@@ -207,21 +223,17 @@ export function ResourceTable<T>({
           ))}
         </TableBody>
       </Table>
-      <div className="flex items-center justify-between gap-2 border-t bg-muted/30 p-2 text-xs text-muted-foreground">
-        <span>Click a row for details</span>
-        <ButtonGroup>
-          <Button variant="outline" size="sm" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
-            <ChevronLeft />
-            <span className="hidden sm:inline">Previous</span>
-          </Button>
-          <ButtonGroupText className="text-xs tabular-nums">
-            {pageIndex + 1} / {Math.max(1, table.getPageCount())}
-          </ButtonGroupText>
-          <Button variant="outline" size="sm" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
-            <span className="hidden sm:inline">Next</span>
-            <ChevronRight />
-          </Button>
-        </ButtonGroup>
+      <div className="flex h-10 items-center gap-2 border-t bg-muted/30 px-2 text-sm text-muted-foreground">
+        <span className="mr-auto pl-1">Click a row for details</span>
+        <span className="tabular-nums">
+          Page {pageIndex + 1} of {Math.max(1, table.getPageCount())}
+        </span>
+        <Button variant="outline" size="icon-sm" aria-label="Previous page" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
+          <ChevronLeft />
+        </Button>
+        <Button variant="outline" size="icon-sm" aria-label="Next page" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
+          <ChevronRight />
+        </Button>
       </div>
     </TableFrame>
   )

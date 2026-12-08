@@ -37,10 +37,11 @@ export function formatAge(minutes: number) {
 
 // The status dot of every kind, by its status text.
 export type Tone = "ok" | "warn" | "bad" | "info" | "idle"
+// A dot is coloured only when the state is not the healthy one: ok is as quiet as idle.
 export const toneDot: Record<Tone, string> = {
-  ok: "bg-emerald-500",
+  ok: "bg-muted-foreground/50",
   warn: "bg-amber-500",
-  bad: "bg-red-500",
+  bad: "bg-destructive",
   info: "bg-sky-500",
   idle: "bg-muted-foreground/50",
 }

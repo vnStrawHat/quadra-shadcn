@@ -1,8 +1,9 @@
 // A compact list of events, for the overview and every resource's Events tab.
-import { CircleCheck, TriangleAlert } from "lucide-react"
+import { CircleCheck } from "lucide-react"
 
 import type { KEvent } from "@/examples/k8s/data"
-import { formatAge } from "@/examples/k8s/data"
+import { formatAge, toneDot } from "@/examples/k8s/data"
+import { cn } from "@/lib/utils"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 export function EventList({ events, showObject = false }: { events: Array<KEvent>; showObject?: boolean }) {
@@ -22,11 +23,7 @@ export function EventList({ events, showObject = false }: { events: Array<KEvent
     <ul className="flex flex-col divide-y">
       {events.map((e) => (
         <li key={e.id} className="flex gap-3 py-2.5 first:pt-0 last:pb-0">
-          {e.type === "Warning" ? (
-            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-500" />
-          ) : (
-            <CircleCheck className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          )}
+          <span aria-hidden className={cn("mt-2 size-1.5 shrink-0 rounded-full", toneDot[e.type === "Warning" ? "warn" : "idle"])} />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="text-sm font-medium">{e.reason}</span>
@@ -35,7 +32,7 @@ export function EventList({ events, showObject = false }: { events: Array<KEvent
                   {e.kind.toLowerCase()}/{e.object}
                 </span>
               )}
-              <span className="ml-auto text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+              <span className="ml-auto font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
                 {e.count > 1 && `×${e.count} · `}
                 {formatAge(e.lastSeen)} ago
               </span>

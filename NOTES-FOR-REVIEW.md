@@ -59,6 +59,13 @@ for the other way.
   sidebar, data tables (sort, filter, paging), a resource sheet with tabs (overview,
   pods, events, YAML), stat cards, charts, breadcrumb, a ⌘K palette and status
   badges. A namespace select filters every page; `?open=<name>` opens a sheet.
+  It shares the DevOps console's frame: a bordered 224px sidebar with folding
+  sections, a 48px header, edge-to-edge pages of 1px-ruled cells
+  (`src/examples/panel.tsx`) and tables of one-line 32px rows.
+  Colour marks only what is not healthy: status dots and usage bars stay neutral
+  until a state is off or a bar passes 75%, the usage chart draws CPU in the primary
+  beside a neutral memory line and the 75% and 90% thresholds, and ready counts are
+  written `ready/desired` in mono, the count red while it is short.
 - The first two use 60 of the 66 `ui/*` files (not `animated-grid-pattern`,
   `aspect-ratio`, `confetti`, `direction`, `icons` or `marquee`). Mock
   data is fixed, so server and browser render the same; state resets on a page

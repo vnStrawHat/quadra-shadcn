@@ -33,24 +33,30 @@ const columns: Array<ColumnDef<KEvent>> = [
     accessorFn: (e) => `${e.kind}/${e.object}`,
     header: "Object",
     cell: ({ row }) => (
-      <div className="flex max-w-64 flex-col">
-        <span className="truncate font-mono text-xs">
-          {row.original.kind.toLowerCase()}/{row.original.object}
-        </span>
-        <span className="text-xs text-muted-foreground">{row.original.namespace}</span>
-      </div>
+      <span className="block max-w-64 truncate font-mono text-xs">
+        {row.original.kind.toLowerCase()}/{row.original.object}
+      </span>
     ),
+  },
+  {
+    accessorKey: "namespace",
+    header: ({ column }) => <SortHeader column={column}>Namespace</SortHeader>,
+    cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   {
     accessorKey: "message",
     header: "Message",
-    cell: ({ getValue }) => <p className="max-w-xl min-w-64 text-xs whitespace-normal text-muted-foreground">{getValue<string>()}</p>,
+    cell: ({ getValue }) => (
+      <span className="block max-w-xl truncate text-xs text-muted-foreground" title={getValue<string>()}>
+        {getValue<string>()}
+      </span>
+    ),
   },
-  { accessorKey: "count", header: ({ column }) => <SortHeader column={column}>Count</SortHeader>, cell: ({ getValue }) => <span className="tabular-nums">{getValue<number>()}</span> },
+  { accessorKey: "count", header: ({ column }) => <SortHeader column={column}>Count</SortHeader>, cell: ({ getValue }) => <span className="font-mono text-xs tabular-nums">{getValue<number>()}</span> },
   {
     accessorKey: "lastSeen",
     header: ({ column }) => <SortHeader column={column}>Last seen</SortHeader>,
-    cell: ({ getValue }) => <span className="whitespace-nowrap tabular-nums text-muted-foreground">{formatAge(getValue<number>())} ago</span>,
+    cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())} ago</span>,
   },
 ]
 
@@ -66,13 +72,13 @@ function EventsPage() {
 
   return (
     <>
-      <PageTitle title="Events" description="What the cluster reported in the last day, newest first. Click one to open its object." />
+      <PageTitle title="Events" description={`${data.length} in the last day · ${data.filter((e) => e.type === "Warning").length} warnings · a row opens its object`} />
       <ResourceTable
         data={data}
         columns={columns}
         rowId={(e) => e.id}
         searchText={(e) => `${e.reason} ${e.object} ${e.message} ${e.namespace}`}
-        placeholder="Filter by reason, object, message…"
+        placeholder="Filter events"
         noun="event"
         pageSize={15}
         onOpen={(e) => void navigate({ to: pageOf[e.kind], search: { open: e.object } })}

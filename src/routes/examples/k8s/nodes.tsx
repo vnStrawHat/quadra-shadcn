@@ -7,7 +7,6 @@ import type { KNode } from "@/examples/k8s/data"
 import { eventsFor, formatAge, nodeTone, nodes, podTone, pods, sonnerId, toYaml } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
 import { Fields, PageTitle, ResourceSheet, ResourceTable, SortHeader, StatusBadge, UsageBar, validateOpen } from "@/examples/k8s/ui"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -23,14 +22,17 @@ const columns: Array<ColumnDef<KNode>> = [
   {
     accessorKey: "name",
     header: ({ column }) => <SortHeader column={column}>Name</SortHeader>,
-    cell: ({ row }) => (
-      <div className="flex min-w-36 flex-col">
-        <span className="font-mono text-xs font-medium">{row.original.name}</span>
-        <span className="text-xs text-muted-foreground">
-          {row.original.instance} · {row.original.zone}
-        </span>
-      </div>
-    ),
+    cell: ({ getValue }) => <span className="font-mono text-xs font-medium whitespace-nowrap">{getValue<string>()}</span>,
+  },
+  {
+    accessorKey: "instance",
+    header: ({ column }) => <SortHeader column={column}>Instance</SortHeader>,
+    cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
+  },
+  {
+    accessorKey: "zone",
+    header: ({ column }) => <SortHeader column={column}>Zone</SortHeader>,
+    cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   {
     accessorKey: "status",
@@ -40,7 +42,7 @@ const columns: Array<ColumnDef<KNode>> = [
   {
     accessorKey: "role",
     header: "Role",
-    cell: ({ getValue }) => <Badge variant={getValue<string>() === "worker" ? "secondary" : "outline"}>{getValue<string>()}</Badge>,
+    cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   { accessorKey: "cpu", header: ({ column }) => <SortHeader column={column}>CPU</SortHeader>, cell: ({ getValue }) => <UsageBar value={getValue<number>()} /> },
   { accessorKey: "memory", header: ({ column }) => <SortHeader column={column}>Memory</SortHeader>, cell: ({ getValue }) => <UsageBar value={getValue<number>()} /> },
@@ -49,7 +51,7 @@ const columns: Array<ColumnDef<KNode>> = [
     accessorFn: (n) => podsOn(n.name).length,
     header: ({ column }) => <SortHeader column={column}>Pods</SortHeader>,
     cell: ({ row, getValue }) => (
-      <span className="tabular-nums">
+      <span className="font-mono text-xs tabular-nums">
         {getValue<number>()}
         <span className="text-muted-foreground">/{row.original.podCapacity}</span>
       </span>
@@ -59,7 +61,7 @@ const columns: Array<ColumnDef<KNode>> = [
   {
     accessorKey: "age",
     header: ({ column }) => <SortHeader column={column}>Age</SortHeader>,
-    cell: ({ getValue }) => <span className="whitespace-nowrap tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
+    cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
   },
 ]
 
@@ -72,13 +74,13 @@ function NodesPage() {
 
   return (
     <>
-      <PageTitle title="Nodes" description={`${ready} of ${nodes.length} nodes ready. Usage is the share of each node's allocatable CPU and memory.`} />
+      <PageTitle title="Nodes" description={`${ready} of ${nodes.length} ready · CPU and memory as a share of each node's allocatable`} />
       <ResourceTable
         data={nodes}
         columns={columns}
         rowId={(n) => n.name}
         searchText={(n) => `${n.name} ${n.zone} ${n.instance} ${n.role}`}
-        placeholder="Filter by name, zone, type…"
+        placeholder="Filter nodes"
         noun="node"
         onOpen={(n) => setOpen(n.name)}
       />
@@ -212,7 +214,7 @@ function NodeSheet({ node: n, onClose }: { node: KNode; onClose: () => void }) {
                     <TableCell>
                       <StatusBadge tone={podTone[p.status]}>{p.status}</StatusBadge>
                     </TableCell>
-                    <TableCell className="text-muted-foreground tabular-nums">{p.cpu ? `${p.cpu}m` : "—"}</TableCell>
+                    <TableCell className="text-muted-foreground font-mono text-xs tabular-nums">{p.cpu ? `${p.cpu}m` : "—"}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
