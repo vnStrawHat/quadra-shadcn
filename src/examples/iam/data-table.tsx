@@ -98,8 +98,9 @@ export function DataTable<T>({
     <div className="flex flex-col gap-3">
       {toolbar?.(table)}
       <TableFrame>
-        <Table>
-          <TableHeader className="bg-muted/50">
+        {/* IAM is not on the default layout yet: its rows hold two lines, so they keep their padding */}
+        <Table className="[&_td]:py-2">
+          <TableHeader>
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id}>
                 {group.headers.map((header) => (

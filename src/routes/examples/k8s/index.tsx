@@ -208,7 +208,7 @@ function Overview() {
                 </Button>
               </CardAction>
             </CardHeader>
-            <Table className="[&_td]:h-8 [&_td]:py-0 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th]:h-8 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4">
+            <Table className="[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4">
               <TableHeader>
                 <TableRow>
                   <TableHead>Node</TableHead>

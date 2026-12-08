@@ -4,11 +4,16 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+// Ours: every table is the data table, whether or not it has a toolbar,
+// sorting or a pager bar around it: a 32px header on a muted ground,
+// one-line 32px rows, the columns ruled apart, on the page colour
+// whatever it sits in (the header is translucent, so the ground is part
+// of how it looks).
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      className="relative w-full overflow-x-auto bg-background"
     >
       <table
         data-slot="table"
@@ -26,7 +31,7 @@ function TableFrame({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="table-frame"
       className={cn(
-        "overflow-hidden rounded-(--table-radius,0px) border",
+        "overflow-hidden rounded-(--table-radius,0px) border bg-background",
         className
       )}
       {...props}
@@ -38,7 +43,10 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b", className)}
+      className={cn(
+        "bg-muted/50 [&_tr]:border-b [&_tr:hover]:bg-transparent",
+        className
+      )}
       {...props}
     />
   )
@@ -85,7 +93,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
+        "h-8 px-2 text-left align-middle font-medium whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pr-0 [&:not(:last-child)]:border-r",
         className
       )}
       {...props}
@@ -98,7 +106,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        "h-8 px-2 py-0 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&:not(:last-child)]:border-r",
         className
       )}
       {...props}

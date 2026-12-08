@@ -501,7 +501,7 @@ function Specimen() {
             <Button size="sm" variant="outline" className="ml-auto">Columns</Button>
           </div>
           <Table>
-            <TableHeader className="bg-muted/50">
+            <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
                 <TableHead>Role</TableHead>

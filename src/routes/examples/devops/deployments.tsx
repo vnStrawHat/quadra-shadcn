@@ -301,7 +301,7 @@ function DeploymentsPage() {
           <CardHeader className={head}>
             <CardTitle>Recent</CardTitle>
           </CardHeader>
-          <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0">
+          <Table>
             <TableHeader>
               <TableRow>
                 <TableHead className="pl-4">Service</TableHead>

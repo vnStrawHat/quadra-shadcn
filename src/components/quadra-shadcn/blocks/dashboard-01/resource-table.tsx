@@ -94,12 +94,12 @@ export function ResourceTable<T>({
           {shown === 1 ? "" : "s"}
         </span>
       </div>
-      <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0 [&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r">
-        <TableHeader className="bg-muted/50">
+      <Table>
+        <TableHeader>
           {table.getHeaderGroups().map((group) => (
-            <TableRow key={group.id} className="hover:bg-transparent">
+            <TableRow key={group.id}>
               {group.headers.map((header) => (
-                <TableHead key={header.id} className="text-muted-foreground">
+                <TableHead key={header.id}>
                   {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                 </TableHead>
               ))}

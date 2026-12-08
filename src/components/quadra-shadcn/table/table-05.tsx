@@ -5,6 +5,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -28,42 +29,44 @@ const TableSelectDemo = () => {
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-2">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-10">
-              <Checkbox
-                aria-label="Select all"
-                checked={all}
-                indeterminate={some}
-                onCheckedChange={(checked) => setSelected(checked ? members.map((m) => m.id) : [])}
-              />
-            </TableHead>
-            <TableHead>Name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Role</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {members.map((member) => {
-            const checked = selected.includes(member.id)
-            return (
-              <TableRow key={member.id} data-state={checked ? "selected" : undefined}>
-                <TableCell>
-                  <Checkbox
-                    aria-label={`Select ${member.name}`}
-                    checked={checked}
-                    onCheckedChange={(value) => toggle(member.id, value)}
-                  />
-                </TableCell>
-                <TableCell className="font-medium">{member.name}</TableCell>
-                <TableCell className="text-muted-foreground">{member.email}</TableCell>
-                <TableCell>{member.role}</TableCell>
-              </TableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
+      <TableFrame>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-10">
+                <Checkbox
+                  aria-label="Select all"
+                  checked={all}
+                  indeterminate={some}
+                  onCheckedChange={(checked) => setSelected(checked ? members.map((m) => m.id) : [])}
+                />
+              </TableHead>
+              <TableHead>Name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Role</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {members.map((member) => {
+              const checked = selected.includes(member.id)
+              return (
+                <TableRow key={member.id} data-state={checked ? "selected" : undefined}>
+                  <TableCell>
+                    <Checkbox
+                      aria-label={`Select ${member.name}`}
+                      checked={checked}
+                      onCheckedChange={(value) => toggle(member.id, value)}
+                    />
+                  </TableCell>
+                  <TableCell className="font-medium">{member.name}</TableCell>
+                  <TableCell className="text-muted-foreground">{member.email}</TableCell>
+                  <TableCell>{member.role}</TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </TableFrame>
       <p className="text-sm text-muted-foreground">
         {selected.length} of {members.length} selected
       </p>

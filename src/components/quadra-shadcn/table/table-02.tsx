@@ -3,6 +3,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -19,32 +20,34 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" 
 const total = lines.reduce((sum, line) => sum + line.qty * line.price, 0)
 
 const TableFooterDemo = () => (
-  <Table className="mx-auto max-w-xl">
-    <TableHeader>
-      <TableRow>
-        <TableHead>Item</TableHead>
-        <TableHead className="text-right">Qty</TableHead>
-        <TableHead className="text-right">Price</TableHead>
-        <TableHead className="text-right">Subtotal</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      {lines.map((line) => (
-        <TableRow key={line.item}>
-          <TableCell>{line.item}</TableCell>
-          <TableCell className="text-right tabular-nums">{line.qty}</TableCell>
-          <TableCell className="text-right tabular-nums">{usd.format(line.price)}</TableCell>
-          <TableCell className="text-right tabular-nums">{usd.format(line.qty * line.price)}</TableCell>
+  <TableFrame className="mx-auto w-full max-w-xl">
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Item</TableHead>
+          <TableHead className="text-right">Qty</TableHead>
+          <TableHead className="text-right">Price</TableHead>
+          <TableHead className="text-right">Subtotal</TableHead>
         </TableRow>
-      ))}
-    </TableBody>
-    <TableFooter>
-      <TableRow>
-        <TableCell colSpan={3}>Total</TableCell>
-        <TableCell className="text-right tabular-nums">{usd.format(total)}</TableCell>
-      </TableRow>
-    </TableFooter>
-  </Table>
+      </TableHeader>
+      <TableBody>
+        {lines.map((line) => (
+          <TableRow key={line.item}>
+            <TableCell>{line.item}</TableCell>
+            <TableCell className="text-right tabular-nums">{line.qty}</TableCell>
+            <TableCell className="text-right tabular-nums">{usd.format(line.price)}</TableCell>
+            <TableCell className="text-right tabular-nums">{usd.format(line.qty * line.price)}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell className="text-right tabular-nums">{usd.format(total)}</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  </TableFrame>
 )
 
 export default TableFooterDemo

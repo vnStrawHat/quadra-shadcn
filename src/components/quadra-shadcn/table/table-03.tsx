@@ -3,6 +3,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -27,29 +28,31 @@ const parcels: Array<{ id: string; to: string; state: keyof typeof tones }> = [
 
 // The state sits at the row's end, its dot read before its word.
 const TableStatusDemo = () => (
-  <Table className="mx-auto max-w-lg">
-    <TableHeader>
-      <TableRow>
-        <TableHead>Parcel</TableHead>
-        <TableHead>Destination</TableHead>
-        <TableHead className="text-right">State</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      {parcels.map((parcel) => (
-        <TableRow key={parcel.id}>
-          <TableCell className="font-mono text-xs">{parcel.id}</TableCell>
-          <TableCell>{parcel.to}</TableCell>
-          <TableCell className="text-right">
-            <Badge variant="outline">
-              <span className={cn("size-1.5 rounded-full", tones[parcel.state])} />
-              {parcel.state}
-            </Badge>
-          </TableCell>
+  <TableFrame className="mx-auto w-full max-w-lg">
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Parcel</TableHead>
+          <TableHead>Destination</TableHead>
+          <TableHead className="text-right">State</TableHead>
         </TableRow>
-      ))}
-    </TableBody>
-  </Table>
+      </TableHeader>
+      <TableBody>
+        {parcels.map((parcel) => (
+          <TableRow key={parcel.id}>
+            <TableCell className="font-mono text-xs">{parcel.id}</TableCell>
+            <TableCell>{parcel.to}</TableCell>
+            <TableCell className="text-right">
+              <Badge variant="outline">
+                <span className={cn("size-1.5 rounded-full", tones[parcel.state])} />
+                {parcel.state}
+              </Badge>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </TableFrame>
 )
 
 export default TableStatusDemo

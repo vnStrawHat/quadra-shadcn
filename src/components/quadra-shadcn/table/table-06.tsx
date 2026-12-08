@@ -38,7 +38,7 @@ const TableCardDemo = () => (
         </Button>
       </CardAction>
     </CardHeader>
-    <Table className="[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4">
+    <Table>
       <TableHeader>
         <TableRow>
           <TableHead>Service</TableHead>

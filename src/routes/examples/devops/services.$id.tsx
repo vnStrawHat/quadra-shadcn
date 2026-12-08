@@ -228,7 +228,7 @@ function ServicePage() {
                 <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-panel-open:rotate-180" />
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <Table className="[&_td]:h-8 [&_td]:py-0 [&_th]:h-8">
+                <Table>
                   <TableHeader>
                     <TableRow>
                       <TableHead className="pl-4">Route</TableHead>
@@ -267,7 +267,7 @@ function ServicePage() {
           </TabsContent>
 
           <TabsContent value="history" className={cn(cell, "flex-none")}>
-            <Table className="[&_td]:h-8 [&_td]:py-0 [&_th]:h-8">
+            <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead className="pl-4">Version</TableHead>

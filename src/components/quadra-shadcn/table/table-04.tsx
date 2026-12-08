@@ -13,6 +13,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -30,61 +31,63 @@ const TableActionsDemo = () => {
   const [projects, setProjects] = useState(initial)
 
   return (
-    <Table className="mx-auto max-w-xl">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Project</TableHead>
-          <TableHead>Owner</TableHead>
-          <TableHead>Updated</TableHead>
-          <TableHead className="w-10">
-            <span className="sr-only">Actions</span>
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {projects.map((project) => (
-          <TableRow key={project.id}>
-            <TableCell className="font-medium">{project.name}</TableCell>
-            <TableCell>{project.owner}</TableCell>
-            <TableCell className="text-muted-foreground">{project.updated}</TableCell>
-            <TableCell>
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for ${project.name}`} />}
-                >
-                  <MoreHorizontal />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem>
-                    <Pencil />
-                    Rename
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => navigator.clipboard?.writeText(project.id)}>
-                    <Copy />
-                    Copy ID
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    variant="destructive"
-                    onClick={() => setProjects((all) => all.filter((p) => p.id !== project.id))}
-                  >
-                    <Trash2 />
-                    Delete
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </TableCell>
-          </TableRow>
-        ))}
-        {projects.length === 0 && (
+    <TableFrame className="mx-auto w-full max-w-xl">
+      <Table>
+        <TableHeader>
           <TableRow>
-            <TableCell colSpan={4} className="h-20 text-center text-muted-foreground">
-              No projects left.
-            </TableCell>
+            <TableHead>Project</TableHead>
+            <TableHead>Owner</TableHead>
+            <TableHead>Updated</TableHead>
+            <TableHead className="w-10">
+              <span className="sr-only">Actions</span>
+            </TableHead>
           </TableRow>
-        )}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {projects.map((project) => (
+            <TableRow key={project.id}>
+              <TableCell className="font-medium">{project.name}</TableCell>
+              <TableCell>{project.owner}</TableCell>
+              <TableCell className="text-muted-foreground">{project.updated}</TableCell>
+              <TableCell>
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={<Button variant="ghost" size="icon-sm" aria-label={`Actions for ${project.name}`} />}
+                  >
+                    <MoreHorizontal />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem>
+                      <Pencil />
+                      Rename
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => navigator.clipboard?.writeText(project.id)}>
+                      <Copy />
+                      Copy ID
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      variant="destructive"
+                      onClick={() => setProjects((all) => all.filter((p) => p.id !== project.id))}
+                    >
+                      <Trash2 />
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </TableCell>
+            </TableRow>
+          ))}
+          {projects.length === 0 && (
+            <TableRow>
+              <TableCell colSpan={4} className="h-20 text-center text-muted-foreground">
+                No projects left.
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </TableFrame>
   )
 }
 

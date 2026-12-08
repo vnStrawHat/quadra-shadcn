@@ -312,8 +312,8 @@ const DataTableFullDemo = () => {
         </DropdownMenu>
       </div>
       <DndContext id="data-table-01-columns" sensors={sensors} collisionDetection={closestCenter} onDragEnd={moveColumn}>
-        <Table className="[&_th]:h-8 [&_td]:h-8 [&_td]:py-0 [&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r">
-          <TableHeader className="bg-muted/50">
+        <Table>
+          <TableHeader>
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id}>
                 <SortableContext items={columnOrder.filter((id) => !pinned.has(id))} strategy={horizontalListSortingStrategy}>

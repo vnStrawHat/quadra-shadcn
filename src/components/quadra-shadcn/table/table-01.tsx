@@ -3,6 +3,7 @@ import {
   TableBody,
   TableCaption,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -19,27 +20,29 @@ const invoices = [
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
 
 const TableBasicDemo = () => (
-  <Table className="mx-auto max-w-xl">
-    <TableCaption>Invoices issued this week.</TableCaption>
-    <TableHeader>
-      <TableRow>
-        <TableHead>Invoice</TableHead>
-        <TableHead>Customer</TableHead>
-        <TableHead>Method</TableHead>
-        <TableHead className="text-right">Amount</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      {invoices.map((invoice) => (
-        <TableRow key={invoice.id}>
-          <TableCell className="font-medium">{invoice.id}</TableCell>
-          <TableCell>{invoice.customer}</TableCell>
-          <TableCell>{invoice.method}</TableCell>
-          <TableCell className="text-right tabular-nums">{usd.format(invoice.amount)}</TableCell>
+  <TableFrame className="mx-auto w-full max-w-xl">
+    <Table>
+      <TableCaption>Invoices issued this week.</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Invoice</TableHead>
+          <TableHead>Customer</TableHead>
+          <TableHead>Method</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
         </TableRow>
-      ))}
-    </TableBody>
-  </Table>
+      </TableHeader>
+      <TableBody>
+        {invoices.map((invoice) => (
+          <TableRow key={invoice.id}>
+            <TableCell className="font-medium">{invoice.id}</TableCell>
+            <TableCell>{invoice.customer}</TableCell>
+            <TableCell>{invoice.method}</TableCell>
+            <TableCell className="text-right tabular-nums">{usd.format(invoice.amount)}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </TableFrame>
 )
 
 export default TableBasicDemo

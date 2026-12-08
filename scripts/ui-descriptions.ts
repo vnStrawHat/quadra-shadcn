@@ -60,7 +60,7 @@ export const uiDescriptions: Record<string, string> = {
   sonner: "The sonner Toaster, themed to match.",
   spinner: "A loading spinner.",
   switch: "An on and off toggle switch.",
-  table: "A table with header, body, footer, caption, and TableFrame for a bordered frame with bars.",
+  table: "A table in the data table's style (32px rows, a muted header, ruled columns, on the page colour) with header, body, footer, caption, and TableFrame for a bordered frame with bars.",
   tabs: "Tabs with a list of triggers and their panels; line and default list styles.",
   textarea: "A multi-line text input.",
   toast: "Toasts from a toast() call and a Toaster, with actions and promise states.",
