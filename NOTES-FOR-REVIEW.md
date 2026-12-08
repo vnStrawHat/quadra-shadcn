@@ -138,8 +138,20 @@ without it still draws), the sidebar, cards and everything that floats `#15181b`
 menu over a card is set apart by its border and shadow). Muted `#1a1d22`, text
 `#dce0e5`, hover a translucent `#abb2bf14`, borders `#262a31`, inputs `#31363f`,
 primary and ring `#74ade8`, charts its series palette. Code is highlighted with
-one-dark-pro, and `body` has `dark:text-white`. Light mode is shadcn's, with the
-sidebar and `--panel` on gray-50 of the same blue-tinted scale. The registry's `theme`
+one-dark-pro, and `body` has `dark:text-white`. Light mode has the same roles: the
+page, cards and all that floats white, the sidebar and `--panel` on gray-50 of the same
+blue-tinted scale, muted `#f3f4f6`, borders and secondary `#e5e7eb`, inputs `#d1d5db`.
+Its primary and ring are dark's blue brought down to `#0f66ac` (it was near-black, so
+light had no accent: black buttons, a black chart line, a grey current item), the fault
+red is `#c1253b` (5.6:1 on white; it was `#ef4444`, 3.8:1) and the chart series are
+dark's five hues at a lightness that holds 3.7:1 on white (`chart-1` was the fault
+red). The planes were measured and left: a panel is 1.04:1 off the page in light and
+1.03:1 in dark, a border 1.24:1 in both. You kept the blue after seeing it beside the
+black. A hovered primary button (and a link badge) no longer fades to `primary/80`,
+which left white text at 3.96:1 in light: it mixes 15% of the foreground into the
+primary, as the secondary button does with 5%, so the fill moves away from its text in
+both themes (7.64:1 in light, 7.76:1 in dark). The 19 examples that write
+`hover:bg-primary/80` on their own elements are as they were. The registry's `theme`
 item ships these. Examples that set `bg-background` inside a card show as a darker
 inset. The page and the cells are neutral greys under blue-tinted cards; before, the
 page and the sidebar were one plane, `#0f1114`.
