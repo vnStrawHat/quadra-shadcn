@@ -1885,7 +1885,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "card-01",
-    "title": "Card-01 - Welcome Card",
+    "title": "Card-01 - Service Health Card",
     "category": "card",
     "files": [
       "components/quadra-shadcn/card/card-01.tsx"
@@ -1893,7 +1893,7 @@ export const components: Array<Component> = [
   },
   {
     "name": "card-02",
-    "title": "Card-02 - Analytics Card",
+    "title": "Card-02 - Error Budget Card",
     "category": "card",
     "files": [
       "components/quadra-shadcn/card/card-02.tsx"

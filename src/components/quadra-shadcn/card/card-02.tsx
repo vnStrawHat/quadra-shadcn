@@ -1,107 +1,50 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 
-type DashboardMetric = {
-    label: string;
-    value: string;
-    percentage: string;
-    isPositive?: boolean;
-};
+// A card of the default layout that ranks a list with thin bars: a 32px header with its
+// period at the right, a body on the panel colour. A bar stays neutral until it means
+// something: amber from 75%, red from 90%.
+const budgets = [
+    { name: "billing", spent: 100 },
+    { name: "notifications", spent: 94 },
+    { name: "checkout", spent: 82 },
+    { name: "search", spent: 60 },
+    { name: "api-gateway", spent: 36 },
+    { name: "analytics-ingest", spent: 28 },
+];
 
-type MainDashboardData = {
-    title: string;
-    description: string;
-    metrics: DashboardMetric[];
-};
+const tone = (value: number) =>
+    value >= 90
+        ? "[&_[data-slot=progress-indicator]]:bg-destructive"
+        : value >= 75
+            ? "[&_[data-slot=progress-indicator]]:bg-amber-500"
+            : "[&_[data-slot=progress-indicator]]:bg-muted-foreground/60";
 
-type WidgetProps = {
-    mainDashboard?: MainDashboardData;
-};
-
-const mainDashboardData: MainDashboardData = {
-    title: "Analytics Dashboard",
-    description: "Check all the statistics",
-    metrics: [
-        {
-            label: "Earnings",
-            value: "$27,850",
-            percentage: "+18%",
-            isPositive: true,
-        },
-        {
-            label: "Expense",
-            value: "$18,453",
-            percentage: "-5%",
-            isPositive: false,
-        },
-    ],
-};
-
-const AnalyticsCard = ({
-    mainDashboard = mainDashboardData,
-}: WidgetProps) => {
+const ErrorBudgetCard = () => {
     return (
-        <div className="flex items-center justify-center w-full">
-            <div className="max-w-7xl mx-auto px-4 py-4 w-full">
-                <Card className="p-0 ring-0 border rounded-2xl relative h-full max-w-xl w-full mx-auto">
-                    <CardContent className="p-0">
-                        <div className="ps-6 py-4 flex flex-col gap-9 justify-between">
-                            <div>
-                                <p className="text-base font-medium text-card-foreground">
-                                    {mainDashboard.title}
-                                </p>
-                                <p className="text-xs font-normal text-muted-foreground">
-                                    {mainDashboard.description}
-                                </p>
-                            </div>
-                            <div className="flex items-center gap-4">
-                                {mainDashboard.metrics.map((metric, index) => (
-                                    <div key={index} className="flex items-center gap-4">
-                                        <div>
-                                            <p className="text-xs font-normal text-muted-foreground">
-                                                {metric.label}
-                                            </p>
-                                            <div className="flex items-center gap-1">
-                                                <p className="text-xl font-medium text-card-foreground">
-                                                    {metric.value}
-                                                </p>
-                                                <Badge
-                                                    className={cn(
-                                                        "font-normal text-muted-foreground",
-                                                        metric.isPositive
-                                                            ? "bg-teal-400/10 "
-                                                            : "bg-red-500/10"
-                                                    )}
-                                                >
-                                                    {metric.percentage}
-                                                </Badge>
-                                            </div>
-                                        </div>
-                                        {index < mainDashboard.metrics.length - 1 && (
-                                            <Separator
-                                                orientation="vertical"
-                                                className={"h-10"}
-                                            />
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                        {/* image */}
-                        <img
-                            src="/assets/backgrounds/stats-01.webp"
-                            alt="user-img"
-                            width={211}
-                            height={168}
-                            className="absolute bottom-0 right-0 hidden sm:block"
-                        />
-                    </CardContent>
-                </Card>
-            </div>
+        <div className="max-w-sm mx-auto px-4 w-full">
+            <Card className="bg-(--panel,var(--sidebar)) pt-0">
+                <CardHeader className="h-8 content-center items-center border-b bg-card py-0 [.border-b]:pb-0">
+                    <CardTitle className="text-sm">Error budget spent</CardTitle>
+                    <CardAction className="row-span-1 self-center font-mono text-xs text-muted-foreground">
+                        30 days
+                    </CardAction>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                    {budgets.map((b) => (
+                        <Progress key={b.name} value={b.spent} className={cn("gap-2", tone(b.spent))}>
+                            <ProgressLabel className="font-mono text-xs font-normal">{b.name}</ProgressLabel>
+                            <ProgressValue className="font-mono text-xs">{() => `${b.spent}%`}</ProgressValue>
+                        </Progress>
+                    ))}
+                    <p className="text-xs text-muted-foreground">
+                        The six worst of 12 services. At 100% a service has spent its budget and should freeze risky deploys.
+                    </p>
+                </CardContent>
+            </Card>
         </div>
     );
 };
 
-export default AnalyticsCard;
+export default ErrorBudgetCard;

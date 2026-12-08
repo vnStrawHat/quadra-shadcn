@@ -1,82 +1,32 @@
-"use client"
-import { ChartColumnBig, Package, ShoppingBag, Star, TrendingDown, TrendingUp } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+
+// The statistics of the default layout: a label, the figure, and one mono line of
+// context. The cells sit on the panel colour, ruled apart by 1px gaps over the border
+// colour. No icon, badge or sparkline; only a change for the worse is coloured.
+const stats = [
+    { label: 'Orders', value: '5,868', change: '+18%', worse: false },
+    { label: 'Sales', value: '$96,850', change: '-5%', worse: true },
+    { label: 'Profit', value: '$82,906', change: '+12%', worse: false },
+    { label: 'Expenses', value: '$14,653', change: '-3%', worse: false },
+];
 
 const StatisticsCard = () => {
-    const EcommerceActions = [
-        {
-            title: 'Orders',
-            subtitle: '5868',
-            cardIcon: ShoppingBag,
-            badgeColor: 'bg-teal-400/10',
-            statusValue: '+18%',
-            statusIcon: TrendingUp,
-        },
-        {
-            title: 'Sales',
-            subtitle: '$96,850',
-            cardIcon: Package,
-            badgeColor: 'bg-orange-400/10',
-            statusValue: '-5%',
-            statusIcon: TrendingDown,
-        },
-        {
-            title: 'Profit',
-            subtitle: '$82,906',
-            cardIcon: ChartColumnBig,
-            badgeColor: 'bg-teal-400/10',
-            statusValue: '+18%',
-            statusIcon: TrendingUp,
-        },
-        {
-            title: 'Expense',
-            subtitle: '$14,653',
-            cardIcon: Star,
-            badgeColor: 'bg-teal-400/10',
-            statusValue: '+18%',
-            statusIcon: TrendingUp,
-        },
-    ];
-
     return (
         <div className="max-w-7xl mx-auto px-4 w-full">
-            <Card className="p-0">
-                <CardContent className="flex items-center w-full lg:flex-nowrap flex-wrap px-0">
-                    {EcommerceActions.map((item, index) => {
-                        return (
-                            <div
-                                className="lg:w-3/12 md:w-6/12 w-full border-e border-border last:border-e-0"
-                                key={index}
-                            >
-                                <div className="p-4">
-                                    <div className="flex flex-col gap-1">
-                                        <div className="flex justify-between items-start">
-                                            <h5 className="text-sm font-medium">{item.title}</h5>
-                                            <div className={`p-3 rounded-full outline outline-border text-primary`}>
-                                                <item.cardIcon size={16} />
-                                            </div>
-                                        </div>
-                                        <div className="flex flex-col gap-1">
-                                            <h5 className="text-xl font-semibold">{item.subtitle}</h5>
-                                            <div className="flex items-center gap-2">
-                                                <p className="text-xs text-muted-foreground">Last 7 days</p>
-                                                <Badge className={`${item.badgeColor} text-muted-foreground`}>
-                                                    <div className="flex items-center gap-1">
-                                                        {item.statusValue}
-                                                        <item.statusIcon size={14} />
-                                                    </div>
-                                                </Badge>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </CardContent>
+            <Card className="grid gap-px bg-border py-0 sm:grid-cols-2 lg:grid-cols-4">
+                {stats.map((s) => (
+                    <div key={s.label} className="flex flex-col gap-2 bg-(--panel,var(--sidebar)) p-4">
+                        <h3 className="text-sm text-muted-foreground">{s.label}</h3>
+                        <p className="text-2xl font-medium tabular-nums">{s.value}</p>
+                        <p className="font-mono text-xs text-muted-foreground">
+                            <span className={cn(s.worse && 'text-destructive')}>{s.change}</span> vs previous 7 days
+                        </p>
+                    </div>
+                ))}
             </Card>
         </div>
     );
-}
+};
+
 export default StatisticsCard;
