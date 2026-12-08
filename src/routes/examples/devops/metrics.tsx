@@ -151,7 +151,7 @@ function MetricsPage() {
                   <ChartTooltip content={<ChartTooltipContent hideLabel />} />
                   <Bar dataKey="cpu" fill="var(--color-cpu)" radius={4}>
                     {cpuByService.map((s) => (
-                      <Cell key={s.name} fill={s.cpu >= 75 ? "var(--color-amber-500)" : "var(--color-cpu)"} />
+                      <Cell key={s.name} fill={s.cpu >= 90 ? "var(--destructive)" : s.cpu >= 75 ? "var(--color-amber-500)" : "var(--color-cpu)"} />
                     ))}
                   </Bar>
                 </BarChart>

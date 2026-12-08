@@ -66,12 +66,6 @@ const usageConfig = {
 // Line 10 of the manifest is `replicas:`; a constant keeps CodeBlock's effect from re-running.
 const highlightReplicas = [10]
 
-const methodClass: Record<string, string> = {
-  GET: "text-sky-600 dark:text-sky-400",
-  POST: "text-emerald-600 dark:text-emerald-400",
-  DELETE: "text-red-600 dark:text-red-400",
-}
-
 function ServicePage() {
   const service = Route.useLoaderData()
   const [replicas, setReplicas] = useState(service.replicas)
@@ -240,7 +234,7 @@ function ServicePage() {
                     {endpoints.default.map((e) => (
                       <TableRow key={`${e.method} ${e.path}`}>
                         <TableCell className="pl-4 font-mono text-xs">
-                          <span className={cn("mr-2 font-semibold", methodClass[e.method])}>{e.method}</span>
+                          <span className="mr-2 font-semibold">{e.method}</span>
                           {e.path}
                         </TableCell>
                         <TableCell className="text-right tabular-nums">{e.p95} ms</TableCell>

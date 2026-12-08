@@ -385,12 +385,6 @@ function DevopsLayout() {
               }}
             >
               <SelectTrigger size="sm" className="w-36" aria-label="Environment">
-                <span
-                  className={cn(
-                    "size-2 rounded-full",
-                    env === "production" ? "bg-red-500" : env === "staging" ? "bg-amber-500" : "bg-emerald-500",
-                  )}
-                />
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

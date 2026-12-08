@@ -148,7 +148,7 @@ function InfrastructurePage() {
                 <div className="rounded-lg border p-3 text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Monthly cost change</span>
-                    <span className={cn("font-medium tabular-nums", delta > 0 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400")}>
+                    <span className={cn("font-medium tabular-nums", delta > 0 && "text-amber-600 dark:text-amber-500")}>
                       {delta >= 0 ? "+" : "−"}${Math.abs(delta).toFixed(0)}
                     </span>
                   </div>

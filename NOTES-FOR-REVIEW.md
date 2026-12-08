@@ -273,9 +273,17 @@ written in `scripts/llms.ts`).
   ranked list with thin bars (error budget), `card-03` the row of statistics. `card-04`
   and `card-05` were already neutral and stay. `ui/card.tsx` is unchanged: the look
   comes from class names, as in `panel.tsx`. Left as they are: 23 other examples that
-  use the same tinted badge or icon circle, the two images the old cards used
-  (`backgrounds/welcome-bg-1.png`, `stats-01.webp`), and the DevOps example, which
-  still paints healthy dots and good changes green against the rule in `panel.tsx`.
+  use the same tinted badge or icon circle, and the two images the old cards used
+  (`backgrounds/welcome-bg-1.png`, `stats-01.webp`).
+- The DevOps example follows the colour rule in `panel.tsx` since you asked: health,
+  deploy status and severity are `StatusBadge`s on the block's tones (`healthTone`,
+  `severityTone` in `data.ts`), a healthy dot, a good change, a passed stage and a
+  resolved entry are neutral, faults are `destructive`. The coloured HTTP methods and
+  the environment dot in the header are gone: neither is a health state, and the
+  Kubernetes frame has no such dot. Warning *text* (log level, availability under its
+  SLO, a cost increase) is amber-600 in light mode and amber-500 in dark, as amber-500
+  on white is about 2:1; dots and bars stay amber-500. Not done: its figures are not
+  all `font-mono text-xs` yet.
 
 ## Sidebars
 

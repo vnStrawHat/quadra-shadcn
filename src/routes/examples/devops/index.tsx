@@ -66,7 +66,7 @@ function Overview() {
         <div className={cn("grid grid-cols-2 lg:grid-cols-4", joined)}>
           {kpis.map((k) => (
             <Stat key={k.label} label={k.label} value={k.value}>
-              <span className={k.good ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}>{k.delta}</span>
+              <span className={cn(!k.good && "text-destructive")}>{k.delta}</span>
               vs previous 24h
             </Stat>
           ))}

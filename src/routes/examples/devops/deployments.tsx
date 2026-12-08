@@ -5,7 +5,8 @@ import { toast as sonner } from "sonner"
 
 import type { Deployment, Stage, StageStatus } from "@/examples/devops/data"
 import { deployments as seed, pipelineLog, services, sonnerId } from "@/examples/devops/data"
-import { cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+import type { Tone } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+import { StatusBadge, cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -53,18 +54,18 @@ const strategies = [
   { value: "canary", title: "Canary", body: "5% → 25% → 100% with automatic analysis." },
 ] as const
 
-const statusBadge: Record<Deployment["status"], string> = {
-  succeeded: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  running: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-  failed: "bg-red-500/15 text-red-700 dark:text-red-400",
-  queued: "bg-muted text-muted-foreground",
-  "rolled back": "bg-amber-500/15 text-amber-700 dark:text-amber-400",
+const statusTone: Record<Deployment["status"], Tone> = {
+  succeeded: "ok",
+  running: "info",
+  failed: "bad",
+  queued: "idle",
+  "rolled back": "warn",
 }
 
 function StageIcon({ status }: { status: StageStatus }) {
-  if (status === "running") return <Spinner className="text-sky-500" />
-  if (status === "succeeded") return <Check className="size-4 text-emerald-500" />
-  if (status === "failed") return <X className="size-4 text-red-500" />
+  if (status === "running") return <Spinner />
+  if (status === "succeeded") return <Check className="size-4 text-muted-foreground" />
+  if (status === "failed") return <X className="size-4 text-destructive" />
   if (status === "skipped") return <CircleSlash className="size-4 text-muted-foreground" />
   return <Circle className="size-4 text-muted-foreground/50" />
 }
@@ -75,11 +76,7 @@ function Stages({ stages }: { stages: Array<Stage> }) {
       {stages.map((s, i) => (
         <li key={s.name} className="flex items-center gap-1">
           <span
-            className={cn(
-              "flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs",
-              s.status === "running" && "border-sky-500/40 bg-sky-500/5",
-              s.status === "failed" && "border-red-500/40 bg-red-500/5",
-            )}
+            className="flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs"
           >
             <StageIcon status={s.status} />
             {s.name}
@@ -276,7 +273,7 @@ function DeploymentsPage() {
                 {d.status === "running" && <Spinner />}
                 {d.service}
                 <code className="text-xs font-normal text-muted-foreground">{d.version}</code>
-                <Badge className={statusBadge[d.status]}>{d.status}</Badge>
+                <StatusBadge tone={statusTone[d.status]}>{d.status}</StatusBadge>
                 <Badge variant="outline">{d.strategy}</Badge>
               </CardTitle>
               {d.status === "running" && (
@@ -327,7 +324,7 @@ function DeploymentsPage() {
                     <Badge variant="outline">{d.env}</Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge className={statusBadge[d.status]}>{d.status}</Badge>
+                    <StatusBadge tone={statusTone[d.status]}>{d.status}</StatusBadge>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{d.duration}</TableCell>
                   <TableCell className="pr-4 text-right text-muted-foreground">{d.started}</TableCell>

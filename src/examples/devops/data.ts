@@ -1,6 +1,9 @@
 // Mock data for the DevOps console. Everything here is deterministic (no
 // Math.random, no Date.now) so the server render matches the client.
 
+import type { Tone } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+import { toneDot } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+
 export type Health = "healthy" | "degraded" | "down"
 export type Env = "production" | "staging" | "development"
 
@@ -56,11 +59,14 @@ export const healthLabel: Record<Health, string> = {
   down: "Down",
 }
 
-// Tailwind classes for a small status dot.
+// The dashboard-01 block's tones: colour marks only what is not healthy.
+export const healthTone: Record<Health, Tone> = { healthy: "ok", degraded: "warn", down: "bad" }
+
+// The classes for a small status dot.
 export const healthDot: Record<Health, string> = {
-  healthy: "bg-emerald-500",
-  degraded: "bg-amber-500",
-  down: "bg-red-500",
+  healthy: toneDot.ok,
+  degraded: toneDot.warn,
+  down: toneDot.bad,
 }
 
 export function serviceConfig(s: Service) {
@@ -265,11 +271,7 @@ export const incidents: Array<Incident> = [
   },
 ]
 
-export const severityClass: Record<Severity, string> = {
-  SEV1: "bg-red-500/15 text-red-600 dark:text-red-400",
-  SEV2: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  SEV3: "bg-muted text-muted-foreground",
-}
+export const severityTone: Record<Severity, Tone> = { SEV1: "bad", SEV2: "warn", SEV3: "idle" }
 
 // --- Logs --------------------------------------------------------------------
 
@@ -330,8 +332,8 @@ export const initialLogs: Array<LogLine> = Array.from({ length: 120 }, (_, i) =>
 export const logLevelClass: Record<LogLevel, string> = {
   debug: "text-muted-foreground",
   info: "text-foreground",
-  warn: "text-amber-600 dark:text-amber-400",
-  error: "text-red-600 dark:text-red-400",
+  warn: "text-amber-600 dark:text-amber-500",
+  error: "text-destructive",
 }
 
 // --- Metrics -----------------------------------------------------------------

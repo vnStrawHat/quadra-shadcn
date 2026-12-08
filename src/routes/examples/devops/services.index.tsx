@@ -45,10 +45,10 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 
-import type { Health, Service } from "@/examples/devops/data"
-import { healthDot, healthLabel, services, sonnerId } from "@/examples/devops/data"
+import type { Service } from "@/examples/devops/data"
+import { healthLabel, healthTone, services, sonnerId } from "@/examples/devops/data"
+import { StatusBadge } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -95,22 +95,6 @@ const label: Record<string, string> = {
 
 // The ticks centred in their ruled column (ui/table drops only their right padding).
 const checkboxColumn = "w-10 px-0 [&_[role=checkbox]]:mx-auto"
-
-const healthText: Record<Health, string> = {
-  healthy: "text-emerald-600 dark:text-emerald-400",
-  degraded: "text-amber-600 dark:text-amber-400",
-  down: "text-red-600 dark:text-red-400",
-}
-
-// A status badge: its dot holds still, as most services are not changing right now.
-function HealthBadge({ health }: { health: Health }) {
-  return (
-    <Badge variant="outline" className={cn("gap-1.5", healthText[health])}>
-      <span className={cn("size-1.5 rounded-full", healthDot[health])} />
-      {healthLabel[health]}
-    </Badge>
-  )
-}
 
 // The title at the cell's padding, the sort icon at its right edge.
 function SortHeader({ column, title }: { column: Column<Service>; title: string }) {
@@ -269,7 +253,7 @@ function ServicesPage() {
     {
       accessorKey: "health",
       header: "Health",
-      cell: ({ row }) => <HealthBadge health={row.original.health} />,
+      cell: ({ row }) => <StatusBadge tone={healthTone[row.original.health]}>{healthLabel[row.original.health]}</StatusBadge>,
     },
     {
       accessorKey: "version",
@@ -296,14 +280,14 @@ function ServicesPage() {
       header: ({ column }) => <SortHeader column={column} title="Errors" />,
       cell: ({ getValue }) => {
         const v = getValue<number>()
-        return <span className={cn("tabular-nums", v >= 1 && "text-red-600 dark:text-red-400")}>{v.toFixed(2)}%</span>
+        return <span className={cn("tabular-nums", v >= 1 && "text-destructive")}>{v.toFixed(2)}%</span>
       },
     },
     {
       accessorKey: "availability",
       header: ({ column }) => <SortHeader column={column} title="Availability" />,
       cell: ({ row }) => (
-        <span className={cn("tabular-nums", row.original.availability < row.original.sloTarget && "text-amber-600 dark:text-amber-400")}>
+        <span className={cn("tabular-nums", row.original.availability < row.original.sloTarget && "text-amber-600 dark:text-amber-500")}>
           {row.original.availability.toFixed(2)}%
         </span>
       ),

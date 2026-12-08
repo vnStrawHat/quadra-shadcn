@@ -183,7 +183,7 @@ function LogsPage() {
             <Toggle variant="outline" size="sm" pressed={live} onPressedChange={setLive} aria-label="Live tail">
               {live ? <Pause /> : <Play />}
               Live tail
-              {live && <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />}
+              {live && <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground" />}
             </Toggle>
           </div>
         </div>

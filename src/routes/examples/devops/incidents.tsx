@@ -4,11 +4,10 @@ import { BellRing, CheckCircle2, FileText, MessageSquare, MousePointerClick, Wre
 import { toast } from "sonner"
 
 import type { Incident, IncidentStatus, TimelineEntry } from "@/examples/devops/data"
-import { incidents as seed, people, severityClass, sonnerId } from "@/examples/devops/data"
-import { cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+import { incidents as seed, people, severityTone, sonnerId } from "@/examples/devops/data"
+import { StatusBadge, cell, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DotPattern } from "@/components/ui/dot-pattern"
@@ -132,7 +131,7 @@ function IncidentsPage() {
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Badge className={severityClass[i.severity]}>{i.severity}</Badge>
+                  <StatusBadge tone={severityTone[i.severity]}>{i.severity}</StatusBadge>
                   <span className="font-mono text-xs text-muted-foreground">{i.id}</span>
                   <span className="ml-auto text-xs text-muted-foreground">{i.duration}</span>
                 </div>
@@ -162,7 +161,7 @@ function IncidentsPage() {
               <div className={cell}>
                 <CardHeader className={head}>
                   <CardTitle className="flex min-w-0 items-center gap-2">
-                    <Badge className={severityClass[selected.severity]}>{selected.severity}</Badge>
+                    <StatusBadge tone={severityTone[selected.severity]}>{selected.severity}</StatusBadge>
                     <span className="truncate">{selected.title}</span>
                   </CardTitle>
                 </CardHeader>
@@ -330,8 +329,7 @@ function IncidentsPage() {
                           <span
                             className={cn(
                               "flex size-7 items-center justify-center rounded-full border bg-background",
-                              t.kind === "alert" && "text-red-500",
-                              t.kind === "resolved" && "text-emerald-500",
+                              t.kind === "alert" && "text-destructive",
                             )}
                           >
                             <Icon className="size-3.5" />
