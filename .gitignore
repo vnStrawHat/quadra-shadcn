@@ -19,4 +19,4 @@ todos.json
 .claude/settings.local.json
 
 # built by `bun run registry`; public/r is committed, as shadcn add reads it from GitHub
-registry.json
+/registry.json
