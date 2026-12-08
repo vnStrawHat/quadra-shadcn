@@ -137,7 +137,15 @@ cells of a panel `#0f0f10` (`--panel`, read as `bg-(--panel,var(--sidebar))` so 
 without it still draws), the sidebar, cards and everything that floats `#15181b` (a
 menu over a card is set apart by its border and shadow). Muted `#1a1d22`, text
 `#dce0e5`, hover a translucent `#abb2bf14`, borders `#262a31`, inputs `#31363f`,
-primary and ring `#74ade8`, charts its series palette. Code is highlighted with
+charts its series palette. Primary was `#74ade8` under dark text until you asked for
+white text on the primary button and chose, from three pictures, to split the role:
+primary is now the fill `#2076c9` under white text (4.67:1), and `--primary-ink` and
+the ring keep `#74ade8` for what is drawn on the page's own ground: links, the current
+item and its tint (6.39:1 over the sidebar), accent icons, a chart's leading line. No
+one blue does both: white text needs a fill darker than any blue that reads as text
+on `#15181b`. 76 classes in 37 files moved from `text-primary` and its tints to
+`(--primary-ink,var(--primary))`; borders, rings, strokes and the tints of a control's
+own state (a checked card, a slider's track) stay on the fill. Code is highlighted with
 one-dark-pro, and `body` has `dark:text-white`. Light mode has the same roles: the
 page, cards and all that floats white, the sidebar and `--panel` on gray-50 of the same
 blue-tinted scale, muted `#f3f4f6`, borders and secondary `#e5e7eb`, inputs `#d1d5db`.
@@ -148,9 +156,9 @@ dark's five hues at a lightness that holds 3.7:1 on white (`chart-1` was the fau
 red). The planes were measured and left: a panel is 1.04:1 off the page in light and
 1.03:1 in dark, a border 1.24:1 in both. You kept the blue after seeing it beside the
 black. A hovered primary button (and a link badge) no longer fades to `primary/80`,
-which left white text at 3.96:1 in light: it mixes 15% of the foreground into the
-primary, as the secondary button does with 5%, so the fill moves away from its text in
-both themes (7.64:1 in light, 7.76:1 in dark). The 19 examples that set
+which left white text at 3.96:1 in light: it mixes 15% of black into the primary, so
+the fill darkens under its white text in both themes (8.25:1 in light, 6.66:1 in
+dark). The 19 examples that set
 `hover:bg-primary/80` (one `/90`) on a default `Button` have lost that class, so they
 take the primitive's hover. The registry's `theme`
 item ships these. Examples that set `bg-background` inside a card show as a darker

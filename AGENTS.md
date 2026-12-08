@@ -62,7 +62,13 @@ index `shadcn search` reads, is committed too; only the root `registry.json` is 
 - **Colour marks only what is not healthy.** Healthy dots and bars are neutral
   (`StatusBadge`, `UsageBar`, `Ratio`), faults are `text-destructive` or `bg-destructive`,
   warnings amber-500; names, versions and figures are `font-mono text-xs`. A chart leads
-  with `var(--primary)` beside a `var(--muted-foreground)` line.
+  with `var(--primary-ink, var(--primary))` beside a `var(--muted-foreground)` line.
+- **Primary is a fill; `--primary-ink` is the same blue as ink.** `bg-primary` always
+  carries white text (`text-primary-foreground`). A link, a current item and its tint,
+  an accent icon or a chart's leading line is drawn on the page's own ground, so it
+  reads `--primary-ink` with primary as the fallback:
+  `text-(--primary-ink,var(--primary))`, `bg-(--primary-ink,var(--primary))/10`. Never
+  `text-primary`: in dark the fill is too deep to read as text.
 - **The layout is documented twice.** A change to the frame, the page parts or these
   colour rules goes into the block, into `LAYOUT` in `scripts/llms.ts`, and into the
   DevOps and Kubernetes frames (`src/routes/examples/devops.tsx`, `k8s.tsx`), which
