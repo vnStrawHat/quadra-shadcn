@@ -65,10 +65,11 @@ from the parts. Sign-in pages use the auth blocks instead.
   two lines meet. Left, a breadcrumb (home with the House icon, " / " between); right,
   the page-wide controls at `size="sm"`.
 - Colours come from the theme, so the frame sets none of its own. Install
-  `@quadra-shadcn/theme` for them: in dark the page is `#0a0a0a`, the sidebar, cards
-  and menus `#15181b`, and the cells of a panel `#0f0f10` (`--panel`, which the page
-  parts read as `bg-(--panel,var(--sidebar))`). In an app that keeps its own theme the
-  cells take its sidebar colour.
+  `@quadra-shadcn/theme` for them: in light the page and cards are white, the sidebar
+  and the cells of a panel `#f9fafb`, primary `#0f66ac`; in dark the page is `#0a0a0a`, the
+  sidebar, cards and menus `#15181b`, the cells of a panel `#0f0f10`, primary `#74ade8`. The
+  cells read `--panel` as `bg-(--panel,var(--sidebar))`, so in an app that keeps its own
+  theme they take its sidebar colour.
 
 ### Pages
 
