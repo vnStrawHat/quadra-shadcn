@@ -19,6 +19,8 @@ bun run dev        # http://localhost:3100
 - `/docs`: every component by category, each working, with its code and its
   install command.
 - `/docs/blocks`: the blocks by category; `/preview/<block>` shows one alone.
+  `dashboard-01` is the default layout for an app: the frame, its pages of ruled
+  cells and its tables.
 - `/examples/iam`: an IAM admin dashboard.
 - `/examples/devops`: a DevOps console.
 - `/examples/k8s`: a Kubernetes dashboard.
@@ -56,9 +58,11 @@ bunx --bun shadcn@latest mcp init --client claude   # or cursor, vscode, codex, 
 ```
 
 Point the agent at [`public/llms.txt`](https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/llms.txt):
-setup, the rules for these Base UI components (`render`, not `asChild`), every
-primitive with its parts, and every block and example. Agents working on this
-repository read `AGENTS.md`.
+setup, the default layout and style it should give every app screen (the
+`dashboard-01` block, which the DevOps and Kubernetes examples are built on), the
+rules for these Base UI components (`render`, not `asChild`), every primitive with
+its parts, and every block and example. Agents working on this repository read
+`AGENTS.md`.
 
 ## Layout
 

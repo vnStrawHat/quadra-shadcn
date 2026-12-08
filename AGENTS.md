@@ -6,7 +6,9 @@ GitHub (`public/r`). Bun is the package manager and runner; never npm or pnpm.
 
 `NOTES-FOR-REVIEW.md` holds the design decisions (dark mode, radius ladder, registry,
 known issues). `public/llms.txt` is the guide for agents in apps that *use* the
-registry; it is generated, so change `scripts/llms.ts` instead.
+registry; it is generated, so change `scripts/llms.ts` instead. Its "Default layout and
+style" section is the layout every app screen here follows: read it before building or
+changing an example app or a dashboard block.
 
 ## Commands
 
@@ -24,7 +26,8 @@ bun run build              # registry, then the site
 Run all of them before a commit. `public/r` and `public/llms.txt` are committed, as
 `shadcn add` reads them from GitHub: after any change to a component, run
 `bun run registry` and commit the result. Never commit a registry built with
-`VITE_REGISTRY_URL` set (grep `public/r` for `localhost`).
+`VITE_REGISTRY_URL` set (grep `public/r` for `localhost`). `public/r/registry.json`, the
+index `shadcn search` reads, is committed too; only the root `registry.json` is ignored.
 
 ## Where things are
 
@@ -33,7 +36,8 @@ Run all of them before a commit. `public/r` and `public/llms.txt` are committed,
 | `src/components/ui/*.tsx` | The primitives. One line each in `scripts/ui-descriptions.ts` (the build fails without it) |
 | `src/components/quadra-shadcn/<category>/<category>-NN.tsx` | The examples, listed in `src/docs/registry.ts` |
 | `src/components/quadra-shadcn/blocks/<block>/` | The blocks, listed in `src/docs/blocks.ts` |
-| `src/examples/<app>`, `src/routes/examples/<app>` | The example apps: mock data, then pages |
+| `src/components/quadra-shadcn/blocks/dashboard-01/` | The default layout: the frame (`page.tsx`), the page parts (`panel.tsx`) and the table (`resource-table.tsx`) |
+| `src/examples/<app>`, `src/routes/examples/<app>` | The example apps: mock data, then pages. DevOps and Kubernetes are on the default layout; IAM is not yet |
 | `src/docs`, `src/routes/docs*` | The docs site |
 | `src/styles/globals.css` | Theme tokens, light and `.dark`, the radius ladder |
 | `public/assets` | Images; `SOURCES.md` records where each came from |
@@ -47,6 +51,19 @@ Run all of them before a commit. `public/r` and `public/llms.txt` are committed,
 - **Base UI, not Radix.** Compose with the `render` prop, never `asChild`. Style states
   with `data-open`, `data-checked`, `data-highlighted`, `data-disabled`,
   `data-popup-open`, `data-panel-open`, `data-active`, not `data-[state=…]`.
+- **Default layout.** An app screen (an example app, a dashboard block) is the
+  `dashboard-01` frame: a bordered 224px sidebar that collapses to a 48px rail, a 48px
+  header, and pages that run edge to edge as a `PageTitle` over one `panel` of ruled
+  `cell`s or a `ResourceTable` of 32px rows. Import the parts from the block's folder;
+  never copy them into an example. No padded pages of separate rounded cards.
+- **Colour marks only what is not healthy.** Healthy dots and bars are neutral
+  (`StatusBadge`, `UsageBar`, `Ratio`), faults are `text-destructive` or `bg-destructive`,
+  warnings amber-500; names, versions and figures are `font-mono text-xs`. A chart leads
+  with `var(--primary)` beside a `var(--muted-foreground)` line.
+- **The layout is documented twice.** A change to the frame, the page parts or these
+  colour rules goes into the block, into `LAYOUT` in `scripts/llms.ts`, and into the
+  DevOps and Kubernetes frames (`src/routes/examples/devops.tsx`, `k8s.tsx`), which
+  repeat the block's sidebar and header with router links.
 - **Sizes and radius.** Controls are h-8 (sm h-7), body text-sm, card padding p-4. A
   primitive's corners read its own variable with the ladder step as fallback, e.g.
   `rounded-(--card-radius,var(--radius-xl))`; a new one goes in

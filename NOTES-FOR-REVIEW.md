@@ -16,7 +16,7 @@ for the other way.
   example components; eslint checks the rest. No formatter runs over the examples
   (they keep their semicolons); the docs, ui changes and new blocks use no
   semicolons.
-- **Dev port 3100** (`myDesign/.claude/launch.json`).
+- **Dev port 3100** (`.claude/launch.json`).
 - **Checks**: `bun run check` (Bun's type checker), `bun run lint`,
   `bun run check:components` (every listed file exists, nothing unlisted, every
   `/assets` path is in `public/`), `bun run check:blocks`, `bun run check:radius`,
@@ -60,8 +60,9 @@ for the other way.
   pods, events, YAML), stat cards, charts, breadcrumb, a ⌘K palette and status
   badges. A namespace select filters every page; `?open=<name>` opens a sheet.
   It shares the DevOps console's frame: a bordered 224px sidebar with folding
-  sections, a 48px header, edge-to-edge pages of 1px-ruled cells
-  (`src/examples/panel.tsx`) and tables of one-line 32px rows.
+  sections, a 48px header, edge-to-edge pages of 1px-ruled cells and tables of
+  one-line 32px rows. The page parts and the table are the `dashboard-01` block's
+  (`panel.tsx`, `resource-table.tsx`), which both examples import.
   Colour marks only what is not healthy: status dots and usage bars stay neutral
   until a state is off or a bar passes 75%, the usage chart draws CPU in the primary
   beside a neutral memory line and the 75% and 90% thresholds, and ready counts are
@@ -129,14 +130,19 @@ cmdk's, except that the highlighted item is `data-highlighted`.
 
 ## Dark mode
 
-The `.dark` tokens in `globals.css`, shadcn's names. Page and sidebar `#0f1114`, cards and everything that floats
-`#15181b` (a menu over a card is set apart by its border and shadow), muted
-`#1a1d22`, text `#dce0e5`, hover a translucent `#abb2bf14`, borders `#262a31`,
-inputs `#31363f`, primary and ring `#74ade8`, charts its series palette. Code is
-highlighted with one-dark-pro, and `body` has `dark:text-white`. Light mode is
-shadcn's, with the sidebar on gray-50 (gray-900 before the dark swap) of the
-same blue-tinted scale. The registry's `theme` item ships these. Examples that
-set `bg-background` inside a card show as a darker inset.
+The `.dark` tokens in `globals.css`, shadcn's names plus `--panel`. These are the planes
+of the default layout (`dashboard-01`, the DevOps and Kubernetes examples), in the theme
+so every page and an app that installs `theme` has them: the page `#0a0a0a`, the
+cells of a panel `#0f0f10` (`--panel`, read as `bg-(--panel,var(--sidebar))` so an app
+without it still draws), the sidebar, cards and everything that floats `#15181b` (a
+menu over a card is set apart by its border and shadow). Muted `#1a1d22`, text
+`#dce0e5`, hover a translucent `#abb2bf14`, borders `#262a31`, inputs `#31363f`,
+primary and ring `#74ade8`, charts its series palette. Code is highlighted with
+one-dark-pro, and `body` has `dark:text-white`. Light mode is shadcn's, with the
+sidebar and `--panel` on gray-50 of the same blue-tinted scale. The registry's `theme`
+item ships these. Examples that set `bg-background` inside a card show as a darker
+inset. The page and the cells are neutral greys under blue-tinted cards; before, the
+page and the sidebar were one plane, `#0f1114`.
 
 ## Radius: a ladder of its own, 4 to 16px
 
@@ -213,6 +219,24 @@ Added under Components (at the end of `src/docs/registry.ts`), built only from
   pager bar below, every control in the bars `sm`; its columns are ruled apart and
   the tick column is centred.
 
+## The default layout: `dashboard-01`
+
+The layout and style of the DevOps and Kubernetes examples, as a block an app
+installs and an agent starts from (`public/llms.txt`, "Default layout and style",
+written in `scripts/llms.ts`).
+
+- `page.tsx`: the frame (the sidebar with folding sections and a rail, the 48px
+  header with the breadcrumb) and three pages switched by state: an overview of
+  cells, a services table, and an empty page.
+- `panel.tsx`: `panel`, `joined`, `cell`, `head`, `foot` (class strings), `PageTitle`,
+  `Stat`, `StatusBadge` with its tones, `UsageBar`, `barTone`, `Ratio`, `figure`.
+- `resource-table.tsx`: `ResourceTable` (search, filters, sort, paging; `onOpen` is
+  optional) and `SortHeader`.
+- The examples' frames (`src/routes/examples/devops.tsx`, `k8s.tsx`) repeat the
+  block's sidebar and header with router links; a change to one goes to all three.
+- Not in the block: the detail sheet with tabs (`ResourceSheet` in
+  `src/examples/k8s/ui.tsx`) and the ⌘K palette. IAM is still on its older frame.
+
 ## Sidebars
 
 Each is one `page.tsx` on `ui/sidebar`, lucide and local avatars.
@@ -225,17 +249,21 @@ Each is one `page.tsx` on `ui/sidebar`, lucide and local avatars.
 | `sidebar-branches` | default, slides away, rail | lists hang off their section on curved branches (a line from the middle of the section icon, a rounded elbow into each item), counts on the right, the active item on a muted background |
 | `sidebar-projects` | default, slides away, rail | lettered project tiles whose views hang off them on square branches, each view with an icon and an optional count |
 
-- On phones `ui/sidebar` gives `<Sidebar>`'s className to the sheet's root, not
-  its panel, so blocks that want the page background wrap their content in a
-  `bg-background` div.
+- On phones `ui/sidebar` drops `<Sidebar>`'s className (the sheet's root has no
+  element), so a block that wants its own background or variables there wraps the
+  sidebar's content in a div that carries them; none does now, the sidebar's colour
+  being the theme's. Not passed on to the sheet's panel in the primitive: the docs
+  sidebar's className is its desktop layout.
 - To decide: whether picking an item on a phone should close the Sheet
   (shadcn's demos leave it open; so do these).
 
 ## The registry
 
 `bun run registry` writes `registry.json` from the code and runs `shadcn build`
-into `public/r` (625 items: ui files, a hook, the components, the blocks and an
-optional `theme`); `bun run build` runs it first.
+into `public/r` (474 items: ui files, a hook, the components, the blocks and an
+optional `theme`); `bun run build` runs it first. `public/r/registry.json`, the index
+`shadcn search` and `llms.txt` point at, is committed with the items (`.gitignore`
+names only the root `registry.json`; before, its pattern left the index out too).
 
 - **It is served from GitHub**, as there is no site: items are read raw from
   `https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/<name>.json`,
