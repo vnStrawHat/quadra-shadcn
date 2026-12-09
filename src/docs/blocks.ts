@@ -59,7 +59,7 @@ export const blockCategories: Array<BlockCategory> = [
   {
     "name": "settings",
     "title": "Settings",
-    "description": "Settings pages in the default layout: one group of settings to a page, listed as tabs or down the left, in a centred column of cards with a search over every group.",
+    "description": "Settings pages in the default layout: one section of settings to a page, listed as tabs or down the left, its groups in one card in a centred column, with a search over every section.",
     "masterCategory": "dashboard-ui"
   },
   {
@@ -146,7 +146,7 @@ export const blocks: Array<Block> = [
     "folder": "settings-01",
     "entry": "src/components/quadra-shadcn/blocks/settings-01/page.tsx",
     "title": "Settings 01 - Workspace Settings In Tabs With Search",
-    "description": "A settings page in the default layout, shown in the dashboard-01 frame, its groups as tabs under the title. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.",
+    "description": "A settings page in the default layout, shown in the dashboard-01 frame, its sections as tabs under the title. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one section to a page, under its own title and description, in a centred 864px column: the section's groups of settings as one card in the panel's style, each group under a head with its name, one setting to a line with its control at the right; Members and API keys as tables in the data table's style, and deleting the workspace as Workspace's last group, asking for its name. A search lists what matches from every section.",
     "category": "settings",
     "masterCategory": "dashboard-ui",
     "iframeHeight": "780px",
@@ -167,7 +167,7 @@ export const blocks: Array<Block> = [
     "folder": "settings-02",
     "entry": "src/components/quadra-shadcn/blocks/settings-02/page.tsx",
     "title": "Settings 02 - Workspace Settings With A Side List And Search",
-    "description": "The settings page of settings-01 with its groups listed down the left, as the app's sidebar lists its pages, and the search above the list; on a narrow page the list is a row that scrolls. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one group of settings to a page, under its own title, in a centred column of cards: each setting a ruled row with its control at the right, Members and API keys as tables in the data table's style, and deleting the workspace under Workspace, asking for its name. The column is 864px wide and, on a page wide enough, the cards rule their settings into two columns. A search lists what matches from every group.",
+    "description": "The settings page of settings-01 with its sections listed down the left, as the app's sidebar lists its pages, and the search above the list; on a narrow page the list is a row that scrolls. The title runs the width of the page and holds the one Save, live while a value differs from what was saved. Under it one section to a page, under its own title and description, in a centred 864px column: the section's groups of settings as one card in the panel's style, each group under a head with its name, one setting to a line with its control at the right; Members and API keys as tables in the data table's style, and deleting the workspace as Workspace's last group, asking for its name. A search lists what matches from every section.",
     "category": "settings",
     "masterCategory": "dashboard-ui",
     "iframeHeight": "780px",

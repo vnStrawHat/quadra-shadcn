@@ -280,17 +280,22 @@ written in `scripts/llms.ts`).
   you picked "setting rows" of five layouts and asked for a search; full-width rows put
   a label about 1100px from its control at 1920, and anchoring them left emptied the
   right of the page; so you asked for the content centred with padding, the title still
-  full width, the groups as tabs and as a list at the left, and kept both, one group to
+  full width, the sections as tabs and as a list at the left, and kept both, one section to
   a page because real settings are too many to scroll. The side margins are accepted but
   sized from the row: a row reads well up to 864px (512 for the text, 32, 288 for the
-  control), so the cards are 864px wide, and from a page of 1536px (1664px with the
-  list) the column takes 88% of the page (92%) up to two rows, and each card rules its
-  settings into two columns. Measured with tabs: 176px at each side on a 1440 screen,
-  102px at 1920, 304px at 2560 (it was 736px with one fixed column). The search lists
-  matches from every group and opening a group leaves it. Each group has its title over
-  its cards (name, one line about it, its action at the right), which you proposed to
-  tie the page to its title; the head on the group's own card went with it. Deleting the workspace sits
-  under Workspace: alone it was a page of one row.
+  control), so the card is 864px wide. The search lists matches from every section and
+  opening a section leaves it. Each section has its title over its card (name, one line
+  about it, its action at the right), which you proposed to tie the page to its title.
+  The content under that title is the structure you then gave with a screenshot: each
+  group of settings in a card of the panel's kind, its name in a 32px head, one setting
+  to a line with its name and description at the left and its control at the right.
+  Measured against the screenshot, the groups are cells of one card (panel colour under
+  heads on the card colour, 1px of border between two groups), the settings are 12px
+  apart and not ruled, and the description is `text-xs`. "One setting to a line" ended
+  the two columns of rows a card took from a 1536px page, so the column is 864px at any
+  width: 416px of page at each side on a 1920 screen with tabs. Members and API keys
+  follow the same shape, their table in a group's cell under a head ("People", "Keys").
+  Deleting the workspace is Workspace's last group: alone it was a page of one row.
 - The first three Card examples were still the kit's old cards (a blue welcome card with
   3D art, tinted badges, icons in circles) when the layout moved to `dashboard-01`; you
   noticed. They now show the layout's own parts, standalone and in one file each:

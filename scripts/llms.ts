@@ -99,29 +99,33 @@ from the parts. Sign-in pages use the auth blocks instead.
   line per row: what would be a second line is its own column. A row opens its detail in
   a right Sheet (\`data-[side=right]:w-full data-[side=right]:sm:max-w-2xl\`) with line Tabs.
 - A settings page is the one page that does not run edge to edge: the settings-01 block
-  (\`bunx --bun shadcn@latest add @quadra-shadcn/settings-01\`), groups as tabs, or
-  settings-02, the same \`<Settings layout="sidebar" />\` with the groups down the left.
+  (\`bunx --bun shadcn@latest add @quadra-shadcn/settings-01\`), sections as tabs, or
+  settings-02, the same \`<Settings layout="sidebar" />\` with the sections down the left.
   The PageTitle still runs the width of the page and holds the one Save, beside a mono
   "Unsaved changes" or "All changes saved"; it is disabled until a value differs from
-  what was last saved. Under it, one group of settings to a page, never every group on
-  one long scroll: a row of line Tabs with a search (\`<InputGroup className="h-7">\`,
+  what was last saved. Under it, one section to a page, never every section on one
+  long scroll: a row of line Tabs with a search (\`<InputGroup className="h-7">\`,
   placeholder "Search settings") at its right, or a 192px list of ghost Buttons (the
-  open one \`secondary\`) under the search. The group sits in a centred column on the panel
-  colour (\`bg-(--panel,var(--sidebar))\`): its title first (an h2 at \`text-base
+  open one \`secondary\`) under the search. The section sits in a centred column on the
+  panel colour (\`bg-(--panel,var(--sidebar))\`): its title first (an h2 at \`text-base
   font-medium\`, one muted line about it, its one action as an outline \`size="sm"\`
-  button at the right), then its Cards 16px below. The group's own Card has no header,
-  only ruled rows (\`px-4 py-3\`); a second Card in the group keeps a 32px \`head\`: label and one-line description at
-  the left, the control in a 288px column at the right, below the label in a Card under
-  576px. Size the column from the row, not the screen: a row reads well up to 864px, so
-  the column is \`w-[min(100%_-_2rem,54rem)]\`, and only from a page of 1536px, where two
-  rows fit side by side, \`w-[min(88cqw,108rem)]\` with the Card's rows in two columns
-  (\`@7xl:grid-cols-2\`). Never widen a single row past 864px: the label and its control
-  drift apart. The search lists the matches from every group, each under its group, and
-  shows an Empty with "Clear search" when nothing matches; opening a group leaves the
-  search. Members, keys and other lists are groups whose table is a plain \`<Table>\`
-  in a \`<TableFrame>\`, not in a Card. Their
-  action on the group's title line; what cannot be undone is the last Card of its group
-  and asks for the name. While searching, each group with a match keeps its title.
+  button at the right), then, 16px below, one Card in the panel's style
+  (\`<Card className={cn(joined, "@container py-0")}>\`) that holds the section's groups
+  of settings. Each group is a \`cell\`: a 32px \`head\` with the group's name, then a
+  CardContent with its settings, one to a line, 12px apart and not ruled: the label
+  (\`text-sm font-medium\`) over a one-line description (\`text-xs
+  text-muted-foreground\`) at the left, the control in a 288px column at the right,
+  below the label in a Card under 576px. Size the column from the row, not the screen:
+  a row reads well up to 864px, so the column is \`w-[min(100%_-_2rem,54rem)]\` at any
+  page width (68rem with the list). Never widen a row past 864px or put two settings on
+  a line: the label and its control drift apart. The search lists the matches from
+  every section, each under its section's title and its group's head, and shows an
+  Empty with "Clear search" when nothing matches; opening a section leaves the search.
+  Members, keys and other lists are sections whose group holds a plain \`<Table>\` that
+  runs to the card's edges (\`cn(cell, "gap-0 pb-0")\`) with its first and last columns
+  inset 16px, in line with the head (\`[&_:is(th,td):first-child]:pl-4\`,
+  \`[&_:is(th,td):last-child]:pr-4\`), their action on the section's title line; what
+  cannot be undone is the last group of its section and asks for the name.
 - An empty page keeps the panel: \`<Card className={cn(panel, "justify-center")}>\` around
   an Empty.
 

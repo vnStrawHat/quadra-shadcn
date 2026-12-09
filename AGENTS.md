@@ -57,8 +57,10 @@ index `shadcn search` reads, is committed too; only the root `registry.json` is 
   `cell`s or a `ResourceTable` of 32px rows. Import the parts from the block's folder;
   never copy them into an example. No padded pages of separate rounded cards. The one
   exception is a settings page (`settings-01` with tabs, `settings-02` with a list at
-  the left): its title runs the width, then one group of settings to a page in a
-  centred column of cards sized from the row (864px, two columns of rows from 1536px).
+  the left): its title runs the width, then one section to a page in a centred 864px
+  column: the section's title and description, then its groups of settings as one
+  card in the panel's style, each group under a 32px `head` with its name, one setting
+  to a line with its control at the right.
 - **Colour marks only what is not healthy.** Healthy dots and bars are neutral
   (`StatusBadge`, `UsageBar`, `Ratio`), faults are `text-destructive` or `bg-destructive`,
   warnings amber-500; names, versions and figures are `font-mono text-xs`. A chart leads
