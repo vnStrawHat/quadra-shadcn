@@ -36,6 +36,9 @@ const screens = [
 
 type Screen = (typeof screens)[number]["name"]
 
+const desktopWidth = 1280
+const minWidth = 768 // the @min-[768px] in the frame's class
+
 function isNew(date: string) {
   return (Date.now() - new Date(date).getTime()) / (1000 * 60 * 60 * 24) <= 14
 }
@@ -193,29 +196,60 @@ function Preview({
   iframeRef: React.RefObject<HTMLIFrameElement | null>
 }) {
   const panelRef = useRef<PanelImperativeHandle>(null)
+  const groupRef = useRef<HTMLDivElement>(null)
+  const [groupWidth, setGroupWidth] = useState(0)
 
   useEffect(() => {
     panelRef.current?.resize(screens.find((s) => s.name === screen)?.size ?? 100)
   }, [screen])
 
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) =>
+      setGroupWidth(entry.contentRect.width)
+    )
+    observer.observe(groupRef.current!)
+    return () => observer.disconnect()
+  }, [])
+
+  // The desktop view lays the page out at desktopWidth by the block's height and
+  // scales that screen to the frame, so a block shows its desktop layout in a docs
+  // column narrower than that. Under minWidth the text would be too small to read,
+  // and the page keeps its own width. The frame's height is CSS, so it is right
+  // before hydration; only the scale waits for the measured width.
+  const scaled =
+    screen === "desktop" && groupWidth >= minWidth && groupWidth < desktopWidth
+  const scale = scaled ? groupWidth / desktopWidth : 1
+  const height = block.iframeHeight ?? "700px"
+
   return (
-    <ResizablePanelGroup orientation="horizontal" className="bg-muted">
-      <ResizablePanel panelRef={panelRef} defaultSize="100%" minSize={425}>
-        <div
-          className={`w-full rounded-b-lg ${block.iframeHeight ? "" : "h-[700px]"} overflow-auto`}
-          style={block.iframeHeight ? { height: block.iframeHeight } : undefined}
-        >
-          <iframe
-            ref={iframeRef}
-            src={`/preview/${block.name}`}
-            height="100%"
-            width="100%"
-            loading="lazy"
-          />
-        </div>
-      </ResizablePanel>
-      <ResizableHandle withHandle className="w-0" />
-      <ResizablePanel defaultSize={0} />
-    </ResizablePanelGroup>
+    <div ref={groupRef} className="@container">
+      <ResizablePanelGroup orientation="horizontal" className="bg-muted">
+        <ResizablePanel panelRef={panelRef} defaultSize="100%" minSize={425}>
+          <div
+            className={`h-(--h) w-full overflow-clip rounded-b-lg ${screen === "desktop" ? "@min-[768px]:h-[min(var(--h),100cqw*var(--r))]" : ""}`}
+            style={
+              {
+                "--h": height,
+                "--r": parseFloat(height) / desktopWidth,
+              } as React.CSSProperties
+            }
+          >
+            <iframe
+              ref={iframeRef}
+              src={`/preview/${block.name}`}
+              loading="lazy"
+              className="block origin-top-left"
+              style={{
+                width: `${100 / scale}%`,
+                height: `${100 / scale}%`,
+                transform: scale === 1 ? undefined : `scale(${scale})`,
+              }}
+            />
+          </div>
+        </ResizablePanel>
+        <ResizableHandle withHandle className="w-0" />
+        <ResizablePanel defaultSize={0} />
+      </ResizablePanelGroup>
+    </div>
   )
 }

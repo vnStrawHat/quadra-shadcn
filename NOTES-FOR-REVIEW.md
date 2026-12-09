@@ -38,6 +38,10 @@ for the other way.
 - `/docs/blocks` and `/docs/blocks/<category>`: each block's title and
   description, a toolbar (phone/tablet/desktop widths, a theme switch for the
   preview alone, open in a new tab, View Code) and the preview in an iframe.
+  The desktop view lays the page out 1280px wide by the block's `iframeHeight`
+  and scales that screen to the frame, so a block shows its desktop layout in a
+  docs column narrower than that (Settings 02 keeps its side list); under a
+  768px frame, and at the phone and tablet widths, the page keeps its own width.
   `/preview/<block>` renders one block alone. The sidebars are listed under
   Components (`listedUnder: "components"`) but stay blocks: same folders,
   previews and `shadcn add` names.
