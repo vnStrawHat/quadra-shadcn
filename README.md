@@ -33,9 +33,10 @@ bunx --bun shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra
 bunx --bun shadcn@latest add https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/theme.json   # optional: the same colours and radius
 ```
 
-`public/r` is committed, so run `bun run registry` and commit it with any change
-to a component. To try the registry before pushing, build it with
-`VITE_REGISTRY_URL=http://localhost:3100` and install from the dev server.
+- `public/r` is committed: run `bun run registry` and commit it with any change to a
+  component.
+- To try the registry before pushing, build it with
+  `VITE_REGISTRY_URL=http://localhost:3100` and install from the dev server.
 
 ## With AI agents
 
@@ -57,12 +58,16 @@ bunx --bun shadcn@latest view @quadra-shadcn/data-table-01
 bunx --bun shadcn@latest mcp init --client claude   # or cursor, vscode, codex, opencode
 ```
 
-Point the agent at [`public/llms.txt`](https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/llms.txt):
-setup, the default layout and style it should give every app screen (the
-`dashboard-01` block, which the DevOps and Kubernetes examples are built on), the
-rules for these Base UI components (`render`, not `asChild`), every primitive with
-its parts, and every block and example. Agents working on this repository read
-`AGENTS.md`.
+Point the agent at [`public/llms.txt`](https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/llms.txt),
+which holds:
+
+- the setup;
+- the default layout and style it should give every app screen (the `dashboard-01`
+  block, which the DevOps and Kubernetes examples are built on);
+- the rules for these Base UI components (`render`, not `asChild`);
+- every primitive with its parts, and every block and example.
+
+Agents working on this repository read `AGENTS.md`.
 
 ## Layout
 
@@ -77,9 +82,10 @@ its parts, and every block and example. Agents working on this repository read
 | `scripts/build-registry.ts` | Writes `registry.json` and builds `public/r` |
 | `src/examples`, `src/routes/examples` | The example apps |
 
-Checks: `bun run check` (types), `bun run lint`, `bun run check:components`,
-`bun run check:blocks`, `bun run check:radius`, `bun run build` (which builds the
-registry first). `NOTES-FOR-REVIEW.md` records the design decisions.
+- Checks: `bun run check` (types), `bun run lint`, `bun run check:components`,
+  `bun run check:blocks`, `bun run check:radius`, `bun run build` (which builds the
+  registry first).
+- `NOTES-FOR-REVIEW.md` records the design decisions.
 
 ## Credits
 
