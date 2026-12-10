@@ -1,0 +1,64 @@
+# Every check AGENTS.md asks for before a commit, on each push to main and each pull
+# request, and one more: that public/r and public/llms.txt are what the code builds.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request replaces the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # The version the repository is developed with: `bun check` is its type checker.
+          bun-version: 1.4.5
+
+      - run: bun install --frozen-lockfile
+
+      - name: Types
+        run: bun run check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Components, blocks and radii are listed
+        run: |
+          bun run check:components
+          bun run check:blocks
+          bun run check:radius
+
+      # Builds the registry first, then the site.
+      - name: Build
+        run: bun run build
+
+      # `shadcn add` reads public/r from GitHub, so it is committed with every change to a
+      # component. A difference here means `bun run registry` was not run before the commit.
+      - name: The committed registry is what the code builds
+        run: |
+          if [ -n "$(git status --porcelain -- public/r public/llms.txt)" ]; then
+            echo "::error::public/r or public/llms.txt is out of date: run 'bun run registry' and commit the result"
+            git status --short -- public/r public/llms.txt
+            git diff --stat -- public/r public/llms.txt
+            exit 1
+          fi
+
+      - name: The registry was not built for a local server
+        run: |
+          if grep -rl localhost public/r; then
+            echo "::error::public/r was built with VITE_REGISTRY_URL set"
+            exit 1
+          fi

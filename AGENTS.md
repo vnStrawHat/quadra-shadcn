@@ -25,6 +25,8 @@ bun run build              # registry, then the site
 ```
 
 - Run all of them before a commit.
+- CI (`.github/workflows/ci.yml`) runs them on each push to `main` and each pull
+  request, and fails when `public/r` or `public/llms.txt` is not what the code builds.
 - `public/r` and `public/llms.txt` are committed, as `shadcn add` reads them from
   GitHub: after any change to a component, run `bun run registry` and commit the
   result.
