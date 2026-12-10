@@ -6,7 +6,8 @@ import { toast } from "sonner"
 import type { KNode } from "@/examples/k8s/data"
 import { eventsFor, formatAge, nodeTone, nodes, podTone, pods, sonnerId, toYaml } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
-import { Fields, PageTitle, ResourceSheet, ResourceTable, SortHeader, StatusBadge, UsageBar, validateOpen } from "@/examples/k8s/ui"
+import { Cell, Cells, Facts, Fill, PageTitle, Panel, ResourceSheet, ResourceTable, Sole, StatusBadge, UsageBar, figure, rowLink, textLink, validateOpen } from "@/examples/k8s/ui"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -21,22 +22,22 @@ const podsOn = (node: string) => pods.filter((p) => p.node === node)
 const columns: Array<ColumnDef<KNode>> = [
   {
     accessorKey: "name",
-    header: ({ column }) => <SortHeader column={column}>Name</SortHeader>,
+    header: "Name",
     cell: ({ getValue }) => <span className="font-mono text-xs font-medium whitespace-nowrap">{getValue<string>()}</span>,
   },
   {
     accessorKey: "instance",
-    header: ({ column }) => <SortHeader column={column}>Instance</SortHeader>,
+    header: "Instance",
     cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   {
     accessorKey: "zone",
-    header: ({ column }) => <SortHeader column={column}>Zone</SortHeader>,
+    header: "Zone",
     cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   {
     accessorKey: "status",
-    header: ({ column }) => <SortHeader column={column}>Status</SortHeader>,
+    header: "Status",
     cell: ({ row }) => <StatusBadge tone={nodeTone[row.original.status]}>{row.original.status}</StatusBadge>,
   },
   {
@@ -44,12 +45,12 @@ const columns: Array<ColumnDef<KNode>> = [
     header: "Role",
     cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
-  { accessorKey: "cpu", header: ({ column }) => <SortHeader column={column}>CPU</SortHeader>, cell: ({ getValue }) => <UsageBar value={getValue<number>()} /> },
-  { accessorKey: "memory", header: ({ column }) => <SortHeader column={column}>Memory</SortHeader>, cell: ({ getValue }) => <UsageBar value={getValue<number>()} /> },
+  { accessorKey: "cpu", header: "CPU", cell: ({ getValue }) => <UsageBar value={getValue<number>()} /> },
+  { accessorKey: "memory", header: "Memory", cell: ({ getValue }) => <UsageBar value={getValue<number>()} /> },
   {
     id: "pods",
     accessorFn: (n) => podsOn(n.name).length,
-    header: ({ column }) => <SortHeader column={column}>Pods</SortHeader>,
+    header: "Pods",
     cell: ({ row, getValue }) => (
       <span className="font-mono text-xs tabular-nums">
         {getValue<number>()}
@@ -57,10 +58,10 @@ const columns: Array<ColumnDef<KNode>> = [
       </span>
     ),
   },
-  { accessorKey: "version", header: "Kubelet", cell: ({ getValue }) => <span className="font-mono text-xs">{getValue<string>()}</span> },
+  { accessorKey: "version", header: "Kubelet", cell: ({ getValue }) => <span className={figure}>{getValue<string>()}</span> },
   {
     accessorKey: "age",
-    header: ({ column }) => <SortHeader column={column}>Age</SortHeader>,
+    header: "Age",
     cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
   },
 ]
@@ -73,9 +74,10 @@ function NodesPage() {
   const ready = nodes.filter((n) => n.status === "Ready").length
 
   return (
-    <>
+    <Fill>
       <PageTitle title="Nodes" description={`${ready} of ${nodes.length} ready · CPU and memory as a share of each node's allocatable`} />
       <ResourceTable
+        fill
         data={nodes}
         columns={columns}
         rowId={(n) => n.name}
@@ -85,7 +87,7 @@ function NodesPage() {
         onOpen={(n) => setOpen(n.name)}
       />
       {node && <NodeSheet node={node} onClose={() => setOpen(undefined)} />}
-    </>
+    </Fill>
   )
 }
 
@@ -111,8 +113,7 @@ function NodeSheet({ node: n, onClose }: { node: KNode; onClose: () => void }) {
 
   return (
     <ResourceSheet
-      open
-      onOpenChange={(o) => !o && onClose()}
+      onClose={onClose}
       kind="Node"
       name={n.name}
       status={<StatusBadge tone={nodeTone[n.status]}>{n.status}</StatusBadge>}
@@ -139,59 +140,67 @@ function NodeSheet({ node: n, onClose }: { node: KNode; onClose: () => void }) {
         {
           value: "overview",
           label: "Overview",
+          note: "What the node is, what it uses and what it reports",
           content: (
-            <div className="flex flex-col gap-5">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-lg border p-3">
-                  <div className="mb-2 text-xs text-muted-foreground">CPU · {n.cpuCores} cores</div>
+            <Panel>
+              <Cells cols={2}>
+                <Cell title="CPU" note={`${n.cpuCores} cores`}>
                   <UsageBar value={n.cpu} />
-                </div>
-                <div className="rounded-lg border p-3">
-                  <div className="mb-2 text-xs text-muted-foreground">Memory · {n.memoryGi} GiB</div>
+                </Cell>
+                <Cell title="Memory" note={`${n.memoryGi} GiB`}>
                   <UsageBar value={n.memory} />
-                </div>
-              </div>
-              <Fields
-                items={[
-                  ["Role", n.role],
-                  ["Instance type", n.instance],
-                  ["Zone", n.zone],
-                  ["Internal IP", <span className="font-mono">{n.internalIp}</span>],
-                  ["Kubelet", n.version],
-                  ["Runtime", n.runtime],
-                  ["Kernel", n.kernel],
-                  ["Age", formatAge(n.age)],
-                ]}
-              />
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Condition</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Message</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {conditions.map(([type, status, message]) => {
-                    const bad = type === "Ready" ? status === "False" : status === "True"
-                    return (
-                      <TableRow key={type}>
-                        <TableCell className="font-medium">{type}</TableCell>
-                        <TableCell>
-                          <StatusBadge tone={bad ? "bad" : "ok"}>{status}</StatusBadge>
-                        </TableCell>
-                        <TableCell className="text-xs whitespace-normal text-muted-foreground">{message}</TableCell>
+                </Cell>
+              </Cells>
+              <Cells>
+                <Cell title="Details" flush>
+                  <Facts
+                    rows={[
+                      ["Role", n.role],
+                      ["Instance type", <span className={figure}>{n.instance}</span>],
+                      ["Zone", <span className={figure}>{n.zone}</span>],
+                      ["Internal IP", <span className={figure}>{n.internalIp}</span>],
+                      ["Kubelet", <span className={figure}>{n.version}</span>],
+                      ["Runtime", <span className={figure}>{n.runtime}</span>],
+                      ["Kernel", <span className={figure}>{n.kernel}</span>],
+                      ["Age", <span className={figure}>{formatAge(n.age)}</span>],
+                    ]}
+                  />
+                </Cell>
+              </Cells>
+              <Cells grow>
+                <Cell title="Conditions" flush>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Condition</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Message</TableHead>
                       </TableRow>
-                    )
-                  })}
-                </TableBody>
-              </Table>
-            </div>
+                    </TableHeader>
+                    <TableBody>
+                      {conditions.map(([type, status, message]) => {
+                        const bad = type === "Ready" ? status === "False" : status === "True"
+                        return (
+                          <TableRow key={type}>
+                            <TableCell className="font-medium">{type}</TableCell>
+                            <TableCell>
+                              <StatusBadge tone={bad ? "bad" : "ok"}>{status}</StatusBadge>
+                            </TableCell>
+                            <TableCell className="text-xs whitespace-normal text-muted-foreground">{message}</TableCell>
+                          </TableRow>
+                        )
+                      })}
+                    </TableBody>
+                  </Table>
+                </Cell>
+              </Cells>
+            </Panel>
           ),
         },
         {
           value: "pods",
           label: `Pods (${own.length})`,
+          note: "The pods scheduled on this node",
           content: (
             <Table>
               <TableHeader>
@@ -206,7 +215,7 @@ function NodeSheet({ node: n, onClose }: { node: KNode; onClose: () => void }) {
                 {own.map((p) => (
                   <TableRow key={p.name}>
                     <TableCell>
-                      <Link to="/examples/k8s/pods" search={{ open: p.name }} className="font-mono text-xs underline-offset-4 hover:underline">
+                      <Link to="/examples/k8s/pods" search={{ open: p.name }} className={cn(figure, rowLink)}>
                         {p.name}
                       </Link>
                     </TableCell>
@@ -221,8 +230,26 @@ function NodeSheet({ node: n, onClose }: { node: KNode; onClose: () => void }) {
             </Table>
           ),
         },
-        { value: "events", label: "Events", content: <EventList events={eventsFor("Node", n.name)} /> },
-        { value: "yaml", label: "YAML", content: <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${n.name}.yaml`} /> },
+        {
+          value: "events",
+          label: "Events",
+          note: "What the cluster reported about this node in the last hour",
+          content: (
+            <Sole>
+              <EventList events={eventsFor("Node", n.name)} />
+            </Sole>
+          ),
+        },
+        {
+          value: "yaml",
+          label: "YAML",
+          note: "The manifest as the API server holds it",
+          content: (
+            <Sole>
+              <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${n.name}.yaml`} />
+            </Sole>
+          ),
+        },
       ]}
     />
   )

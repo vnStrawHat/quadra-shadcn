@@ -360,7 +360,7 @@ function ServicesPage() {
       {/* Edge to edge: ruled above and below only */}
       <TableFrame className="rounded-none border-x-0">
         {/* 40px bars above and below 32px rows, every control in them 28px (sm) */}
-        <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-2 py-1">
+        <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-4 py-1">
           {selectedIds.length > 0 && (
             <Button variant="outline" size="sm" onClick={() => restart(selectedIds)}>
               <RotateCw data-icon="inline-start" />
@@ -494,8 +494,8 @@ function ServicesPage() {
           </Table>
         </DndContext>
 
-        <div className="flex h-10 items-center gap-2 border-t bg-muted/30 px-2 text-sm text-muted-foreground">
-          <span className="mr-auto pl-1">
+        <div className="flex h-10 items-center gap-2 border-t bg-muted/30 px-4 text-sm text-muted-foreground">
+          <span className="mr-auto">
             {selectedIds.length} of {table.getFilteredRowModel().rows.length} selected
           </span>
           <span>

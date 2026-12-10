@@ -245,7 +245,7 @@ function K8sLayout() {
         {/* Set off from the page by its border; collapses to a rail of icons */}
         <Sidebar collapsible="icon">
           {/* 48px open or on the rail, so its separator meets the page header's line */}
-          <SidebarHeader className={cn(rail.pad, "group-data-[collapsible=icon]:py-2")}>
+          <SidebarHeader className={cn(rail.pad, "h-[47px] justify-center py-0 group-data-[collapsible=icon]:py-0")}>
             <SidebarMenu>
               <SidebarMenuItem>
                 <ClusterSwitcher cluster={cluster} onChange={setCluster} />
@@ -339,7 +339,7 @@ function K8sLayout() {
 
           {/* The toggle under the user, ruled off and to the right (centred on the rail) */}
           <SidebarSeparator className="mx-0" />
-          <SidebarFooter className={cn("items-end", rail.pad)}>
+          <SidebarFooter className={cn("items-end", rail.pad, "h-10 justify-center py-0 group-data-[collapsible=icon]:py-0")}>
             <Tooltip>
               <TooltipTrigger render={<SidebarTrigger className="text-muted-foreground" />} />
               <TooltipContent side="right">

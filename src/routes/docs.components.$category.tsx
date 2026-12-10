@@ -44,6 +44,13 @@ function CategoryPage() {
           {category.headingTitle}
         </h1>
         <p className="mt-2 text-base text-muted-foreground">{category.description}</p>
+        {"points" in category && category.points && (
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-base text-muted-foreground">
+            {category.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
       </div>
       <div
         className={cn(

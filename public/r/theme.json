@@ -2,7 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
   "title": "Theme",
-  "description": "The colours and radius ladder of the components as shown on this site, light and dark.",
+  "description": "The colours, radius ladder, motion curve and icon stroke of the components as shown on this site, light and dark.",
+  "dependencies": [
+    "@fontsource-variable/inter",
+    "@fontsource-variable/jetbrains-mono"
+  ],
   "files": [],
   "cssVars": {
     "theme": {
@@ -12,10 +16,16 @@
       "radius-xl": "10px",
       "radius-2xl": "12px",
       "radius-3xl": "14px",
-      "radius-4xl": "16px"
+      "radius-4xl": "16px",
+      "ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "default-transition-timing-function": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "default-transition-duration": "150ms",
+      "font-sans": "\"Inter Variable\", system-ui, sans-serif",
+      "font-mono": "\"JetBrains Mono Variable\", ui-monospace, monospace"
     },
     "light": {
       "radius": "4px",
+      "table-head": "color-mix(in oklab, var(--muted) 50%, var(--background))",
       "background": "oklch(1 0 0)",
       "foreground": "oklch(0.1296 0.0274 261.69)",
       "card": "oklch(1 0 0)",
@@ -84,6 +94,16 @@
       "sidebar-accent-foreground": "#dce0e5",
       "sidebar-border": "#31363f",
       "sidebar-ring": "#74ade8"
+    }
+  },
+  "css": {
+    "@layer base": {
+      "html": {
+        "font-variant-ligatures": "none"
+      },
+      "svg.lucide": {
+        "stroke-width": "1.5"
+      }
     }
   },
   "type": "registry:theme"

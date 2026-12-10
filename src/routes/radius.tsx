@@ -496,7 +496,7 @@ function Specimen() {
       </Sample>
       <Sample parts={["table"]} wide>
         <TableFrame className="w-full">
-          <div className="flex items-center gap-2 border-b bg-muted/30 p-2">
+          <div className="flex items-center gap-2 border-b bg-muted/30 px-4 py-2">
             <Input className="h-7 max-w-40" placeholder="Filter" aria-label="Filter" />
             <Button size="sm" variant="outline" className="ml-auto">Columns</Button>
           </div>

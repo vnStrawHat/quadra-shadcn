@@ -103,7 +103,7 @@ function OnCallPage() {
             </p>
           </CardContent>
           {/* A 32px header; the day buttons keep their height. Outer columns at the cell's padding */}
-          <Table className="[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4">
+          <Table>
             <TableHeader>
               <TableRow>
                 {week.map((d) => (

@@ -9,7 +9,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 export function EventList({ events, showObject = false }: { events: Array<KEvent>; showObject?: boolean }) {
   if (!events.length)
     return (
-      <Empty className="border py-8">
+      <Empty className="py-8">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <CircleCheck />

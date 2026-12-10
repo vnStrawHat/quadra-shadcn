@@ -212,7 +212,6 @@ const frame = cn(joined, "@container py-0")
 // A group whose content is a table: the table runs to the card's edges, and its first and
 // last columns keep the head's 16px, so a row starts and ends where the group's name does.
 const flush = cn(cell, "gap-0 pb-0")
-const inset = "[&_:is(th,td):first-child]:pl-4 [&_:is(th,td):last-child]:pr-4"
 // The settings of a group: one to a line, 12px apart.
 const rows = "flex flex-col gap-3"
 // A setting: what it is at the left, its control in a 288px column at the right; in a card
@@ -422,7 +421,7 @@ const Settings = ({ layout = "tabs" }: { layout?: "tabs" | "sidebar" }) => {
           <Card className={frame}>
             <div className={flush}>
               <Head title="People" note={`${activeMembers} active · ${members.length - activeMembers} invited`} />
-              <Table className={inset}>
+              <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Name</TableHead>
@@ -485,7 +484,7 @@ const Settings = ({ layout = "tabs" }: { layout?: "tabs" | "sidebar" }) => {
                   </EmptyContent>
                 </Empty>
               ) : (
-                <Table className={inset}>
+                <Table>
                   <TableHeader>
                     <TableRow>
                       <TableHead>Name</TableHead>

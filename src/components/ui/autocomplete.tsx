@@ -459,8 +459,8 @@ const AutocompleteContent = ({
           <div
             data-slot='autocomplete-popup'
             className={cn(
-              'text-popover-foreground ring-foreground/10 bg-background flex max-h-96 w-full flex-col overflow-hidden rounded-(--menu-radius,var(--radius-sm)) py-0.5 shadow-md ring-1',
-              'animate-in fade-in-0 zoom-in-95 slide-in-from-top-2 duration-300 ease-out',
+              'text-popover-foreground ring-foreground/10 bg-background flex max-h-96 w-full flex-col overflow-hidden rounded-(--menu-radius,var(--radius-lg)) py-0.5 shadow-md ring-1',
+              'animate-in fade-in-0 slide-in-from-top-1 duration-300 ease-out',
               className
             )}
             {...props}
@@ -566,7 +566,7 @@ const AutocompleteItem = ({
         if (!disabled) selectItem(value, label)
       }}
       className={cn(
-        "text-foreground data-highlighted:text-foreground data-highlighted:before:bg-accent relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius,var(--radius-md)) px-1.5 py-1 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:relative data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-0 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+        "text-foreground data-highlighted:text-foreground data-highlighted:before:bg-accent relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius,var(--radius-sm)) px-1.5 py-1 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:relative data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-0 data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
         className
       )}
       {...props}

@@ -1,24 +1,17 @@
 import { useMemo, useState } from "react"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import type { ColumnDef } from "@tanstack/react-table"
-import { Ellipsis, FileText, RotateCw, Terminal, Trash2 } from "lucide-react"
+import { FileText, RotateCw, Terminal, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
 import type { Pod, PodStatus } from "@/examples/k8s/data"
 import { eventsFor, formatAge, logsFor, pods, podTone, replicaSetOf, sonnerId, toYaml } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
-import { Fields, PageTitle, Ratio, ResourceSheet, ResourceTable, SortHeader, StatusBadge, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { Cell, Cells, Facts, Fill, PageTitle, Panel, Ratio, ResourceSheet, ResourceTable, RowAction, Sole, StatusBadge, figure, inNamespace, rowLink, snippet, textLink, useNamespace, validateOpen } from "@/examples/k8s/ui"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
@@ -34,31 +27,6 @@ const phaseOf = (s: PodStatus): Phase =>
 
 const restart = (pod: Pod) =>
   toast.success(`Deleted ${pod.name}`, { toasterId: sonnerId, description: `${pod.owner} will schedule a replacement.` })
-
-function PodActions({ pod, onOpen }: { pod: Pod; onOpen: () => void }) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-xs" aria-label={`Actions for ${pod.name}`} />}>
-        <Ellipsis />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuItem onClick={onOpen}>
-          <FileText />
-          Describe
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => toast(`kubectl exec -it ${pod.name} -- sh`, { toasterId: sonnerId, description: "Copied to the clipboard (demo)." })}>
-          <Terminal />
-          Exec shell
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive" onClick={() => restart(pod)}>
-          <Trash2 />
-          Delete pod
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
 
 function PodsPage() {
   const { namespace } = useNamespace()
@@ -79,17 +47,17 @@ function PodsPage() {
   const columns: Array<ColumnDef<Pod>> = [
     {
       accessorKey: "name",
-      header: ({ column }) => <SortHeader column={column}>Name</SortHeader>,
+      header: "Name",
       cell: ({ getValue }) => <span className="block max-w-80 truncate font-mono text-xs font-medium">{getValue<string>()}</span>,
     },
     {
       accessorKey: "namespace",
-      header: ({ column }) => <SortHeader column={column}>Namespace</SortHeader>,
+      header: "Namespace",
       cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
     },
     {
       accessorKey: "status",
-      header: ({ column }) => <SortHeader column={column}>Status</SortHeader>,
+      header: "Status",
       cell: ({ row }) => <StatusBadge tone={podTone[row.original.status]}>{row.original.status}</StatusBadge>,
     },
     {
@@ -103,7 +71,7 @@ function PodsPage() {
     },
     {
       accessorKey: "restarts",
-      header: ({ column }) => <SortHeader column={column}>Restarts</SortHeader>,
+      header: "Restarts",
       cell: ({ getValue }) => {
         const v = getValue<number>()
         return <span className={cn("font-mono text-xs tabular-nums", v >= 5 && "text-destructive")}>{v}</span>
@@ -111,29 +79,29 @@ function PodsPage() {
     },
     {
       accessorKey: "cpu",
-      header: ({ column }) => <SortHeader column={column}>CPU</SortHeader>,
+      header: "CPU",
       cell: ({ getValue }) => <span className="font-mono text-xs tabular-nums text-muted-foreground">{getValue<number>() ? `${getValue<number>()}m` : "—"}</span>,
     },
     {
       accessorKey: "memory",
-      header: ({ column }) => <SortHeader column={column}>Memory</SortHeader>,
+      header: "Memory",
       cell: ({ getValue }) => <span className="font-mono text-xs tabular-nums text-muted-foreground">{getValue<number>() ? `${getValue<number>()}Mi` : "—"}</span>,
     },
-    { accessorKey: "node", header: "Node", cell: ({ getValue }) => <span className="font-mono text-xs">{getValue<string>()}</span> },
+    { accessorKey: "node", header: "Node", cell: ({ getValue }) => <span className={figure}>{getValue<string>()}</span> },
     {
       accessorKey: "age",
-      header: ({ column }) => <SortHeader column={column}>Age</SortHeader>,
+      header: "Age",
       cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
     },
-    { id: "actions", enableSorting: false, cell: ({ row }) => <PodActions pod={row.original} onOpen={() => setOpen(row.original.name)} /> },
   ]
 
   const pod = open ? pods.find((p) => p.name === open) : undefined
 
   return (
-    <>
+    <Fill>
       <PageTitle title="Pods" description={`${counts.all} in view · ${counts.problem} failing or pending · most restarts first`} />
       <ResourceTable
+        fill
         data={data}
         columns={columns}
         rowId={(p) => p.name}
@@ -142,6 +110,23 @@ function PodsPage() {
         noun="pod"
         initialSort={[{ id: "restarts", desc: true }]}
         onOpen={(p) => setOpen(p.name)}
+        actions={(p) => (
+          <>
+            <RowAction label="Describe" onClick={() => setOpen(p.name)}>
+              <FileText aria-hidden="true" />
+            </RowAction>
+            <RowAction
+              label="Exec shell"
+              tone="run"
+              onClick={() => toast(`kubectl exec -it ${p.name} -- sh`, { toasterId: sonnerId, description: "Copied to the clipboard (demo)." })}
+            >
+              <Terminal aria-hidden="true" />
+            </RowAction>
+            <RowAction label="Delete pod" tone="danger" onClick={() => restart(p)}>
+              <Trash2 aria-hidden="true" />
+            </RowAction>
+          </>
+        )}
         filters={
           <ToggleGroup variant="outline" size="sm" spacing={0} value={[phase]} onValueChange={(v) => v.length && setPhase(v[v.length - 1] as Phase)}>
             <ToggleGroupItem value="all">All {counts.all}</ToggleGroupItem>
@@ -152,7 +137,7 @@ function PodsPage() {
         }
       />
       {pod && <PodSheet pod={pod} onClose={() => setOpen(undefined)} />}
-    </>
+    </Fill>
   )
 }
 
@@ -169,8 +154,7 @@ function PodSheet({ pod, onClose }: { pod: Pod; onClose: () => void }) {
   }
   return (
     <ResourceSheet
-      open
-      onOpenChange={(o) => !o && onClose()}
+      onClose={onClose}
       kind="Pod"
       name={pod.name}
       namespace={pod.namespace}
@@ -185,31 +169,40 @@ function PodSheet({ pod, onClose }: { pod: Pod; onClose: () => void }) {
         {
           value: "overview",
           label: "Overview",
+          note: "Where the pod runs and what it uses",
           content: (
-            <Fields
-              items={[
-                ["Owner", pod.ownerKind === "Deployment" ? <Link to="/examples/k8s/deployments" search={{ open: pod.owner }} className="font-mono underline-offset-4 hover:underline">{pod.owner}</Link> : <span className="font-mono">{pod.owner}</span>],
+            <Panel>
+              <Cells grow>
+                <Cell title="Details" flush>
+                  <Facts
+                    rows={[
+                ["Owner", pod.ownerKind === "Deployment" ? <Link to="/examples/k8s/deployments" search={{ open: pod.owner }} className={cn(figure, textLink)}>{pod.owner}</Link> : <span className={figure}>{pod.owner}</span>],
                 ["Kind", pod.ownerKind],
-                ["Node", pod.node === "—" ? "Not scheduled" : <Link to="/examples/k8s/nodes" search={{ open: pod.node }} className="font-mono underline-offset-4 hover:underline">{pod.node}</Link>],
-                ["Pod IP", <span className="font-mono">{pod.ip}</span>],
-                ["Ready", pod.ready],
-                ["Restarts", pod.restarts],
-                ["CPU", pod.cpu ? `${pod.cpu}m` : "—"],
-                ["Memory", pod.memory ? `${pod.memory}Mi` : "—"],
-                ["Age", formatAge(pod.age)],
+                ["Node", pod.node === "—" ? "Not scheduled" : <Link to="/examples/k8s/nodes" search={{ open: pod.node }} className={cn(figure, textLink)}>{pod.node}</Link>],
+                ["Pod IP", <span className={figure}>{pod.ip}</span>],
+                ["Ready", <span className={figure}>{pod.ready}</span>],
+                ["Restarts", <span className={figure}>{pod.restarts}</span>],
+                ["CPU", <span className={figure}>{pod.cpu ? `${pod.cpu}m` : "—"}</span>],
+                ["Memory", <span className={figure}>{pod.memory ? `${pod.memory}Mi` : "—"}</span>],
+                ["Age", <span className={figure}>{formatAge(pod.age)}</span>],
                 ["QoS class", "Burstable"],
-              ]}
-            />
+                    ]}
+                  />
+                </Cell>
+              </Cells>
+            </Panel>
           ),
         },
         {
           value: "containers",
           label: `Containers (${pod.containers.length})`,
+          note: "The containers of this pod, each with its image and state",
           content: (
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Name</TableHead>
+                  <TableHead>Image</TableHead>
                   <TableHead>State</TableHead>
                   <TableHead>Restarts</TableHead>
                 </TableRow>
@@ -217,10 +210,8 @@ function PodSheet({ pod, onClose }: { pod: Pod; onClose: () => void }) {
               <TableBody>
                 {pod.containers.map((c) => (
                   <TableRow key={c.name}>
-                    <TableCell>
-                      <div className="font-mono text-xs font-medium">{c.name}</div>
-                      <div className="max-w-72 truncate font-mono text-xs text-muted-foreground">{c.image}</div>
-                    </TableCell>
+                    <TableCell className={cn(figure, "font-medium")}>{c.name}</TableCell>
+                    <TableCell className={cn(figure, "text-muted-foreground")}>{c.image}</TableCell>
                     <TableCell>
                       <Badge variant={c.state.startsWith("Running") ? "secondary" : c.state.includes("Completed") ? "outline" : "destructive"}>{c.state}</Badge>
                     </TableCell>
@@ -234,18 +225,39 @@ function PodSheet({ pod, onClose }: { pod: Pod; onClose: () => void }) {
         {
           value: "logs",
           label: "Logs",
+          note: "The last lines the pod wrote, newest last",
           content: (
-            <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-3 font-mono text-xs leading-5">
+            <Sole>
+              <pre className={snippet}>
               {logsFor(pod).map((line) => (
                 <div key={line} className={cn(/ERROR|FATAL/.test(line) && "text-destructive")}>
                   {line}
                 </div>
               ))}
-            </pre>
+              </pre>
+            </Sole>
           ),
         },
-        { value: "events", label: "Events", content: <EventList events={eventsFor("Pod", pod.name)} /> },
-        { value: "yaml", label: "YAML", content: <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${pod.name}.yaml`} /> },
+        {
+          value: "events",
+          label: "Events",
+          note: "What the cluster reported about this pod in the last hour",
+          content: (
+            <Sole>
+              <EventList events={eventsFor("Pod", pod.name)} />
+            </Sole>
+          ),
+        },
+        {
+          value: "yaml",
+          label: "YAML",
+          note: "The manifest as the API server holds it",
+          content: (
+            <Sole>
+              <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${pod.name}.yaml`} />
+            </Sole>
+          ),
+        },
       ]}
     />
   )

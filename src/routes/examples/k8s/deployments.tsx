@@ -7,7 +7,8 @@ import { toast } from "sonner"
 import type { Deployment } from "@/examples/k8s/data"
 import { deploymentTone, deployments, eventsFor, formatAge, podTone, pods, sonnerId, toYaml } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
-import { Fields, PageTitle, Ratio, ResourceSheet, ResourceTable, SortHeader, StatusBadge, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { Cell, Cells, Facts, Fill, PageTitle, Panel, Ratio, ResourceSheet, ResourceTable, Sole, StatusBadge, figure, inNamespace, rowLink, textLink, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
@@ -42,23 +43,23 @@ function DeploymentsPage() {
   const columns: Array<ColumnDef<Deployment>> = [
     {
       accessorKey: "name",
-      header: ({ column }) => <SortHeader column={column}>Name</SortHeader>,
+      header: "Name",
       cell: ({ getValue }) => <span className="font-mono text-xs font-medium whitespace-nowrap">{getValue<string>()}</span>,
     },
     {
       accessorKey: "namespace",
-      header: ({ column }) => <SortHeader column={column}>Namespace</SortHeader>,
+      header: "Namespace",
       cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
     },
     {
       accessorKey: "status",
-      header: ({ column }) => <SortHeader column={column}>Status</SortHeader>,
+      header: "Status",
       cell: ({ row }) => <StatusBadge tone={deploymentTone[row.original.status]}>{row.original.status}</StatusBadge>,
     },
     {
       id: "ready",
       accessorFn: (d) => d.ready / d.replicas,
-      header: ({ column }) => <SortHeader column={column}>Ready</SortHeader>,
+      header: "Ready",
       cell: ({ row }) => <Ratio ready={row.original.ready} of={row.original.replicas} className="text-xs" />,
     },
     { accessorKey: "upToDate", header: "Up to date", cell: ({ getValue }) => <span className="font-mono text-xs tabular-nums">{getValue<number>()}</span> },
@@ -69,7 +70,7 @@ function DeploymentsPage() {
     },
     {
       accessorKey: "age",
-      header: ({ column }) => <SortHeader column={column}>Age</SortHeader>,
+      header: "Age",
       cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
     },
   ]
@@ -77,9 +78,10 @@ function DeploymentsPage() {
   const deployment = open ? deployments.find((d) => d.name === open) : undefined
 
   return (
-    <>
+    <Fill>
       <PageTitle title="Deployments" description={`${data.length} in view · ${data.filter((d) => d.ready < d.replicas).length} short of their desired replicas`} />
       <ResourceTable
+        fill
         data={data}
         columns={columns}
         rowId={(d) => `${d.namespace}/${d.name}`}
@@ -106,7 +108,7 @@ function DeploymentsPage() {
         }
       />
       {deployment && <DeploymentSheet key={deployment.name} deployment={deployment} onClose={() => setOpen(undefined)} />}
-    </>
+    </Fill>
   )
 }
 
@@ -133,8 +135,7 @@ function DeploymentSheet({ deployment: d, onClose }: { deployment: Deployment; o
 
   return (
     <ResourceSheet
-      open
-      onOpenChange={(o) => !o && onClose()}
+      onClose={onClose}
       kind="Deployment"
       name={d.name}
       namespace={d.namespace}
@@ -167,31 +168,41 @@ function DeploymentSheet({ deployment: d, onClose }: { deployment: Deployment; o
         {
           value: "overview",
           label: "Overview",
+          note: "What the deployment runs and how it rolls out",
           content: (
-            <div className="flex flex-col gap-5">
-              <Fields
-                items={[
-                  ["Replicas", `${d.ready} ready of ${d.replicas}, ${d.upToDate} up to date`],
-                  ["Strategy", d.strategy],
-                  ["Image", <span className="font-mono text-xs">{d.image}</span>],
-                  ["Requests", `${d.cpuRequest}m CPU · ${d.memoryRequest}Mi memory`],
-                  ["Selector", <span className="font-mono">app={d.name}</span>],
-                  ["Age", formatAge(d.age)],
-                ]}
-              />
-              <div className="flex flex-wrap gap-1.5">
-                {Object.entries(d.labels).map(([k, v]) => (
-                  <Badge key={k} variant="secondary" className="font-mono">
-                    {k}={v}
-                  </Badge>
-                ))}
-              </div>
-            </div>
+            <Panel>
+              <Cells>
+                <Cell title="Details" flush>
+                  <Facts
+                    rows={[
+                      ["Replicas", <span className={figure}>{`${d.ready} ready of ${d.replicas}, ${d.upToDate} up to date`}</span>],
+                      ["Strategy", d.strategy],
+                      ["Image", <span className="font-mono text-xs break-all">{d.image}</span>],
+                      ["Requests", <span className={figure}>{`${d.cpuRequest}m CPU · ${d.memoryRequest}Mi memory`}</span>],
+                      ["Selector", <span className={figure}>app={d.name}</span>],
+                      ["Age", <span className={figure}>{formatAge(d.age)}</span>],
+                    ]}
+                  />
+                </Cell>
+              </Cells>
+              <Cells grow>
+                <Cell title="Labels">
+                  <div className="flex flex-wrap gap-1.5">
+                    {Object.entries(d.labels).map(([k, v]) => (
+                      <Badge key={k} variant="secondary" className="font-mono">
+                        {k}={v}
+                      </Badge>
+                    ))}
+                  </div>
+                </Cell>
+              </Cells>
+            </Panel>
           ),
         },
         {
           value: "pods",
           label: `Pods (${own.length})`,
+          note: "The pods this deployment owns",
           content: (
             <Table>
               <TableHeader>
@@ -206,7 +217,7 @@ function DeploymentSheet({ deployment: d, onClose }: { deployment: Deployment; o
                 {own.map((p) => (
                   <TableRow key={p.name}>
                     <TableCell>
-                      <Link to="/examples/k8s/pods" search={{ open: p.name }} className="font-mono text-xs underline-offset-4 hover:underline">
+                      <Link to="/examples/k8s/pods" search={{ open: p.name }} className={cn(figure, rowLink)}>
                         {p.name}
                       </Link>
                     </TableCell>
@@ -221,8 +232,26 @@ function DeploymentSheet({ deployment: d, onClose }: { deployment: Deployment; o
             </Table>
           ),
         },
-        { value: "events", label: "Events", content: <EventList events={eventsFor("Deployment", d.name)} /> },
-        { value: "yaml", label: "YAML", content: <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${d.name}.yaml`} /> },
+        {
+          value: "events",
+          label: "Events",
+          note: "What the cluster reported about this deployment in the last hour",
+          content: (
+            <Sole>
+              <EventList events={eventsFor("Deployment", d.name)} />
+            </Sole>
+          ),
+        },
+        {
+          value: "yaml",
+          label: "YAML",
+          note: "The manifest as the API server holds it",
+          content: (
+            <Sole>
+              <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${d.name}.yaml`} />
+            </Sole>
+          ),
+        },
       ]}
     />
   )

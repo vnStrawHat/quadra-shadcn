@@ -20,6 +20,12 @@
   --radius-2xl: 12px;
   --radius-3xl: 14px;
   --radius-4xl: 16px;
+
+  /* Motion: one curve; 150ms for hover and toggles, 200ms where something enters
+     (set on the component). Only colour, opacity, shadow and position animate. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 150ms;
 }
 
 @theme inline {
@@ -97,7 +103,10 @@
    leading line) rather than filled under white text: in light the same blue, in dark a
    lighter one. Read it as (--primary-ink,var(--primary)), so an app without it draws. */
 :root {
+  color-scheme: light;
   --radius: 4px;
+  /* A table's head and a pinned cell under the pointer: the muted wash, opaque. */
+  --table-head: color-mix(in oklab, var(--muted) 50%, var(--background));
   --background: oklch(1 0 0);
   --foreground: oklch(0.1296 0.0274 261.69);
   --card: oklch(1 0 0);
@@ -141,6 +150,7 @@
    --primary-ink and the ring are the lighter #74ade8, which holds 6.4:1 as text on its
    own tint over the sidebar. Charts have their series palette. */
 .dark {
+  color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #dce0e5;
   --card: #15181b;
@@ -185,8 +195,16 @@ body {
     @apply border-border outline-ring/50;
   }
 
+  /* Versions, ranges and paths read as typed: no ">=" to "≥" ligatures. Shipped with
+     the theme item, like the icon rule below (scripts/build-registry.ts). */
   html {
     @apply scroll-smooth;
+    font-variant-ligatures: none;
+  }
+
+  /* Icons draw a 1px line at 16px; small buttons set stroke 2 for their 12px icons. */
+  svg.lucide {
+    stroke-width: 1.5;
   }
 
   body {

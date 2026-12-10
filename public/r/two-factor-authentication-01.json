@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "two-factor-authentication-01",
   "title": "Two Factor Authentication 01 - Two-Factor Authentication Page",
-  "description": "A secure two-factor authentication screen with one-time code inputs and resend option, adding an extra protection layer to your SaaS login and user accounts.",
+  "description": "A secure two-factor authentication screen. One-time code inputs and a resend option. An extra layer of protection for a SaaS login and its user accounts.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",

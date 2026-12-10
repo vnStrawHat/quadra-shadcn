@@ -136,13 +136,31 @@ items.push({
   name: "theme",
   type: "registry:theme",
   title: "Theme",
-  description: "The colours and radius ladder of the components as shown on this site, light and dark.",
+  description: "The colours, radius ladder, motion curve and icon stroke of the components as shown on this site, light and dark.",
   files: [],
-  // The radius ladder of @theme inline, which a stock shadcn theme derives from --radius instead.
+  // The radius ladder of @theme static, which a stock shadcn theme derives from --radius
+  // instead, and the motion curve beside it.
+  // The fonts of an app on the default layout, bundled so nothing loads from another
+  // origin. The app imports both packages once in its entry; without them the stacks
+  // fall back to the system's fonts. This site itself is set in Google Sans.
+  dependencies: ["@fontsource-variable/inter", "@fontsource-variable/jetbrains-mono"],
   cssVars: {
-    theme: Object.fromEntries([...css.matchAll(/^\s*--(radius-[\w]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2].trim()])),
+    theme: {
+      ...Object.fromEntries(
+        [...css.matchAll(/^\s*--(radius-[\w]+|ease-out|default-transition-[\w-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2].trim()])
+      ),
+      "font-sans": '"Inter Variable", system-ui, sans-serif',
+      "font-mono": '"JetBrains Mono Variable", ui-monospace, monospace',
+    },
     light: varsOf(":root"),
     dark: varsOf(".dark"),
+  },
+  // The two base rules of globals.css that are part of the look.
+  css: {
+    "@layer base": {
+      html: { "font-variant-ligatures": "none" },
+      "svg.lucide": { "stroke-width": "1.5" },
+    },
   },
 })
 
@@ -152,8 +170,15 @@ for (const path of scan("src/components/ui/*.tsx")) {
   if (!uiDescriptions[name]) problems.push(`ui/${name} has no line in scripts/ui-descriptions.ts`)
   items.push(await item({ name, type: "registry:ui", title: name, description: uiDescriptions[name], categories: ["ui"] }, [path]))
 }
-for (const path of scan("src/hooks/*.ts"))
-  items.push(await item({ name: nameOf(path), type: "registry:hook", description: "Whether the viewport is phone-sized.", categories: ["hooks"] }, [path]))
+const hookDescriptions: Record<string, string> = {
+  "use-mobile": "Whether the viewport is phone-sized.",
+  "use-fieldset-disabled": "Whether an element sits in a disabled <fieldset>; the switch, checkbox and radio follow one with it.",
+}
+for (const path of scan("src/hooks/*.ts")) {
+  const name = nameOf(path)
+  if (!hookDescriptions[name]) problems.push(`hooks/${name} has no line in hookDescriptions (scripts/build-registry.ts)`)
+  items.push(await item({ name, type: "registry:hook", description: hookDescriptions[name], categories: ["hooks"] }, [path]))
+}
 // An example's description: its category, what it shows, and the ui files it is built from.
 const categoryTitle = new Map(categories.map((c) => [c.name, c.title]))
 const usesOf = (i: Item) => (i.registryDependencies ?? []).map((u) => posix.basename(u, ".json")).join(", ")
@@ -166,7 +191,7 @@ for (const c of components) {
 for (const b of blocks)
   items.push(
     await item(
-      { name: b.name, type: "registry:block", title: b.title, description: b.description, categories: [b.category] },
+      { name: b.name, type: "registry:block", title: b.title, description: [b.description, ...(b.points ?? []).map((point) => `${point}.`)].join(" "), categories: [b.category] },
       [b.entry, ...b.files.map((f) => f.path)]
     )
   )

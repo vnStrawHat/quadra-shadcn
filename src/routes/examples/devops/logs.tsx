@@ -146,7 +146,7 @@ function LogsPage() {
 
       {/* One card: the 40px filter bar, then the viewer filling the rest of the page */}
       <Card className={panel}>
-        <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-2 py-1">
+        <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-4 py-1">
           <InputGroup className="h-7 w-full sm:w-72">
             <InputGroupAddon>
               <Search />

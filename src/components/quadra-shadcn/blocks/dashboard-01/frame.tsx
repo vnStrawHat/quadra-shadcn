@@ -138,12 +138,20 @@ function UserMenu() {
   )
 }
 
-function AppSidebar({ active, onSelect, badges = {} }: { active: string; onSelect: (title: string) => void; badges?: Record<string, number> }) {
+function AppSidebar({ active, onSelect: select, badges = {} }: { active: string; onSelect: (title: string) => void; badges?: Record<string, number> }) {
+  // On a phone the sidebar is a sheet over the page: picking a page closes it. With a
+  // router, close it when the path changes instead.
+  const { setOpenMobile } = useSidebar()
+  const onSelect = (title: string) => {
+    select(title)
+    setOpenMobile(false)
+  }
+
   return (
     // Set off from the page by its border; collapses to a rail of icons
     <Sidebar collapsible="icon">
-      {/* 48px open or on the rail, so its separator meets the page header's line */}
-      <SidebarHeader className={cn(rail.pad, "group-data-[collapsible=icon]:py-2")}>
+      {/* 47px and its separator, open or on the rail: the separator is the page header's 48th pixel */}
+      <SidebarHeader className={cn(rail.pad, "h-[47px] justify-center py-0 group-data-[collapsible=icon]:py-0")}>
         <a
           href="#"
           className="flex h-8 min-w-0 items-center gap-2 pl-1 group-data-[collapsible=icon]:pl-0"
@@ -162,7 +170,7 @@ function AppSidebar({ active, onSelect, badges = {} }: { active: string; onSelec
       <SidebarContent>
         {/* Open: sections that fold away, their pages on a line from the section icon */}
         <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-          <SidebarMenu className="gap-0.5">
+          <SidebarMenu className="gap-0.5" aria-label="Main">
             <SidebarMenuItem>
               <SidebarMenuButton
                 isActive={active === overview.title}
@@ -239,9 +247,10 @@ function AppSidebar({ active, onSelect, badges = {} }: { active: string; onSelec
         <UserMenu />
       </SidebarFooter>
 
-      {/* The toggle under the user, ruled off and to the right (centred on the rail) */}
+      {/* The toggle under the user, to the right (centred on the rail): 40px under its
+          separator, which meets the upper rule of a list's foot at the window's bottom */}
       <SidebarSeparator className="mx-0" />
-      <SidebarFooter className={cn("items-end", rail.pad)}>
+      <SidebarFooter className={cn("items-end", rail.pad, "h-10 justify-center py-0 group-data-[collapsible=icon]:py-0")}>
         <Tooltip>
           <TooltipTrigger render={<SidebarTrigger className="text-muted-foreground" />} />
           <TooltipContent side="right">

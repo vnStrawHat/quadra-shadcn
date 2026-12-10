@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "register-01",
   "title": "Register 01 - Simple & Secure Signup Page",
-  "description": "A streamlined signup page with Google and GitHub authentication, clean form fields, and conversion-focused layout, perfect for SaaS onboarding built with shadcn UI.",
+  "description": "A streamlined signup page for SaaS onboarding. Google and GitHub authentication. Clean form fields. A layout built for conversion.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",

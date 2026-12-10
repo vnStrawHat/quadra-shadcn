@@ -2,10 +2,13 @@
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 
+import { useFieldsetDisabled } from "@/hooks/use-fieldset-disabled"
 import { cn } from "@/lib/utils"
 import { CheckIcon, MinusIcon } from "lucide-react"
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
+  // Ours: follows a disabled <fieldset> around it, as a native control would.
+  const [ref, off] = useFieldsetDisabled<HTMLElement>()
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
@@ -14,6 +17,8 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
         className
       )}
       {...props}
+      ref={ref}
+      disabled={props.disabled || off}
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"

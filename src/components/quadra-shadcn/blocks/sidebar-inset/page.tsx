@@ -244,7 +244,7 @@ function UserMenu() {
               Admin
             </Badge>
           </DropdownMenuLabel>
-          <div className="mx-1 mb-1 flex items-center gap-2 rounded-(--menu-item-radius,var(--radius-md)) bg-muted p-2">
+          <div className="mx-1 mb-1 flex items-center gap-2 rounded-(--menu-item-radius,var(--radius-sm)) bg-muted p-2">
             <Avatar>
               <AvatarImage src="/assets/profiles/jessica.webp" alt="" />
               <AvatarFallback>JM</AvatarFallback>

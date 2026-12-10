@@ -4,7 +4,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 
 import type { KEvent } from "@/examples/k8s/data"
 import { events, formatAge } from "@/examples/k8s/data"
-import { PageTitle, ResourceTable, SortHeader, StatusBadge, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { Fill, PageTitle, ResourceTable, StatusBadge, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 export const Route = createFileRoute("/examples/k8s/events")({
@@ -24,10 +24,10 @@ const pageOf = {
 const columns: Array<ColumnDef<KEvent>> = [
   {
     accessorKey: "type",
-    header: ({ column }) => <SortHeader column={column}>Type</SortHeader>,
+    header: "Type",
     cell: ({ row }) => <StatusBadge tone={row.original.type === "Warning" ? "warn" : "idle"}>{row.original.type}</StatusBadge>,
   },
-  { accessorKey: "reason", header: ({ column }) => <SortHeader column={column}>Reason</SortHeader>, cell: ({ getValue }) => <span className="font-medium">{getValue<string>()}</span> },
+  { accessorKey: "reason", header: "Reason", cell: ({ getValue }) => <span className="font-medium">{getValue<string>()}</span> },
   {
     id: "object",
     accessorFn: (e) => `${e.kind}/${e.object}`,
@@ -40,7 +40,7 @@ const columns: Array<ColumnDef<KEvent>> = [
   },
   {
     accessorKey: "namespace",
-    header: ({ column }) => <SortHeader column={column}>Namespace</SortHeader>,
+    header: "Namespace",
     cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   {
@@ -52,10 +52,10 @@ const columns: Array<ColumnDef<KEvent>> = [
       </span>
     ),
   },
-  { accessorKey: "count", header: ({ column }) => <SortHeader column={column}>Count</SortHeader>, cell: ({ getValue }) => <span className="font-mono text-xs tabular-nums">{getValue<number>()}</span> },
+  { accessorKey: "count", header: "Count", cell: ({ getValue }) => <span className="font-mono text-xs tabular-nums">{getValue<number>()}</span> },
   {
     accessorKey: "lastSeen",
-    header: ({ column }) => <SortHeader column={column}>Last seen</SortHeader>,
+    header: "Last seen",
     cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())} ago</span>,
   },
 ]
@@ -71,9 +71,10 @@ function EventsPage() {
   const warnings = events.filter((e) => e.type === "Warning").length
 
   return (
-    <>
+    <Fill>
       <PageTitle title="Events" description={`${data.length} in the last day · ${data.filter((e) => e.type === "Warning").length} warnings · a row opens its object`} />
       <ResourceTable
+        fill
         data={data}
         columns={columns}
         rowId={(e) => e.id}
@@ -90,6 +91,6 @@ function EventsPage() {
           </ToggleGroup>
         }
       />
-    </>
+    </Fill>
   )
 }

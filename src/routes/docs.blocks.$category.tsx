@@ -31,6 +31,13 @@ function CategoryPage() {
           Shadcn {name.charAt(0).toUpperCase() + name.slice(1)}
         </h1>
         <p className="mt-2 text-base text-muted-foreground">{category.description}</p>
+        {category.points && (
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-base text-muted-foreground">
+            {category.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className="grid grid-cols-1 gap-6">
         {blocks

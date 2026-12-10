@@ -3,6 +3,7 @@
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
+import { useFieldsetDisabled } from "@/hooks/use-fieldset-disabled"
 import { cn } from "@/lib/utils"
 
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
@@ -16,6 +17,8 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
 }
 
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
+  // Ours: follows a disabled <fieldset> around it, as a native control would.
+  const [ref, off] = useFieldsetDisabled<HTMLElement>()
   return (
     <RadioPrimitive.Root
       data-slot="radio-group-item"
@@ -24,6 +27,8 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
         className
       )}
       {...props}
+      ref={ref}
+      disabled={props.disabled || off || undefined}
     >
       <RadioPrimitive.Indicator
         data-slot="radio-group-indicator"

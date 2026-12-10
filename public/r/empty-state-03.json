@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-state-03",
   "title": "Empty State 03 - Chart Data Empty State",
-  "description": "A simple card-based empty state with a chart-themed icon, title, description, and primary connection CTA button, perfect for dashboards before metric data sources are connected.",
+  "description": "A simple card-based empty state. A chart-themed icon, a title and a description. A primary button that connects a source. For dashboards before metric data sources are connected.",
   "dependencies": [
     "lucide-react@0.562.0",
     "motion@11.18.2"

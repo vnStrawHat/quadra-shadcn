@@ -193,7 +193,7 @@ function DevopsLayout() {
       {/* Set off from the page by its border; collapses to a rail of icons */}
       <Sidebar collapsible="icon">
         {/* 48px open or on the rail, so its separator meets the page header's line */}
-        <SidebarHeader className={cn(rail.pad, "group-data-[collapsible=icon]:py-2")}>
+        <SidebarHeader className={cn(rail.pad, "h-[47px] justify-center py-0 group-data-[collapsible=icon]:py-0")}>
           <Link to="/examples/devops" className="flex h-8 min-w-0 items-center gap-2 pl-1 group-data-[collapsible=icon]:pl-0">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <CloudCog className="size-4" />
@@ -285,7 +285,7 @@ function DevopsLayout() {
 
         {/* The toggle under the user, ruled off and to the right (centred on the rail) */}
         <SidebarSeparator className="mx-0" />
-        <SidebarFooter className={cn("items-end", rail.pad)}>
+        <SidebarFooter className={cn("items-end", rail.pad, "h-10 justify-center py-0 group-data-[collapsible=icon]:py-0")}>
           <Tooltip>
             <TooltipTrigger render={<SidebarTrigger className="text-muted-foreground" />} />
             <TooltipContent side="right">

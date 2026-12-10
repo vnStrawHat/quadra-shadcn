@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "verify-email-01",
   "title": "Verify Email 01 - Email Verification Page",
-  "description": "A clean email verification screen that confirms account activation, guides users to check their inbox, and offers resend functionality for a smooth onboarding experience.",
+  "description": "A clean email verification screen for a smooth onboarding. Confirms that the account is activated. Guides users to check their inbox. Offers to send the email again.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",

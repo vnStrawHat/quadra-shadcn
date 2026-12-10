@@ -64,6 +64,13 @@ export function BlockView({ block }: { block: Block }) {
           )}
         </div>
         <p className="max-w-2xl">{block.description}</p>
+        {block.points && (
+          <ul className="max-w-2xl list-disc space-y-1 pl-5 text-muted-foreground">
+            {block.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className="mt-6 flex flex-col rounded-lg border border-border">
         <div className="flex flex-col flex-wrap justify-between gap-2 border-b border-border p-3 md:items-end">

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "login-01",
   "title": "Login 01 - Developer-Friendly Login Page",
-  "description": "A clean, secure login page with Google and GitHub authentication, remember-me support, and password recovery, built for modern SaaS products using shadcn UI.",
+  "description": "A clean, secure login page for SaaS products. Google and GitHub authentication. Remember-me support. Password recovery.",
   "registryDependencies": [
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/button.json",
     "https://raw.githubusercontent.com/vnStrawHat/quadra-shadcn/main/public/r/card.json",

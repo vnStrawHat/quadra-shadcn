@@ -277,7 +277,7 @@ const DataTableFullDemo = () => {
 
   return (
     <TableFrame className="mx-auto w-full max-w-3xl">
-      <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-2 py-1">
+      <div className="flex min-h-10 flex-wrap items-center gap-2 border-b bg-muted/30 px-4 py-1">
         <InputGroup className="h-7 max-w-56">
           <InputGroupAddon>
             <Search />
@@ -351,8 +351,8 @@ const DataTableFullDemo = () => {
           </TableBody>
         </Table>
       </DndContext>
-      <div className="flex h-10 items-center gap-2 border-t bg-muted/30 px-2 text-sm text-muted-foreground">
-        <span className="mr-auto pl-1">
+      <div className="flex h-10 items-center gap-2 border-t bg-muted/30 px-4 text-sm text-muted-foreground">
+        <span className="mr-auto">
           {selected} of {table.getFilteredRowModel().rows.length} selected
         </span>
         <span>

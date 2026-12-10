@@ -5,6 +5,20 @@ import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 
 import { cn } from "@/lib/utils"
 
+// Ours: a drawer is as large as what it holds. `size` is one of three standard sizes,
+// or a size of its own: a number of px, or any CSS length ("80vw"). It is the width of
+// a drawer swiped to the left or the right, from `sm` up and never wider than the
+// window, and the height of one swiped up or down. Without `size` a drawer is as tall
+// as its content.
+const drawerSizes = { small: "24rem", medium: "32rem", large: "42rem" }
+
+type DrawerSize = keyof typeof drawerSizes | number | (string & {})
+
+function drawerSize(size: DrawerSize) {
+  if (typeof size === "number") return `${size}px`
+  return (drawerSizes as Record<string, string>)[size] ?? size
+}
+
 type DrawerContextProps = {
   hasSnapPoints: boolean
   modal: DrawerPrimitive.Root.Props["modal"]
@@ -100,8 +114,12 @@ function DrawerSwipeHandle({
 function DrawerContent({
   className,
   children,
+  size,
+  style,
   ...props
-}: DrawerPrimitive.Popup.Props) {
+}: DrawerPrimitive.Popup.Props & {
+  size?: DrawerSize
+}) {
   const { hasSnapPoints, modal, showSwipeHandle, swipeDirection } = useDrawer()
   const swipeAxis =
     swipeDirection === "down" || swipeDirection === "up" ? "y" : "x"
@@ -120,6 +138,15 @@ function DrawerContent({
           data-slot="drawer-popup"
           data-swipe-axis={swipeAxis}
           data-snap-points={hasSnapPoints ? "" : undefined}
+          style={
+            size === undefined
+              ? style
+              : (state) =>
+                  ({
+                    "--drawer-size": drawerSize(size),
+                    ...(typeof style === "function" ? style(state) : style),
+                  }) as React.CSSProperties
+          }
           className={cn(
             // Base.
             "group/drawer-popup pointer-events-auto fixed z-50 m-(--drawer-inset,0px) flex h-(--drawer-content-height) max-h-(--drawer-content-max-height,none) min-h-0 w-(--drawer-content-width,auto) transform-[translate3d(var(--translate-x,0px),var(--translate-y,0px),0)_scale(var(--stack-scale))] flex-col bg-popover text-sm text-popover-foreground transition-[transform,height,opacity,filter] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform outline-none select-none [interpolate-size:allow-keywords] data-[swipe-direction=down]:rounded-t-(--drawer-radius,0px) data-[swipe-direction=down]:border-t data-[swipe-direction=left]:rounded-r-(--drawer-radius,0px) data-[swipe-direction=left]:border-r data-[swipe-direction=right]:rounded-l-(--drawer-radius,0px) data-[swipe-direction=right]:border-l data-[swipe-direction=up]:rounded-b-(--drawer-radius,0px) data-[swipe-direction=up]:border-b",
@@ -145,6 +172,9 @@ function DrawerContent({
             "data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:origin-left data-[swipe-direction=left]:[--closed-transform:translate3d(calc(-100%-var(--drawer-inset,0px)-2px),0,0)] data-[swipe-direction=left]:[--translate-x:calc(var(--drawer-swipe-movement-x)+var(--stack-peek-offset)+(var(--stack-shrink)*100%))]",
             // Direction: right.
             "data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:origin-right data-[swipe-direction=right]:[--closed-transform:translate3d(calc(100%+var(--drawer-inset,0px)+2px),0,0)] data-[swipe-direction=right]:[--translate-x:calc(var(--drawer-swipe-movement-x)-var(--stack-peek-offset)-(var(--stack-shrink)*100%))]",
+            // Size.
+            size !== undefined &&
+              "data-[swipe-axis=x]:sm:[--drawer-content-width:min(var(--drawer-size),100%)] data-[swipe-axis=y]:[--drawer-content-height:var(--drawer-size)]",
             className
           )}
           {...props}

@@ -439,7 +439,7 @@ const MultipleSelector = ({
                   <div
                     key={option.value}
                     className={cn(
-                      'animate-fadeIn bg-background text-secondary-foreground hover:bg-background relative inline-flex h-7 cursor-default items-center rounded-[min(var(--control-sm-radius,var(--radius-md)),10px)] border pr-7 pl-2 text-xs font-medium transition-all disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pr-2',
+                      'animate-fadeIn bg-background text-secondary-foreground hover:bg-background relative inline-flex h-7 cursor-default items-center rounded-[min(var(--control-sm-radius,var(--radius-md)),10px)] border pr-7 pl-2 text-xs font-medium transition-colors disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-fixed:pr-2',
                       badgeClassName
                     )}
                     data-fixed={option.fixed}
@@ -534,8 +534,8 @@ const MultipleSelector = ({
               initialFocus={false}
               finalFocus={false}
               className={cn(
-                'border-input bg-popover text-popover-foreground w-full overflow-hidden rounded-(--menu-radius,var(--radius-sm)) border shadow-lg outline-none',
-                'data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95'
+                'border-input bg-popover text-popover-foreground w-full overflow-hidden rounded-(--menu-radius,var(--radius-lg)) border shadow-lg outline-none',
+                'data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0'
               )}
             >
               <CommandList

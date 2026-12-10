@@ -7,17 +7,21 @@ import { cn } from "@/lib/utils"
 // Ours: every table is the data table, whether or not it has a toolbar,
 // sorting or a pager bar around it: a 32px header on a muted ground,
 // one-line 32px rows, the columns ruled apart, on the page colour
-// whatever it sits in (the header is translucent, so the ground is part
-// of how it looks).
+// whatever it sits in. Borders are on the cells (border-separate), so a
+// sticky head and a pinned last column keep their rules; the last row keeps
+// its bottom rule and overlaps the one that follows; the first and last
+// cell are 16px from the edge, in line with a page title or a card header;
+// the head is opaque (--table-head, the muted wash over the page colour).
+// The container isolates the z-order of a stuck head and a pinned column.
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto bg-background"
+      className="relative isolate -mb-px w-full overflow-x-auto bg-background"
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn("w-full caption-bottom border-separate border-spacing-0 text-sm", className)}
         {...props}
       />
     </div>
@@ -44,7 +48,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
     <thead
       data-slot="table-header"
       className={cn(
-        "bg-muted/50 [&_tr]:border-b [&_tr:hover]:bg-transparent",
+        "bg-(--table-head,var(--muted)) [&_tr:hover]:bg-transparent",
         className
       )}
       {...props}
@@ -56,7 +60,7 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0", className)}
+      className={className}
       {...props}
     />
   )
@@ -80,7 +84,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
+        "group/row transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
         className
       )}
       {...props}
@@ -93,7 +97,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-8 px-2 text-left align-middle font-medium whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pr-0 [&:not(:last-child)]:border-r",
+        "h-8 border-b px-2 text-left align-middle font-medium whitespace-nowrap text-muted-foreground first:pl-4 last:pr-4 [&:has([role=checkbox])]:pr-0 [&:not(:last-child)]:border-r",
         className
       )}
       {...props}
@@ -106,7 +110,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "h-8 px-2 py-0 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&:not(:last-child)]:border-r",
+        "h-8 border-b px-2 py-0 align-middle whitespace-nowrap first:pl-4 last:pr-4 in-[.border-b-0]:border-b-0 [&:has([role=checkbox])]:pr-0 [&:not(:last-child)]:border-r",
         className
       )}
       {...props}

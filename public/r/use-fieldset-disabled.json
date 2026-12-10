@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-fieldset-disabled",
+  "description": "Whether an element sits in a disabled <fieldset>; the switch, checkbox and radio follow one with it.",
+  "files": [
+    {
+      "path": "src/hooks/use-fieldset-disabled.ts",
+      "content": "import { useLayoutEffect, useRef, useState } from \"react\"\n\n// Whether the element sits in a disabled <fieldset>. The Base UI switch, checkbox and\n// radio are not native controls, so a fieldset does not disable them by itself; the\n// primitives use this to follow it.\nexport function useFieldsetDisabled<T extends Element>() {\n  const ref = useRef<T>(null)\n  const [disabled, setDisabled] = useState(false)\n  // Every render: the fieldset's own state may have changed.\n  useLayoutEffect(() => setDisabled(!!ref.current?.closest(\"fieldset:disabled\")))\n  return [ref, disabled] as const\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "categories": [
+    "hooks"
+  ],
+  "type": "registry:hook"
+}

@@ -7,6 +7,20 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
+// Ours: entrances fade and rise 4px on the one curve; nothing scales.
+
+// Ours: a dialog is as wide as what it holds. `size` is one of three standard widths,
+// or a width of its own: a number of px, or any CSS length ("80vw"). Below `sm`, and
+// in a window narrower than the size, it is the window's width less a margin.
+const dialogSizes = { small: "24rem", medium: "32rem", large: "42rem" }
+
+type DialogSize = keyof typeof dialogSizes | number | (string & {})
+
+function dialogSize(size: DialogSize) {
+  if (typeof size === "number") return `${size}px`
+  return (dialogSizes as Record<string, string>)[size] ?? size
+}
+
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
@@ -31,7 +45,7 @@ function DialogOverlay({
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 isolate z-50 bg-black/10 duration-200 supports-backdrop-filter:backdrop-blur-xs ease-out data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className
       )}
       {...props}
@@ -43,17 +57,26 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  size = "small",
+  style,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  size?: DialogSize
 }) {
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
+        style={(state) =>
+          ({
+            "--dialog-size": dialogSize(size),
+            ...(typeof style === "function" ? style(state) : style),
+          }) as React.CSSProperties
+        }
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-(--dialog-radius,var(--radius-md)) bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-(--dialog-radius,var(--radius-xl)) bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-200 outline-none sm:max-w-[min(var(--dialog-size),calc(100%-2rem))] ease-out data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
           className
         )}
         {...props}
@@ -102,7 +125,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-(--dialog-radius,var(--radius-md)) border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-(--dialog-radius,var(--radius-xl)) border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
         className
       )}
       {...props}

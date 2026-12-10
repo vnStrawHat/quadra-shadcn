@@ -7,7 +7,7 @@ import { toast } from "sonner"
 import type { KService } from "@/examples/k8s/data"
 import { eventsFor, formatAge, podTone, pods, services, sonnerId, toYaml } from "@/examples/k8s/data"
 import { EventList } from "@/examples/k8s/events"
-import { Fields, PageTitle, ResourceSheet, ResourceTable, SortHeader, StatusBadge, figure, inNamespace, useNamespace, validateOpen } from "@/examples/k8s/ui"
+import { Blank, Cell, Cells, Facts, Fill, PageTitle, Panel, ResourceSheet, ResourceTable, Sole, StatusBadge, figure, inNamespace, rowLink, textLink, useNamespace, validateOpen } from "@/examples/k8s/ui"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { CodeBlock } from "@/components/ui/code-block"
@@ -21,20 +21,20 @@ export const Route = createFileRoute("/examples/k8s/services")({
 const columns: Array<ColumnDef<KService>> = [
   {
     accessorKey: "name",
-    header: ({ column }) => <SortHeader column={column}>Name</SortHeader>,
+    header: "Name",
     cell: ({ getValue }) => <span className="font-mono text-xs font-medium whitespace-nowrap">{getValue<string>()}</span>,
   },
   {
     accessorKey: "namespace",
-    header: ({ column }) => <SortHeader column={column}>Namespace</SortHeader>,
+    header: "Namespace",
     cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">{getValue<string>()}</span>,
   },
   {
     accessorKey: "type",
-    header: ({ column }) => <SortHeader column={column}>Type</SortHeader>,
+    header: "Type",
     cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap">{getValue<string>()}</span>,
   },
-  { accessorKey: "clusterIp", header: "Cluster IP", cell: ({ getValue }) => <span className="font-mono text-xs">{getValue<string>()}</span> },
+  { accessorKey: "clusterIp", header: "Cluster IP", cell: ({ getValue }) => <span className={figure}>{getValue<string>()}</span> },
   {
     accessorKey: "externalIp",
     header: "External",
@@ -43,7 +43,7 @@ const columns: Array<ColumnDef<KService>> = [
   { accessorKey: "ports", header: "Ports", cell: ({ getValue }) => <span className="font-mono text-xs whitespace-nowrap">{getValue<string>()}</span> },
   {
     accessorKey: "endpoints",
-    header: ({ column }) => <SortHeader column={column}>Endpoints</SortHeader>,
+    header: "Endpoints",
     cell: ({ getValue }) => {
       const v = getValue<number>()
       return <span className={cn(figure, v === 0 && "text-destructive")}>{v}</span>
@@ -51,7 +51,7 @@ const columns: Array<ColumnDef<KService>> = [
   },
   {
     accessorKey: "age",
-    header: ({ column }) => <SortHeader column={column}>Age</SortHeader>,
+    header: "Age",
     cell: ({ getValue }) => <span className="whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">{formatAge(getValue<number>())}</span>,
   },
 ]
@@ -65,9 +65,10 @@ function ServicesPage() {
   const service = open ? services.find((s) => s.name === open) : undefined
 
   return (
-    <>
+    <Fill>
       <PageTitle title="Services" description={`${data.length} in view · ${data.filter((x) => x.endpoints === 0).length} without endpoints`} />
       <ResourceTable
+        fill
         data={data}
         columns={columns}
         rowId={(s) => `${s.namespace}/${s.name}`}
@@ -77,7 +78,7 @@ function ServicesPage() {
         onOpen={(s) => setOpen(s.name)}
       />
       {service && <ServiceSheet service={service} onClose={() => setOpen(undefined)} />}
-    </>
+    </Fill>
   )
 }
 
@@ -94,8 +95,7 @@ function ServiceSheet({ service: s, onClose }: { service: KService; onClose: () 
 
   return (
     <ResourceSheet
-      open
-      onOpenChange={(o) => !o && onClose()}
+      onClose={onClose}
       kind="Service"
       name={s.name}
       namespace={s.namespace}
@@ -117,22 +117,30 @@ function ServiceSheet({ service: s, onClose }: { service: KService; onClose: () 
         {
           value: "overview",
           label: "Overview",
+          note: "How the service is reached and which pods it selects",
           content: (
-            <Fields
-              items={[
-                ["DNS name", <span className="font-mono text-xs">{dns}</span>],
-                ["Cluster IP", <span className="font-mono">{s.clusterIp}</span>],
-                ["External", <span className="font-mono text-xs">{s.externalIp}</span>],
-                ["Ports", <span className="font-mono">{s.ports}</span>],
-                ["Selector", <span className="font-mono">{s.selector}</span>],
-                ["Age", formatAge(s.age)],
-              ]}
-            />
+            <Panel>
+              <Cells grow>
+                <Cell title="Details" flush>
+                  <Facts
+                    rows={[
+                ["DNS name", <span className={figure}>{dns}</span>],
+                ["Cluster IP", <span className={figure}>{s.clusterIp}</span>],
+                ["External", <span className={figure}>{s.externalIp}</span>],
+                ["Ports", <span className={figure}>{s.ports}</span>],
+                ["Selector", <span className={figure}>{s.selector}</span>],
+                ["Age", <span className={figure}>{formatAge(s.age)}</span>],
+                    ]}
+                  />
+                </Cell>
+              </Cells>
+            </Panel>
           ),
         },
         {
           value: "endpoints",
           label: `Endpoints (${s.endpoints})`,
+          note: "The pods that answer for this service",
           content: backing.length ? (
             <Table>
               <TableHeader>
@@ -146,7 +154,7 @@ function ServiceSheet({ service: s, onClose }: { service: KService; onClose: () 
                 {backing.map((p) => (
                   <TableRow key={p.name}>
                     <TableCell>
-                      <Link to="/examples/k8s/pods" search={{ open: p.name }} className="font-mono text-xs underline-offset-4 hover:underline">
+                      <Link to="/examples/k8s/pods" search={{ open: p.name }} className={cn(figure, rowLink)}>
                         {p.name}
                       </Link>
                     </TableCell>
@@ -159,11 +167,29 @@ function ServiceSheet({ service: s, onClose }: { service: KService; onClose: () 
               </TableBody>
             </Table>
           ) : (
-            <p className="text-sm text-muted-foreground">Endpoints are the API servers, managed by the control plane.</p>
+            <Blank>Endpoints are the API servers, managed by the control plane</Blank>
           ),
         },
-        { value: "events", label: "Events", content: <EventList events={eventsFor("Service", s.name)} /> },
-        { value: "yaml", label: "YAML", content: <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${s.name}.yaml`} /> },
+        {
+          value: "events",
+          label: "Events",
+          note: "What the cluster reported about this service in the last hour",
+          content: (
+            <Sole>
+              <EventList events={eventsFor("Service", s.name)} />
+            </Sole>
+          ),
+        },
+        {
+          value: "yaml",
+          label: "YAML",
+          note: "The manifest as the API server holds it",
+          content: (
+            <Sole>
+              <CodeBlock code={toYaml(manifest)} language="yaml" filename={`${s.name}.yaml`} />
+            </Sole>
+          ),
+        },
       ]}
     />
   )
