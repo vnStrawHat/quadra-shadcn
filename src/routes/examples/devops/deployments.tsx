@@ -200,7 +200,7 @@ function DeploymentsPage() {
             <Rocket />
             New deployment
           </DialogTrigger>
-          <DialogContent className="sm:max-w-lg">
+          <DialogContent size="medium">
             <DialogHeader>
               <DialogTitle>New deployment</DialogTitle>
               <DialogDescription>Ship a tagged image to production.</DialogDescription>

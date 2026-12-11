@@ -254,7 +254,7 @@ function CreateTokenDialog({
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size={448}>
         {secret ? (
           <div className="grid gap-4">
             <DialogHeader>

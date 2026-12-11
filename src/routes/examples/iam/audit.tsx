@@ -205,7 +205,7 @@ function AuditPage() {
       />
 
       <Sheet open={!!open} onOpenChange={(next) => !next && setOpen(null)}>
-        <SheetContent className="w-full sm:max-w-md">
+        <SheetContent size={448}>
           {open && (
             <>
               <SheetHeader>

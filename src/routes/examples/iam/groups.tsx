@@ -141,7 +141,7 @@ function GroupsPage() {
       )}
 
       <Sheet open={editing !== undefined} onOpenChange={(open) => !open && setEditing(undefined)}>
-        <SheetContent className="w-full sm:max-w-md">
+        <SheetContent size={448}>
           {editing !== undefined && (
             <GroupForm
               key={editing?.id ?? "new"}
