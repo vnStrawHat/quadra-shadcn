@@ -17,7 +17,10 @@ export default [
       "import/order": "off",
       "import/consistent-type-specifier-style": "off",
       "sort-imports": "off",
-      "@typescript-eslint/array-type": "off",
+      // The style of new code: Array<T>, no semicolons, double quotes.
+      "@typescript-eslint/array-type": ["error", { default: "generic" }],
+      semi: ["error", "never"],
+      quotes: ["error", "double", { avoidEscape: true }],
       "@typescript-eslint/require-await": "off",
       "pnpm/json-enforce-catalog": "off",
       // Style only: the components name type parameters V, O, K.

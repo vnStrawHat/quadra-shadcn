@@ -9,7 +9,9 @@ const problems: Array<string> = []
 const categories = new Set(blockCategories.map((c) => c.name))
 const masters = new Set(masterCategories.map((m) => m.name))
 
-if (blocks.length !== 23) problems.push(`${blocks.length} blocks, not 23`)
+// A description is one sentence; what a block shows goes in `points`.
+for (const d of [...blocks, ...blockCategories])
+  if (/[.!?]\s+\S/.test(d.description ?? "")) problems.push(`${d.name}: the description is more than one sentence; move the rest to points`)
 if (new Set(blocks.map((b) => b.name)).size !== blocks.length) problems.push("duplicate block names")
 
 // The patterns of the code explorer's raw-source glob in src/docs/block-view.tsx.

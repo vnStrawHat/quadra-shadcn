@@ -14,7 +14,9 @@
     "check": "bun check",
     "check:components": "bun scripts/check-components.ts",
     "check:radius": "bun scripts/check-radius.ts",
-    "check:blocks": "bun scripts/check-blocks.ts"
+    "check:blocks": "bun scripts/check-blocks.ts",
+    "check:rules": "bun scripts/check-rules.ts",
+    "verify": "bun run check && bun run lint && bun run check:components && bun run check:blocks && bun run check:radius && bun run build && bun run check:rules"
   },
   "dependencies": {
     "@base-ui/react": "1.5.0",
