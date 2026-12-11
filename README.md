@@ -82,10 +82,8 @@ Agents working on this repository read `AGENTS.md`.
 | `scripts/build-registry.ts` | Writes `registry.json` and builds `public/r` |
 | `src/examples`, `src/routes/examples` | The example apps |
 
-- Checks: `bun run check` (types), `bun run lint`, `bun run check:components`,
-  `bun run check:blocks`, `bun run check:radius`, `bun run build` (which builds the
-  registry first).
-- `NOTES-FOR-REVIEW.md` records the design decisions.
+- `bun run verify` runs the types, the lint, every check and the build (which builds
+  the registry first).
 
 ## Credits
 
