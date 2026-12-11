@@ -32,6 +32,7 @@ import {
 import type { User } from "@/examples/iam/data"
 import { DataTable, SortHeader } from "@/examples/iam/data-table"
 import { PageHeader, StatusBadge } from "@/examples/iam/page"
+import { rowLink } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -190,9 +191,9 @@ function UsersPage() {
           <Tooltip>
             <TooltipTrigger render={<span className="inline-flex" />}>
               {row.original.mfa ? (
-                <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <ShieldCheck className="size-4 text-success-ink" />
               ) : (
-                <ShieldAlert className="size-4 text-amber-600 dark:text-amber-400" />
+                <ShieldAlert className="size-4 text-warning-ink" />
               )}
             </TooltipTrigger>
             <TooltipContent>
@@ -452,7 +453,7 @@ function UserCell({ user }: { user: User }) {
           <AvatarFallback>{initials(user.name)}</AvatarFallback>
         </Avatar>
         <div className="grid min-w-0 leading-tight">
-          <span className="truncate font-medium hover:underline">{user.name}</span>
+          <span className={userById(user.id) ? `truncate ${rowLink}` : "truncate font-medium"}>{user.name}</span>
           <span className="truncate text-xs text-muted-foreground">{user.email}</span>
         </div>
       </HoverCardTrigger>

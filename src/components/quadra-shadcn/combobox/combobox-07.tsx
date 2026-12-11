@@ -88,7 +88,7 @@ const ComboboxCreatableDemo = () => {
               variant="outline"
               role="combobox"
               aria-expanded={open}
-              className="bg-background hover:bg-background border-input w-full justify-between px-3 font-normal outline-offset-0 outline-none focus-visible:outline-2 cursor-pointer"
+              className="bg-background hover:bg-background active:bg-background border-input w-full justify-between px-3 font-normal outline-offset-0 outline-none focus-visible:outline-2 cursor-pointer"
             >
               {selected ? (
                 <span className="flex items-center gap-2">

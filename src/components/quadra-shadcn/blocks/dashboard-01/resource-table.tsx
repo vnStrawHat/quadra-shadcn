@@ -112,8 +112,8 @@ export function RowActions({ className, children }: { className?: string; childr
 const actionTones = {
   neutral: "",
   run: "bg-(--primary-ink,var(--primary))/10 text-(--primary-ink,var(--primary)) hover:bg-(--primary-ink,var(--primary))/20 focus-visible:border-primary/40 focus-visible:ring-primary/20 dark:bg-(--primary-ink,var(--primary))/20 dark:hover:bg-(--primary-ink,var(--primary))/30 dark:focus-visible:ring-primary/40",
-  warn: "bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 focus-visible:border-amber-500/40 focus-visible:ring-amber-500/20 dark:bg-amber-500/15 dark:text-amber-400 dark:hover:bg-amber-500/25 dark:focus-visible:ring-amber-500/40",
-  danger: "text-red-700 dark:text-destructive",
+  warn: "bg-(--warning,var(--color-amber-500))/10 text-(--warning-ink,var(--color-amber-800)) hover:bg-(--warning,var(--color-amber-500))/20 focus-visible:border-(--warning,var(--color-amber-500))/40 focus-visible:ring-(--warning,var(--color-amber-500))/20 dark:bg-(--warning,var(--color-amber-500))/15 dark:text-(--warning-ink,var(--color-amber-400)) dark:hover:bg-(--warning,var(--color-amber-500))/25 dark:focus-visible:ring-(--warning,var(--color-amber-500))/40",
+  danger: "text-(--destructive-ink,var(--color-red-700)) dark:text-(--destructive-ink,var(--destructive))",
 }
 
 // One action of a row: a 24px icon button. `label` is its accessible name and its

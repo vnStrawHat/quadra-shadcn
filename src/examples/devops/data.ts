@@ -332,7 +332,7 @@ export const initialLogs: Array<LogLine> = Array.from({ length: 120 }, (_, i) =>
 export const logLevelClass: Record<LogLevel, string> = {
   debug: "text-muted-foreground",
   info: "text-foreground",
-  warn: "text-amber-600 dark:text-amber-500",
+  warn: "text-warning-ink",
   error: "text-destructive",
 }
 

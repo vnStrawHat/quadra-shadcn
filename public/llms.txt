@@ -234,6 +234,10 @@ It installs to components/quadra-shadcn/blocks/dashboard-01/:
   ink, `idle` grey; `severe` is filled red, for the one state that must not be missed.
   Map your statuses to tones once, in one record beside the data (`statusTone`), not
   in each cell.
+- A state's colour anywhere else is the theme's token, never a class of Tailwind's
+  palette: a dot, a bar or a line in a chart is `bg-success`, `bg-warning`,
+  `var(--warning)`; text is the ink, `text-success-ink`, `text-warning-ink`, and on a
+  fault's own tint `text-destructive-ink`.
 - A measure is not a state: a percentage is `<UsageBar value>`, neutral until it nears
   its limit; ready over desired is `<Ratio ready of>` (`short={false}` where falling
   short is no fault, as for something paused).
@@ -241,12 +245,14 @@ It installs to components/quadra-shadcn/blocks/dashboard-01/:
   it counts faults.
 - Primary is a fill under white text: the main action, a checked control, a progress
   bar. Where the same blue is drawn on the page's own ground (the current page, a
-  picked row, the `info` tone, a chart's leading line) it is `--primary-ink` with
+  picked row, a link, the `info` tone, a chart's leading line) it is `--primary-ink` with
   primary as the fallback: `text-(--primary-ink,var(--primary))`. Never `text-primary`.
-- A link is not blue: the text colour on a hairline underline (`textLink`, or
-  `<Button variant="link">`); the name that leads a row is `rowLink`.
+- What can be clicked in text is one colour, the primary's ink: a link is `textLink`
+  (the ink on a hairline underline) or `<Button variant="link">`; the name that leads a
+  row is `rowLink`, underlined only when hovered.
 - A chart's leading series is `var(--primary-ink, var(--primary))`, a second one
-  `var(--muted-foreground)`; thresholds are dashed lines in amber and destructive.
+  `var(--muted-foreground)`; thresholds are dashed lines in `var(--warning)` and
+  `var(--destructive)`.
 
 **Text**
 
@@ -390,8 +396,11 @@ A list with a reading pane:
   agent gives a sheet, a dialog or a drawer.
 - Colours, light and dark: the variables of `@quadra-shadcn/theme` in the app's CSS
   (`--primary`, `--primary-ink`, `--panel`, `--card`, `--border`, `--table-head`).
-- The colour of a state: `toneDot` and `toneTint` in `panel.tsx`. For quiet healthy
+- The colour of a state: the theme's `--success`, `--warning` and `--severe`, with
+  `--success-ink`, `--warning-ink` and `--destructive-ink` for the text on their tints.
+  Which tone draws what: `toneDot` and `toneTint` in `panel.tsx`. For quiet healthy
   states, give `ok` the classes of `idle`.
+- Shadows: `--shadow-tint`, the red, green and blue every shadow is drawn in (`15 23 42`).
 - Corners: each component's own variable (`--card-radius`, `--dialog-radius`,
   `--menu-radius`, `--button-radius`, `--table-radius`), or the ladder `--radius-sm` to
   `--radius-4xl`.
@@ -431,13 +440,11 @@ A list with a reading pane:
 - A cell renderer is a component: define `columns` outside the component or in
   `useMemo`, or every render mounts each cell again.
 - Status badges: Badge has no success or warning variant. Use dashboard-01's
-  `<StatusBadge tone>`; without the block it is `<Badge variant="outline">` with
-  `border-transparent`, the tone's tint (`bg-emerald-500/10 text-emerald-700
-  dark:bg-emerald-500/15 dark:text-emerald-400` for healthy, amber-500 with
-  `text-amber-800 dark:text-amber-400` for a warning, `bg-destructive/10 text-red-700
-  dark:bg-destructive/20 dark:text-destructive` for a fault), a dot
-  (`<span className="size-1.5 rounded-full bg-emerald-500" />`) and the label.
-- `<Button variant="link">` is the text colour on a hairline underline, not the primary.
+  `<StatusBadge tone>`; without the block, and with the theme, it is
+  `<Badge variant="outline" className="border-transparent bg-success/10 text-success-ink">`
+  (`warning` the same way; a fault is `bg-destructive/10 text-destructive-ink`) around a
+  dot (`<span className="size-1.5 rounded-full bg-success" />`) and the label.
+- `<Button variant="link">` is the primary's ink on a hairline underline.
 - Switch, Checkbox and RadioGroup follow a disabled `<fieldset>` around them, as native
   controls do: disable a whole read-only form with one `<fieldset disabled>`.
 - DialogContent and SheetContent show a close (X) button unless `showCloseButton={false}`;

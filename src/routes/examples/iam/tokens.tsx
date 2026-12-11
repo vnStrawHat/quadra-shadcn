@@ -114,7 +114,7 @@ function TokensPage() {
           const days = daysUntil(expiresAt)
           return days <= 14 ? (
             <Tooltip>
-              <TooltipTrigger render={<Badge variant="secondary" className="bg-amber-500/10 text-amber-700 dark:text-amber-400" />}>
+              <TooltipTrigger render={<Badge variant="secondary" className="bg-warning/10 text-warning-ink" />}>
                 <TriangleAlert />
                 in {days} days
               </TooltipTrigger>
@@ -308,7 +308,7 @@ function CreateTokenDialog({
                   </SelectContent>
                 </Select>
                 {expiry === "never" && (
-                  <FieldDescription className="text-amber-700 dark:text-amber-400">
+                  <FieldDescription className="text-warning-ink">
                     Policy flags tokens without expiry in the next access review.
                   </FieldDescription>
                 )}

@@ -47,7 +47,7 @@ import { toast } from "sonner"
 
 import type { Service } from "@/examples/devops/data"
 import { healthLabel, healthTone, services, sonnerId } from "@/examples/devops/data"
-import { StatusBadge } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+import { StatusBadge, rowLink } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -232,7 +232,7 @@ function ServicesPage() {
         <Link
           to="/examples/devops/services/$id"
           params={{ id: row.original.id }}
-          className="flex items-center gap-1.5 font-medium hover:underline"
+          className={cn("flex items-center gap-1.5", rowLink)}
         >
           {row.original.name}
           {muted.has(row.original.id) && <BellOff className="size-3 text-muted-foreground" />}
@@ -287,7 +287,7 @@ function ServicesPage() {
       accessorKey: "availability",
       header: ({ column }) => <SortHeader column={column} title="Availability" />,
       cell: ({ row }) => (
-        <span className={cn("tabular-nums", row.original.availability < row.original.sloTarget && "text-amber-600 dark:text-amber-500")}>
+        <span className={cn("tabular-nums", row.original.availability < row.original.sloTarget && "text-warning-ink")}>
           {row.original.availability.toFixed(2)}%
         </span>
       ),

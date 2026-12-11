@@ -31,6 +31,7 @@ import {
 } from "@/examples/iam/data"
 import type { User } from "@/examples/iam/data"
 import { PageHeader, StatusBadge } from "@/examples/iam/page"
+import { textLink } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -98,7 +99,7 @@ export const Route = createFileRoute("/examples/iam/users/$id")({
   component: UserPage,
   notFoundComponent: () => (
     <p className="text-sm text-muted-foreground">
-      That user doesn't exist. <Link to="/examples/iam/users" className="underline">Back to users</Link>
+      That user doesn't exist. <Link to="/examples/iam/users" className={textLink}>Back to users</Link>
     </p>
   ),
 })
@@ -129,7 +130,7 @@ function UserDetail({ seed }: { seed: User }) {
           <span className="flex items-center gap-3">
             <Avatar size="lg">
               <AvatarFallback>{initials(user.name)}</AvatarFallback>
-              {user.status === "active" && <AvatarBadge className="bg-emerald-500" />}
+              {user.status === "active" && <AvatarBadge className="bg-success" />}
             </Avatar>
             {user.name}
             <StatusBadge status={user.status} />

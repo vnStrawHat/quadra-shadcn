@@ -15,7 +15,7 @@ import {
   services,
   sonnerId,
 } from "@/examples/devops/data"
-import { Stat, cell, foot, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+import { Stat, cell, foot, head, joined, panel, textLink } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import {
   AlertDialog,
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/examples/devops/services/$id")({
   notFoundComponent: () => (
     <div className="p-4 text-sm text-muted-foreground">
       No such service.{" "}
-      <Link to="/examples/devops/services" className="underline">
+      <Link to="/examples/devops/services" className={textLink}>
         Back to services
       </Link>
     </div>

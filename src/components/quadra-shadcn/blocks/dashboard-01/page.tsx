@@ -57,7 +57,7 @@ const usageConfig = {
 } satisfies ChartConfig
 
 const thresholds = [
-  { at: 75, color: "var(--color-amber-500)" },
+  { at: 75, color: "var(--warning, var(--color-amber-500))" },
   { at: 90, color: "var(--destructive)" },
 ]
 

@@ -6,6 +6,7 @@ import { Check, CircleCheckBig, RotateCcw, X } from "lucide-react"
 import { NOW, TOASTER, ago, formatDate, initials, reviews as seedReviews, userById } from "@/examples/iam/data"
 import type { ReviewDecision } from "@/examples/iam/data"
 import { PageHeader } from "@/examples/iam/page"
+import { rowLink } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -109,7 +110,7 @@ function ReviewsPage() {
                       </ItemMedia>
                       <ItemContent>
                         <ItemTitle>
-                          <Link to="/examples/iam/users/$id" params={{ id: item.user }} className="hover:underline">
+                          <Link to="/examples/iam/users/$id" params={{ id: item.user }} className={rowLink}>
                             {person?.name}
                           </Link>
                           <span className="font-normal text-muted-foreground">· {item.access}</span>

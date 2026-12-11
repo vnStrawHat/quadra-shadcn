@@ -315,10 +315,11 @@ export function Pane({ title, note, children }: { title: ReactNode; note?: React
 // tone is never the only signal: a badge keeps its dot and its label.
 export type Tone = "ok" | "warn" | "bad" | "severe" | "info" | "idle"
 
-// The dot of a status.
+// The dot of a status. The state colours are the theme's (--success, --warning, their
+// inks, --severe); without the theme they fall back to Tailwind's palette.
 export const toneDot: Record<Tone, string> = {
-  ok: "bg-emerald-500",
-  warn: "bg-amber-500",
+  ok: "bg-(--success,var(--color-emerald-500))",
+  warn: "bg-(--warning,var(--color-amber-500))",
   bad: "bg-destructive",
   severe: "bg-white",
   info: "bg-(--primary-ink,var(--primary))",
@@ -327,10 +328,10 @@ export const toneDot: Record<Tone, string> = {
 
 // Ground and text of a badge in a tone; `severe` is filled, `idle` has none.
 export const toneTint: Record<Tone, string> = {
-  ok: "bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400",
-  warn: "bg-amber-500/10 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400",
-  bad: "bg-destructive/10 text-red-700 dark:bg-destructive/20 dark:text-destructive",
-  severe: "bg-red-700 text-white",
+  ok: "bg-(--success,var(--color-emerald-500))/10 text-(--success-ink,var(--color-emerald-700)) dark:bg-(--success,var(--color-emerald-500))/15 dark:text-(--success-ink,var(--color-emerald-400))",
+  warn: "bg-(--warning,var(--color-amber-500))/10 text-(--warning-ink,var(--color-amber-800)) dark:bg-(--warning,var(--color-amber-500))/15 dark:text-(--warning-ink,var(--color-amber-400))",
+  bad: "bg-destructive/10 text-(--destructive-ink,var(--color-red-700)) dark:bg-destructive/20 dark:text-(--destructive-ink,var(--destructive))",
+  severe: "bg-(--severe,var(--color-red-700)) text-white",
   info: "bg-(--primary-ink,var(--primary))/10 text-(--primary-ink,var(--primary)) dark:bg-(--primary-ink,var(--primary))/20",
   idle: "",
 }
@@ -352,7 +353,7 @@ export function barTone(value: number) {
   return value >= 90
     ? "[&_[data-slot=progress-indicator]]:bg-destructive"
     : value >= 75
-      ? "[&_[data-slot=progress-indicator]]:bg-amber-500"
+      ? "[&_[data-slot=progress-indicator]]:bg-(--warning,var(--color-amber-500))"
       : "[&_[data-slot=progress-indicator]]:bg-muted-foreground/60"
 }
 
@@ -383,12 +384,13 @@ export function Ratio({ ready, of, short = ready < of, className }: { ready: num
 // columns of them line up.
 export const figure = "font-mono text-xs whitespace-nowrap tabular-nums"
 
-// The link or button that names a row: no rule until hovered.
-export const rowLink = "font-medium no-underline underline-offset-3 hover:underline"
+// What can be clicked in text is one colour, the primary's ink. The link or button that
+// names a row: no rule until hovered.
+export const rowLink = "font-medium text-(--primary-ink,var(--primary)) no-underline underline-offset-3 hover:underline"
 
-// Any other link in text or in a table, on an <a> or a button: the text colour on a
-// hairline that fills in on hover. Not the primary: a table of names is not a column of blue.
-export const textLink = "underline decoration-current/35 underline-offset-3 transition-[text-decoration-color] hover:decoration-current"
+// Any other link in text or in a table, on an <a> or a button: the ink on a hairline
+// that fills in on hover.
+export const textLink = "text-(--primary-ink,var(--primary)) underline decoration-current/35 underline-offset-3 transition-[text-decoration-color] hover:decoration-current"
 
 // Long text in a table cell: one line, cut, with the whole of it in `title`:
 // `<span className={clip} title={text}>{text}</span>`.

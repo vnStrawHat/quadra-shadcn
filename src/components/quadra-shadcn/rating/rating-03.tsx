@@ -127,7 +127,7 @@ const RatingDemo = () => {
       <Rating03 className="mt-4" value={score} onValueChange={setScore} />
 
       <div className="mt-4 flex justify-end">
-        <Button className="rounded-lg bg-emerald-700 text-primary-foreground hover:bg-emerald-800">
+        <Button className="rounded-lg bg-emerald-700 text-primary-foreground hover:bg-emerald-800 active:bg-emerald-900">
           Done
         </Button>
       </div>

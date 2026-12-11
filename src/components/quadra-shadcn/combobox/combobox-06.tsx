@@ -66,7 +66,7 @@ const ComboboxCountryFlagDemo = () => {
               variant="outline"
               role="combobox"
               aria-expanded={open}
-              className="bg-background hover:bg-background border-input w-full justify-between px-3 font-normal outline-offset-0 outline-none focus-visible:outline-[3px]"
+              className="bg-background hover:bg-background active:bg-background border-input w-full justify-between px-3 font-normal outline-offset-0 outline-none focus-visible:outline-[3px]"
             >
               {value ? (
                 <span className="flex min-w-0 items-center gap-2">

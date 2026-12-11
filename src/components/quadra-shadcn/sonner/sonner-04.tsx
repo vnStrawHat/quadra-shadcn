@@ -78,7 +78,7 @@ const ToastComponent = () => {
             </Button>
             <Button
               size="xs"
-              className="cursor-pointer gap-1 bg-teal-400 hover:bg-teal-400/90 text-white border-none h-7 font-medium"
+              className="cursor-pointer gap-1 bg-teal-400 hover:bg-teal-400/90 active:bg-teal-400/80 text-white border-none h-7 font-medium"
               onClick={() => {
                 toast.dismiss()
                 toast.success("Merged successfully", {

@@ -38,7 +38,7 @@ const cpuConfig = {
 
 // 4xx and 5xx are the codes worth watching
 const codeTone: Record<string, string> = {
-  "4xx": "[&_[data-slot=progress-indicator]]:bg-amber-500",
+  "4xx": "[&_[data-slot=progress-indicator]]:bg-warning",
   "5xx": "[&_[data-slot=progress-indicator]]:bg-destructive",
 }
 
@@ -151,7 +151,7 @@ function MetricsPage() {
                   <ChartTooltip content={<ChartTooltipContent hideLabel />} />
                   <Bar dataKey="cpu" fill="var(--color-cpu)" radius={4}>
                     {cpuByService.map((s) => (
-                      <Cell key={s.name} fill={s.cpu >= 90 ? "var(--destructive)" : s.cpu >= 75 ? "var(--color-amber-500)" : "var(--color-cpu)"} />
+                      <Cell key={s.name} fill={s.cpu >= 90 ? "var(--destructive)" : s.cpu >= 75 ? "var(--warning)" : "var(--color-cpu)"} />
                     ))}
                   </Bar>
                 </BarChart>

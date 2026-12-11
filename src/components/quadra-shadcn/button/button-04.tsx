@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 
 const ButtonCancelDemo = () => {
   return (
-    <Button className="hover:-translate-y-1 transition-transform duration-200 bg-red-500 text-white hover:bg-red-500/80">
+    <Button className="hover:-translate-y-1 transition-transform duration-200 bg-red-500 text-white hover:bg-red-500/80 active:bg-red-500/70">
       <X className="size-4" />
       Cancel
     </Button>

@@ -29,7 +29,7 @@ const usageConfig = {
 
 // Where a usage bar turns amber, then red.
 const thresholds = [
-  { at: 75, color: "var(--color-amber-500)" },
+  { at: 75, color: "var(--warning)" },
   { at: 90, color: "var(--destructive)" },
 ]
 

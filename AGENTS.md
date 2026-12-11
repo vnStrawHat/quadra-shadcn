@@ -24,8 +24,8 @@
   and figures are `figure`.
 - **Primary is a fill.** `bg-primary` carries `text-primary-foreground`; what is drawn
   on the page's own ground reads `--primary-ink`.
-- **A link is the text colour on a hairline** (`textLink`, `rowLink`,
-  `Button variant="link"`), not the primary.
+- **A link is the primary's ink** (`textLink`, `rowLink`, `Button variant="link"`), on
+  a hairline in text: what can be clicked in text is one colour.
 - **One motion.** 150ms for hover and toggles, 200ms where something enters, on the
   theme's `--ease-out`.
 - **A size is in a part, never in the guide.** `LAYOUT` in `scripts/llms.ts` (the

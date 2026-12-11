@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "src/components/quadra-shadcn/button/button-04.tsx",
-      "content": "import { Button } from \"@/components/ui/button\";\nimport { X } from \"lucide-react\";\n\nconst ButtonCancelDemo = () => {\n  return (\n    <Button className=\"hover:-translate-y-1 transition-transform duration-200 bg-red-500 text-white hover:bg-red-500/80\">\n      <X className=\"size-4\" />\n      Cancel\n    </Button>\n  );\n};\n\nexport default ButtonCancelDemo;\n",
+      "content": "import { Button } from \"@/components/ui/button\";\nimport { X } from \"lucide-react\";\n\nconst ButtonCancelDemo = () => {\n  return (\n    <Button className=\"hover:-translate-y-1 transition-transform duration-200 bg-red-500 text-white hover:bg-red-500/80 active:bg-red-500/70\">\n      <X className=\"size-4\" />\n      Cancel\n    </Button>\n  );\n};\n\nexport default ButtonCancelDemo;\n",
       "type": "registry:component",
       "target": "components/quadra-shadcn/button/button-04.tsx"
     }

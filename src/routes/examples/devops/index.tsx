@@ -4,7 +4,7 @@ import { Rocket, Siren } from "lucide-react"
 
 import type { ChartConfig } from "@/components/ui/chart"
 import { deployments, healthDot, healthLabel, incidents, releases, services, traffic } from "@/examples/devops/data"
-import { Stat, barTone, cell, foot, head, joined, panel } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
+import { Stat, barTone, cell, foot, head, joined, panel, rowLink } from "@/components/quadra-shadcn/blocks/dashboard-01/panel"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -121,7 +121,7 @@ function Overview() {
               {budgets.map((b) => (
                 <Progress key={b.name} value={b.burnt} className={cn("gap-2", barTone(b.burnt))}>
                   <ProgressLabel className="font-mono text-xs font-normal">
-                    <Link to="/examples/devops/services/$id" params={{ id: b.id }} className="hover:underline">
+                    <Link to="/examples/devops/services/$id" params={{ id: b.id }} className={cn(rowLink, "font-normal")}>
                       {b.name}
                     </Link>
                   </ProgressLabel>

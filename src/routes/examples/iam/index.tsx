@@ -117,7 +117,7 @@ function Overview() {
       </PageHeader>
 
       {riskyAdmins.length > 0 && (
-        <Alert className="border-amber-500/30 bg-amber-500/5 text-amber-800 dark:text-amber-300">
+        <Alert className="border-warning/30 bg-warning/5 text-warning-ink">
           <ShieldAlert />
           <AlertTitle>
             {riskyAdmins.length} privileged {riskyAdmins.length === 1 ? "account has" : "accounts have"} no MFA

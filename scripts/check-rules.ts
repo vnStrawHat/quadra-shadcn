@@ -112,6 +112,18 @@ const rules: Array<Rule> = [
     sample: '<DialogContent className="sm:max-w-lg">',
   },
   {
+    name: "a state coloured from Tailwind's palette",
+    fix: "the theme's tokens: bg-success, bg-warning or var(--warning) for a dot, a bar, a line; text-success-ink, text-warning-ink for text (text-destructive-ink on a fault's own tint); in a block, with the palette as the fallback",
+    files: [...apps, blocks],
+    pattern: /(?<![\w-])(?:bg|text|border|ring|fill|stroke)-(?:emerald|green|amber|yellow|orange|red|rose)-\d|(?<!,\s?)var\(--color-(?:emerald|green|amber|yellow|orange|red|rose)-/,
+    sample: '"size-1.5 rounded-full bg-emerald-500"',
+    // The presence dots of two sidebar blocks, which are not states of the app.
+    debt: [
+      "src/components/quadra-shadcn/blocks/sidebar-bordered/page.tsx",
+      "src/components/quadra-shadcn/blocks/sidebar-inset/page.tsx",
+    ],
+  },
+  {
     name: "tabs styled by hand on the default layout",
     fix: "PageTabs on a page, SheetTabs in a sheet (dashboard-01)",
     files: layoutApps,

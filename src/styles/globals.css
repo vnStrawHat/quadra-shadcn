@@ -26,6 +26,15 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 150ms;
+
+  /* Shadows: Tailwind's sizes at their own strengths, in the text's slate and not black. */
+  --shadow-2xs: 0 1px rgb(var(--shadow-tint) / 0.05);
+  --shadow-xs: 0 1px 2px 0 rgb(var(--shadow-tint) / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(var(--shadow-tint) / 0.1), 0 1px 2px -1px rgb(var(--shadow-tint) / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(var(--shadow-tint) / 0.1), 0 2px 4px -2px rgb(var(--shadow-tint) / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(var(--shadow-tint) / 0.1), 0 4px 6px -4px rgb(var(--shadow-tint) / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(var(--shadow-tint) / 0.1), 0 8px 10px -6px rgb(var(--shadow-tint) / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(var(--shadow-tint) / 0.25);
 }
 
 @theme inline {
@@ -45,6 +54,12 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-severe: var(--severe);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -123,6 +138,17 @@
   --accent: oklch(0.967 0.0029 264.54);
   --accent-foreground: oklch(0.1296 0.0274 261.69);
   --destructive: #c1253b;
+  /* The channels of the colour every shadow is drawn in: rgb(var(--shadow-tint) / 0.1). */
+  --shadow-tint: 15 23 42;
+  /* The states. A fill for a dot, a bar and a tint; an ink for the text on that tint.
+     Read with a fallback, (--success,var(--color-emerald-500)), so an app without them
+     draws. */
+  --destructive-ink: oklch(50.5% 0.213 27.518);
+  --success: oklch(69.6% 0.17 162.48);
+  --success-ink: oklch(50.8% 0.118 165.612);
+  --warning: oklch(76.9% 0.188 70.08);
+  --warning-ink: oklch(47.3% 0.137 46.201);
+  --severe: oklch(50.5% 0.213 27.518);
   --border: oklch(0.9276 0.0058 264.53);
   --input: #d1d5db;
   --ring: #0f66ac;
@@ -167,6 +193,9 @@
   --accent: #abb2bf14;
   --accent-foreground: #dce0e5;
   --destructive: #e06c75;
+  --destructive-ink: #e06c75;
+  --success-ink: oklch(76.5% 0.177 163.223);
+  --warning-ink: oklch(82.8% 0.189 84.429);
   --border: #262a31;
   --input: #31363f;
   --ring: #74ade8;

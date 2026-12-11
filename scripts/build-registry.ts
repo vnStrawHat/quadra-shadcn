@@ -139,7 +139,7 @@ items.push({
   description: "The colours, radius ladder, motion curve and icon stroke of the components as shown on this site, light and dark.",
   files: [],
   // The radius ladder of @theme static, which a stock shadcn theme derives from --radius
-  // instead, and the motion curve beside it.
+  // instead, with the tinted shadows and the motion curve beside it.
   // The fonts of an app on the default layout, bundled so nothing loads from another
   // origin. The app imports both packages once in its entry; without them the stacks
   // fall back to the system's fonts. This site itself is set in Google Sans.
@@ -147,7 +147,7 @@ items.push({
   cssVars: {
     theme: {
       ...Object.fromEntries(
-        [...css.matchAll(/^\s*--(radius-[\w]+|ease-out|default-transition-[\w-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2].trim()])
+        [...css.matchAll(/^\s*--(radius-[\w]+|shadow-(?:2xs|xs|sm|md|lg|xl|2xl)|ease-out|default-transition-[\w-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2].trim()])
       ),
       "font-sans": '"Inter Variable", system-ui, sans-serif',
       "font-mono": '"JetBrains Mono Variable", ui-monospace, monospace',
