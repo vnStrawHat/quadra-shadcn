@@ -44,6 +44,9 @@ jobs:
           bun run check:blocks
           bun run check:radius
 
+      - name: Text holds its contrast on every ground
+        run: bun run check:contrast
+
       # Builds the registry first, then the site.
       - name: Build
         run: bun run build
